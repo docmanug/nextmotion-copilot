@@ -9,16 +9,16 @@
 
 ## 1. Article D. 1152-8, III (le devis)
 
-« III. - Le médecin remet un devis détaillé à la personne conformément à l'arrêté pris en application de l'article L. 112-1 du code de la consommation. Ce devis mentionne également :
-« 1° Les modalités de déclaration des évènements indésirables graves associés aux soins, au moyen notamment du site internet mentionné à l'article D. 1413-58 du présent code ;
-« 2° Le fait que les actes à visée esthétique sont réalisés dans un cadre non thérapeutique, donc non obligatoire et relèvent du choix personnel de la personne.
+III. - Le médecin remet un devis détaillé à la personne conformément à l'arrêté pris en application de l'article L. 112-1 du code de la consommation. Ce devis mentionne également :
+1° Les modalités de déclaration des évènements indésirables graves associés aux soins, au moyen notamment du site internet mentionné à l'article D. 1413-58 du présent code ;
+2° Le fait que les actes à visée esthétique sont réalisés dans un cadre non thérapeutique, donc non obligatoire et relèvent du choix personnel de la personne.
 
 ## 2. Article D. 1152-9 (le délai de cinq jours), quatre paragraphes
 
 Un délai minimum de cinq jours doit être respecté après la remise du devis détaillé, daté et signé par le médecin avant la réalisation de l'acte pour lequel le devis a été effectué.
-« Il est possible de déroger à ce délai à la demande de la personne et s'il s'agit d'un mineur, avec l'accord des titulaires de l'autorité parentale et, s'il s'agit d'une personne majeure protégée, avec l'accord de la personne chargée de la mesure de protection juridique avec représentation relative à la personne, lorsque l'acte s'inscrit dans une série d'actes de même nature à laquelle la personne a préalablement consenti, réalisés selon la même technique et par le même médecin.
-« Le médecin, qui a rencontré la personne concernée, effectue lui-même les actes, procédés, techniques ou méthodes mentionnés sur le devis.
-« Les dispositions du présent article sont reproduites sur chaque devis.
+Il est possible de déroger à ce délai à la demande de la personne et s'il s'agit d'un mineur, avec l'accord des titulaires de l'autorité parentale et, s'il s'agit d'une personne majeure protégée, avec l'accord de la personne chargée de la mesure de protection juridique avec représentation relative à la personne, lorsque l'acte s'inscrit dans une série d'actes de même nature à laquelle la personne a préalablement consenti, réalisés selon la même technique et par le même médecin.
+Le médecin, qui a rencontré la personne concernée, effectue lui-même les actes, procédés, techniques ou méthodes mentionnés sur le devis.
+Les dispositions du présent article sont reproduites sur chaque devis.
 
 Le quatrième paragraphe impose que ces dispositions soient reproduites sur **chaque devis** : c'est le rôle du bloc ci-dessous.
 
@@ -34,9 +34,9 @@ suivants forment la zone de signatures. Si le modèle a déjà une de ces lignes
 <p style="font-size: 8.5pt;">Les actes à visée esthétique sont réalisés dans un cadre non thérapeutique, donc non obligatoire et relèvent du choix personnel de la personne.</p>
 <p style="font-size: 8.5pt;">Événements indésirables graves : tout événement indésirable grave associé aux soins peut être déclaré sur le portail de signalement des événements sanitaires indésirables, https://signalement.social-sante.gouv.fr.</p>
 <p style="font-size: 8.5pt;"><strong>Article D. 1152-9 du code de la santé publique.</strong> Un délai minimum de cinq jours doit être respecté après la remise du devis détaillé, daté et signé par le médecin avant la réalisation de l'acte pour lequel le devis a été effectué.</p>
-<p style="font-size: 8.5pt;">« Il est possible de déroger à ce délai à la demande de la personne et s'il s'agit d'un mineur, avec l'accord des titulaires de l'autorité parentale et, s'il s'agit d'une personne majeure protégée, avec l'accord de la personne chargée de la mesure de protection juridique avec représentation relative à la personne, lorsque l'acte s'inscrit dans une série d'actes de même nature à laquelle la personne a préalablement consenti, réalisés selon la même technique et par le même médecin.</p>
-<p style="font-size: 8.5pt;">« Le médecin, qui a rencontré la personne concernée, effectue lui-même les actes, procédés, techniques ou méthodes mentionnés sur le devis.</p>
-<p style="font-size: 8.5pt;">« Les dispositions du présent article sont reproduites sur chaque devis.</p>
+<p style="font-size: 8.5pt;">Il est possible de déroger à ce délai à la demande de la personne et s'il s'agit d'un mineur, avec l'accord des titulaires de l'autorité parentale et, s'il s'agit d'une personne majeure protégée, avec l'accord de la personne chargée de la mesure de protection juridique avec représentation relative à la personne, lorsque l'acte s'inscrit dans une série d'actes de même nature à laquelle la personne a préalablement consenti, réalisés selon la même technique et par le même médecin.</p>
+<p style="font-size: 8.5pt;">Le médecin, qui a rencontré la personne concernée, effectue lui-même les actes, procédés, techniques ou méthodes mentionnés sur le devis.</p>
+<p style="font-size: 8.5pt;">Les dispositions du présent article sont reproduites sur chaque devis.</p>
 <p>Devis émis le <input class="embed-autocomplete issue_date--autocomplete" type="button" value="&lt;Date d'émission&gt;"> par <input class="embed-autocomplete issuer_name--autocomplete" type="button" value="&lt;Nom de l'émetteur&gt;">, <input class="embed-autocomplete issuer_speciality--autocomplete" type="button" value="&lt;Spécialité de l'émetteur&gt;">, RPPS <input class="embed-autocomplete issuer_id_no_1--autocomplete" type="button" value="&lt;N° RPPS de l'émetteur&gt;"></p>
 <p>Signature du médecin : <input class="embed-autocomplete issuer_sign--autocomplete" type="button" value="&lt;Signature de l'émetteur&gt;"></p>
 <p><input class="embed-autocomplete template_text--autocomplete" type="button" value="&lt;Texte prédéfini&gt;"></p>
