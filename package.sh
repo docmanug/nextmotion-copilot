@@ -22,7 +22,7 @@ done
 
 mkdir -p dist
 rm -f "$OUT"
-zip -r "$OUT" "${INCLUDE[@]}" -x "*.DS_Store" -x "*__MACOSX*" -x "*.git*" > /dev/null
+zip -r "$OUT" "${INCLUDE[@]}" -x "*.DS_Store" -x "*__MACOSX*" -x "*.git*" -x "*__pycache__*" -x "*.pyc" > /dev/null
 
 # Vérifications : plugin.json à la racine, au moins un SKILL.md
 LIST="$(unzip -Z1 "$OUT")"

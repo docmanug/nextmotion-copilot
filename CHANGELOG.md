@@ -3,6 +3,16 @@
 Toutes les évolutions notables de **Nextmotion Copilot** sont consignées ici.
 Ce projet suit le [versionnage sémantique](https://semver.org).
 
+## 2.1.0 — 2026-12-07
+
+Sixième skill : la conformité des devis au décret n° 2026-1043.
+
+- Nouveau skill `conformite-devis` : met le modèle de devis d'une clinique française en conformité avec le décret n° 2026-1043 (mentions obligatoires, délai de cinq jours, signatures) et propose le texte de dérogation.
+- Le même skill prépare l'affiche de la salle d'attente exigée par l'article D. 1152-6 (phrase imposée, diplôme ou droit d'exercice de chaque médecin) : un PDF A4 prêt à imprimer (`skills/conformite-devis/scripts/affiche_salle_attente.py`), une page HTML A4 sans reportlab, ou, sans exécution de code, l'affiche en page à part et son texte à coller.
+- Modèle de devis du plugin (`templates/fr/documents/devis.html`) mis à jour : bloc du décret, praticien émetteur (`issuer_*`), signatures à la remise et à l'accord ; texte de dérogation dans `templates/fr/documents/devis-textes-predefinis.md`, source unique pour les deux skills.
+- Notes du connecteur : outils `document_template_html_read` / `document_template_html_write` (images conservées), repli, repérage d'une copie de groupe.
+- Règle de `configurer-compte` (documents) : en France, le devis porte le bloc du décret ; avant de le créer, le pays, qui crée les devis et la signature du médecin.
+
 ## 2.0.0 — 2026-10-11
 
 Réécriture complète : le copilote passe de un à cinq skills, sur la nouvelle interface de Nextmotion.

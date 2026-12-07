@@ -8,3 +8,5 @@ dist/
 
 # Plugin eval runs (local)
 evals/results/
+__pycache__/
+*.pyc
