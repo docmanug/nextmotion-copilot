@@ -71,8 +71,8 @@ question au praticien (« À quoi sert le modèle "X" : des actes esthétiques, 
 
 Une zone de signatures déjà présente est réutilisée, jamais doublée : ajoute seulement les lignes qui manquent (depuis la
 zone de signatures du bloc), à la place où le modèle les met déjà. Pour comparer, cherche la clé, pas la mise en page.
-Une ligne « Bon pour accord, le » déjà présente est gardée telle quelle, avec à sa suite la parenthèse du bloc « (au moins
-cinq jours après la remise, sauf dérogation prévue à l'article D. 1152-9) » (`texte-legal.md`) si elle n'y est pas.
+Une ligne « Bon pour accord le » déjà présente est gardée, et complétée, si elle ne l'a pas, de la parenthèse du bloc
+« (au moins cinq jours après la remise, sauf dérogation prévue à l'article D. 1152-9) » (`texte-legal.md`).
 Les mentions légales, elles, ne se complètent jamais (§ Mot pour mot).
 
 ## Dérogation au délai de réflexion

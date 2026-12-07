@@ -30,9 +30,11 @@ Rien d'autre : ni prix, ni logo de Nextmotion, ni numéro RPPS, ni donnée de pa
 
 ## 3. Les questions, une à la fois
 
-1. **Les médecins.** Lis les collaborateurs de la clinique et propose ceux dont le rôle est médecin ou propriétaire :
-   « Votre compte compte ces médecins : … Lesquels réalisent des actes esthétiques dans ces locaux ? ». Sans connecteur,
-   demande leurs noms. Le nom s'écrit comme le médecin le veut (« Dr Claire Exemple »).
+1. **Les médecins.** Lis les collaborateurs de la clinique et propose ceux dont le rôle est médecin, plus le
+   propriétaire du compte en le signalant comme tel (il n'est pas forcément médecin) : « Voici les médecins de votre
+   compte : … Lesquels réalisent des actes esthétiques dans ces locaux ? ». Sans connecteur, demande leurs noms. Le nom
+   s'écrit comme le médecin le veut (« Dr Claire Exemple »). Seize médecins au plus par affiche : au-delà, propose une
+   affiche par salle d'attente, avec les médecins qui y reçoivent.
 2. **Le diplôme ou le droit d'exercice, médecin par médecin.** « Quel diplôme ou droit d'exercice complémentaire permet
    au Dr … de réaliser ces actes ? Recopiez-le tel qu'il figure sur le document : son intitulé et, si vous les avez,
    l'université ou le conseil de l'Ordre qui l'a délivré, et l'année. »
@@ -55,7 +57,7 @@ ci-dessus, dans l'ordre).
 {
   "clinique": "Cabinet du Dr Claire Exemple, Paris",
   "medecins": [
-    {"nom": "Dr Claire Exemple", "titre": "Diplôme d'études spécialisées de dermatologie et vénéréologie, Université Paris Cité, 2012"},
+    {"nom": "Dr Claire Exemple", "titre": "<la ligne recopiée du document, telle que le médecin l'a donnée>"},
     {"nom": "Dr Paul Exemple", "titre": ""}
   ]
 }
@@ -70,12 +72,15 @@ python3 scripts/affiche_salle_attente.py <dossier de travail>/affiche.json <doss
 
 Donne le fichier `affiche-salle-attente.pdf` au praticien. Au-delà de cinq médecins, la liste passe en deux colonnes ;
 si elle ne tient plus sur une page, le programme s'arrête : propose une affiche par salle d'attente, avec les médecins
-qui y reçoivent. Si `reportlab` manque, le programme écrit à la place
+qui y reçoivent. S'il prévient que des caractères ne s'imprimeront pas, dis lesquels et demande comment les écrire.
+Si `reportlab` manque, le programme écrit à la place
 `affiche-salle-attente.html`, une page A4 à imprimer : donne ce fichier et dis « Ouvrez-le, puis Imprimer ›
 Enregistrer en PDF ».
 
-**Sinon, ou si le programme échoue** : dessine l'affiche dans la conversation, comme une page A4 (même contenu, même
-ordre, la phrase du 1° en gros), et dis : « Imprimez cette page (Imprimer › Enregistrer en PDF). »
+**Sinon, ou si le programme échoue** : dessine l'affiche comme une page web à part, au format A4 (même contenu, même
+ordre, la phrase du 1° en gros), que le praticien peut télécharger, ouvrir et imprimer seule ; et donne aussi son texte
+en clair, prêt à coller dans un traitement de texte (Word, Pages) pour l'imprimer en grand. Ne lui dis pas d'imprimer
+la conversation.
 
 Puis, en une ligne : « Imprimez-la et affichez-la, bien visible, dans chaque salle d'attente où vous recevez des
 patients pour des actes esthétiques. » Et propose de la refaire quand un médecin arrive ou obtient son droit d'exercice.

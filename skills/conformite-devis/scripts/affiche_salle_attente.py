@@ -25,6 +25,9 @@ PIED = ("Affichage prévu par l'article D. 1152-6 du code de la santé publique 
 A_COMPLETER = "Diplôme ou droit d'exercice : ........................................................................"
 
 ENCRE, GRIS, TRAIT = "#1F2430", "#6B6F7A", "#2F6F6A"
+MAX_MEDECINS = 16  # au-delà, la liste ne tient plus lisiblement sur une page, même en deux colonnes
+TROP = ("Trop de médecins pour une page lisible : faites une affiche par salle d'attente, "
+        "avec les médecins qui y reçoivent.")
 
 
 def entete_medecins(n):
@@ -32,17 +35,34 @@ def entete_medecins(n):
             else "Diplômes ou droits d'exercice complémentaires des médecins")
 
 
+def texte(v, quoi):
+    if v is None:
+        return ""
+    if not isinstance(v, str):
+        sys.exit(f"Données invalides : {quoi} doit être un texte.")
+    return " ".join(v.split())
+
+
 def lire(chemin):
     with open(chemin, encoding="utf-8") as f:
         d = json.load(f)
-    clinique = str(d.get("clinique") or "").strip()
+    if not isinstance(d, dict) or not isinstance(d.get("medecins"), list):
+        sys.exit("Données invalides : il faut un objet avec une liste « medecins ».")
+    clinique = texte(d.get("clinique"), "« clinique »")
     medecins = []
-    for m in d.get("medecins") or []:
-        nom = str(m.get("nom") or "").strip()
-        if nom:
-            medecins.append((nom, str(m.get("titre") or "").strip()))
+    for i, m in enumerate(d["medecins"], 1):
+        if not isinstance(m, dict):
+            sys.exit(f"Données invalides : le médecin n° {i} doit être un objet avec « nom » et « titre ».")
+        nom, titre = texte(m.get("nom"), f"le nom du médecin n° {i}"), texte(m.get("titre"), f"le titre du médecin n° {i}")
+        if not nom:
+            if titre:
+                sys.exit(f"Données invalides : le médecin n° {i} a un diplôme mais pas de nom.")
+            continue
+        medecins.append((nom, titre))
     if not medecins:
         sys.exit("Aucun médecin dans les données : l'affiche porte au moins un médecin.")
+    if len(medecins) > MAX_MEDECINS:
+        sys.exit(TROP)
     return clinique, medecins
 
 
@@ -75,6 +95,27 @@ def polices():
     return "Helvetica", "Helvetica-Bold"
 
 
+def glyphes_manquants(police, textes):
+    """Les caractères que la police ne sait pas dessiner (ils sortiraient en carrés)."""
+    from reportlab.pdfbase import pdfmetrics
+    f = pdfmetrics.getFont(police)
+    table = getattr(getattr(f, "face", None), "charToGlyph", None)
+    manque = set()
+    for t in textes:
+        for ch in propre(t):
+            if ch.isspace():
+                continue
+            if table is not None:
+                if ord(ch) not in table:
+                    manque.add(ch)
+            else:
+                try:
+                    ch.encode("cp1252")
+                except UnicodeEncodeError:
+                    manque.add(ch)
+    return "".join(sorted(manque))
+
+
 def pdf(clinique, medecins, sortie):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.pagesizes import A4
@@ -84,6 +125,9 @@ def pdf(clinique, medecins, sortie):
     from reportlab.pdfgen import canvas
 
     R, G = polices()
+    manque = glyphes_manquants(R, [clinique] + [t for m in medecins for t in m])
+    if manque:
+        print(f"Attention : ces caractères ne s'imprimeront pas, à écrire autrement : {manque}", file=sys.stderr)
     W, H = A4
     marge = 22 * mm
     largeur = W - 2 * marge
@@ -140,11 +184,8 @@ def pdf(clinique, medecins, sortie):
     while total > dispo and k > 0.7:
         k = round(k - 0.05, 2)
         total, entete, cols = mesure(k, kd)
-    while total > dispo and kd > 0.4:
-        kd = round(kd - 0.05, 2)
-        total, entete, cols = mesure(k, kd)
     if total > dispo:
-        sys.exit("Trop de médecins pour une page : faites une affiche par salle d'attente, avec les médecins qui y reçoivent.")
+        sys.exit(TROP)
 
     c = canvas.Canvas(sortie, pagesize=A4)
     c.setTitle("Affichage en salle d'attente (article D. 1152-6)")
@@ -189,29 +230,49 @@ def pdf(clinique, medecins, sortie):
 
 def page_html(clinique, medecins, sortie):
     e = lambda t: html.escape(propre(t))
-    lignes = "".join(
-        f'<p class="nom">{e(nom)}</p><p class="titre{"" if titre else " vide"}">{e(titre or A_COMPLETER)}</p>'
+    fiches = "".join(
+        f'<div class="fiche"><p class="nom">{e(nom)}</p><p class="titre{"" if titre else " vide"}">{e(titre or A_COMPLETER)}</p></div>'
         for nom, titre in medecins)
     tete = f'<p class="clinique">{e(clinique)}</p>' if clinique else ""
+    deux = " deux" if len(medecins) > 5 else ""
     doc = f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Affichage en salle d'attente (article D. 1152-6)</title>
 <style>
-@page {{ size: A4; margin: 22mm; }}
-body {{ font-family: "Helvetica Neue", Arial, sans-serif; color: {ENCRE}; margin: 0; }}
+@page {{ size: A4; margin: 0; }}
+* {{ box-sizing: border-box; }}
+html, body {{ margin: 0; background: #E9EAED; }}
+body {{ font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; color: {ENCRE}; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+.page {{ position: relative; width: 210mm; height: 297mm; margin: 10mm auto; padding: 22mm 22mm 34mm; background: #fff; overflow: hidden; --k: 1; --kt: 1; }}
+@media print {{ html, body {{ background: #fff; }} .page {{ margin: 0; }} }}
 .clinique {{ font-size: 13pt; font-weight: 700; color: {GRIS}; margin: 0 0 6mm; }}
-h1 {{ font-size: 30pt; margin: 0 0 14mm; padding-bottom: 12mm; border-bottom: 1.2pt solid {ENCRE}; }}
-.phrase {{ font-size: 27pt; font-weight: 700; line-height: 1.3; border-left: 2.2mm solid {TRAIT}; padding-left: 6.8mm; margin: 0 0 18mm; }}
-h2 {{ font-size: 15pt; color: {TRAIT}; margin: 0 0 7mm; }}
-.nom {{ font-size: 18pt; font-weight: 700; margin: 8mm 0 1.5mm; }}
-.titre {{ font-size: 13.5pt; line-height: 1.35; margin: 0; }}
+h1 {{ font-size: calc(30pt * var(--kt)); margin: 0; padding-bottom: calc(14mm * var(--kt)); border-bottom: 1.2pt solid {ENCRE}; }}
+.phrase {{ font-size: calc(27pt * var(--kt)); font-weight: 700; line-height: 1.3; border-left: 2.2mm solid {TRAIT}; padding-left: 6.8mm; margin: calc(12mm * var(--kt)) 0 0; }}
+.trop {{ display: none; color: #B42318; font-size: 12pt; font-weight: 700; margin: 0 0 4mm; }}
+.page.deborde .trop {{ display: block; }}
+h2 {{ font-size: calc(15pt * var(--k)); color: {TRAIT}; margin: calc(18mm * var(--k)) 0 0; }}
+.liste.deux {{ column-count: 2; column-gap: 10mm; }}
+.fiche {{ break-inside: avoid; padding-top: calc(7.5mm * var(--k)); }}
+.nom {{ font-size: calc(18pt * var(--k)); font-weight: 700; margin: 0 0 calc(1.5mm * var(--k)); }}
+.titre {{ font-size: calc(13.5pt * var(--k)); line-height: 1.35; margin: 0; }}
 .vide {{ color: {GRIS}; }}
-footer {{ position: fixed; bottom: 0; left: 0; right: 0; font-size: 9pt; color: {GRIS}; border-top: .6pt solid #D5D7DC; padding-top: 4mm; }}
+footer {{ position: absolute; left: 22mm; right: 22mm; bottom: 18mm; font-size: 9pt; color: {GRIS}; border-top: .6pt solid #D5D7DC; padding-top: 4mm; }}
 </style></head><body>
-{tete}<h1>{e(TITRE)}</h1>
+<div class="page" id="page"><div id="contenu">
+<p class="trop">{e(TROP)}</p>{tete}<h1>{e(TITRE)}</h1>
 <p class="phrase">{e(PHRASE)}</p>
 <h2>{e(entete_medecins(len(medecins)))}</h2>
-{lignes}
-<footer>{e(PIED)}</footer>
+<div class="liste{deux}">{fiches}</div>
+</div><footer>{e(PIED)}</footer></div>
+<script>
+// comme le PDF : la liste des médecins rétrécit d'abord (jusqu'à 60 %), puis le titre et la phrase (jusqu'à 70 %)
+(function () {{
+  var page = document.getElementById("page"), c = document.getElementById("contenu");
+  var mm = page.offsetHeight / 297, dispo = (297 - 22 - 34) * mm, k;
+  for (k = 0.95; k >= 0.6 && c.offsetHeight > dispo; k = Math.round((k - 0.05) * 100) / 100) page.style.setProperty("--k", k);
+  for (k = 0.95; k >= 0.7 && c.offsetHeight > dispo; k = Math.round((k - 0.05) * 100) / 100) page.style.setProperty("--kt", k);
+  if (c.offsetHeight > dispo) page.classList.add("deborde");
+}})();
+</script>
 </body></html>
 """
     with open(sortie, "w", encoding="utf-8") as f:
