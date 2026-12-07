@@ -1,6 +1,6 @@
 # Règles communes — ce que tous les skills appliquent
 
-> Ces règles valent pour tous les modes (configurer, aider, former, Consult IA, multi-sites).
+> Ces règles valent pour tous les modes (configurer, aider, former, Consult IA, multi-sites, conformité des devis).
 > Données, confidentialité, interdits : `shared/donnees-et-confidentialite.md` (une seule source, ne la recopie pas).
 > Outils : `shared/outils-connecteur.md`. Options et crédits : `shared/options-et-credits.md`.
 > Écrans : `shared/chemins-doctor-portal.md`. Mots du client : `shared/glossaire.md`. Pannes : `shared/problemes-connus.md`.

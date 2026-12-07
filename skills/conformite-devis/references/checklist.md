@@ -5,24 +5,28 @@
 > Le texte exact à insérer est dans `texte-legal.md`. Ne supprime jamais `quote_number` ni `patient_accepted_sign`
 > (obligatoires à l'enregistrement).
 
-## Les huit points
+## Qui crée les devis : quelles clés, quelle signature
 
-| # | Point | Comment le détecter | Correction |
+Les clés `issuer_*` impriment la personne qui crée le devis dans Nextmotion ; les clés `doctor_*`, le médecin indiqué sur
+la fiche du patient, figé à la création du devis. La réponse du praticien (SKILL.md, étape 2) fixe une seule famille pour
+toute la conversation :
+
+| Réponse du praticien | Famille | Clés de l'autre famille déjà dans le modèle | Signature du médecin : qui doit l'avoir enregistrée |
 |---|---|---|---|
-| 1 | Actes et prix | `treatments` (ou `treatments_plus`) et un total (`total_price` ou `total_vat_price`) présents | Signaler seulement, ne jamais reconstruire le tableau des actes |
-| 2 | Date du devis | `issue_date` présent | L'ajouter près du bloc du praticien |
-| 3 | Praticien qui fait l'acte | `issuer_name`, avec `issuer_id_no_1` (RPPS) et `issuer_speciality`. Les clés `doctor_*` impriment le médecin référent du patient, figé à la création, et non le praticien de la ligne | Si les médecins créent eux-mêmes leurs devis : remplacer les clés `doctor_*` par leurs équivalents `issuer_*` (liste ci-dessous). Si quelqu'un d'autre les crée (secrétaire, coordinatrice) : ne pas remplacer, garder ou utiliser `doctor_*` (voir SKILL.md, étape 2) |
-| 4 | Signature du médecin | `issuer_sign` ou `doctor_sign` présent | Médecins qui créent leurs devis : `issuer_sign` (remplace `doctor_sign`), seulement quand chaque médecin émetteur a une signature enregistrée. Quelqu'un d'autre crée les devis : `doctor_sign`, sans remplacement, seulement quand le médecin du patient a une signature enregistrée |
-| 5 | Mention « non thérapeutique » (D. 1152-8, III, 2°) | Le texte contient « cadre non thérapeutique » | Bloc légal |
-| 6 | Événements indésirables graves (D. 1152-8, III, 1°) | Le texte contient « indésirables graves » | Bloc légal |
-| 7 | Article D. 1152-9 reproduit | Le texte contient « D. 1152-9 » et ses quatre paragraphes | Bloc légal |
-| 8 | Deux signatures du patient avec leurs dates | `draft_patient_accepted_sign` + `draft_accepted_date` (provisoire, le jour de la remise) et `patient_accepted_sign` + `accepted_date` (définitive, cinq jours après au plus tôt) | Zone de signatures du bloc |
+| Les médecins créent leurs devis | `issuer_*` | Chaque `doctor_*` devient son équivalent `issuer_*` (table ci-dessous) | `issuer_sign` : chaque médecin qui crée des devis |
+| Quelqu'un d'autre les crée (secrétaire, coordinatrice) | `doctor_*` | Chaque `issuer_*` devient son équivalent `doctor_*` (même table, sens inverse), jamais gardé comme « présent » ; les `doctor_*` déjà là restent telles quelles | `doctor_sign` : chaque médecin indiqué sur la fiche d'un patient |
+| Mixte ou incertain, et il confirme que le médecin de la fiche du patient est toujours celui qui fait l'acte | `doctor_*` | Comme la ligne précédente | Comme la ligne précédente |
+| Mixte ou incertain, sans cette confirmation | `issuer_*` | Comme la première ligne | Aucune : pas de signature du médecin tant que la réponse n'est pas claire |
 
-## Remplacements `doctor_*` vers `issuer_*`
+**Règle de la signature.** Une clé de signature du médecin (`issuer_sign` ou `doctor_sign`) n'est dans le modèle que si
+le praticien a confirmé que **chaque** personne de la dernière colonne a une signature enregistrée, marquée « Par
+défaut » : si l'une d'elles n'en a pas, Nextmotion refuse de créer avec ce modèle tout devis où sa signature doit
+s'imprimer. Sinon, aucune clé de signature du médecin : ne l'ajoute pas, et retire celle qui est déjà là (dans la première
+ligne, un `doctor_sign` resté là imprimerait d'ailleurs la signature du médecin de la fiche, pas celle de qui crée le
+devis). Le médecin signe alors le devis imprimé à la main avant de le remettre, jusqu'à ce que les signatures soient
+enregistrées et que le praticien demande d'ajouter la ligne.
 
-À appliquer seulement quand les médecins créent eux-mêmes leurs devis ; sinon aucun remplacement.
-
-| Ancienne clé | Nouvelle clé |
+| `doctor_*` (médecin de la fiche du patient) | `issuer_*` (personne qui crée le devis) |
 |---|---|
 | `doctor_name` | `issuer_name` |
 | `doctor_first_name` | `issuer_first_name` |
@@ -30,10 +34,31 @@
 | `doctor_speciality` | `issuer_speciality` |
 | `doctor_id_no_1` | `issuer_id_no_1` |
 | `doctor_id_no_2` | `issuer_id_no_2` |
-| `doctor_sign` | `issuer_sign` (sous la règle du point 4) |
+| `doctor_sign` | `issuer_sign` (sous la règle de la signature) |
 
-Garde le libellé et la mise en forme autour de la clé ; ne change que le nom de la clé dans `class` (et le libellé
-du `value` si celui-ci dit « médecin référent »).
+Garde le libellé et la mise en forme autour de la clé ; ne change que le nom de la clé dans `class` (et le libellé du
+`value` s'il nomme l'autre personne : « médecin référent », « émetteur »).
+
+## Les huit points
+
+| # | Point | Comment le détecter | Correction |
+|---|---|---|---|
+| 1 | Actes et prix | Au moins une de ces clés : `treatments`, `treatments_plus`, `total_price`, `sub_total_vat_incl_price`, `total_net_price`, `clinic_total_price`, `provider_total_price`, `total_price_without_extras` | Signaler seulement, ne jamais reconstruire le tableau des actes |
+| 2 | Date du devis | `issue_date` présent | L'ajouter près du bloc du praticien |
+| 3 | Praticien qui fait l'acte | Nom, spécialité et RPPS de la famille choisie (`issuer_name`, `issuer_speciality`, `issuer_id_no_1`, ou leurs équivalents `doctor_*`) | Clés de l'autre famille remplacées (§ Qui crée les devis) ; ce qui manque vient du bloc |
+| 4 | Signature du médecin | `issuer_sign` ou `doctor_sign` présent | Règle de la signature (§ Qui crée les devis) : la clé de la famille choisie si chacun a sa signature « Par défaut » ; sinon aucune, celle qui est là est retirée, et le devis imprimé se signe à la main |
+| 5 | Mention « non thérapeutique » (D. 1152-8, III, 2°) | La phrase du bloc, mot pour mot (repère : « cadre non thérapeutique ») | Bloc légal (§ Mot pour mot) |
+| 6 | Événements indésirables graves (D. 1152-8, III, 1°) | La phrase du bloc, mot pour mot (repère : « indésirables graves ») | Bloc légal (§ Mot pour mot) |
+| 7 | Article D. 1152-9 reproduit | Ses quatre paragraphes, mot pour mot (repère : « Un délai minimum de cinq jours doit être respecté » ; pas « D. 1152-9 », que porte aussi la ligne « Bon pour accord ») | Bloc légal (§ Mot pour mot) |
+| 8 | Deux signatures du patient avec leurs dates (le décret ne les impose pas : dans Nextmotion, elles prouvent la date de remise et le délai) | `draft_patient_accepted_sign` + `draft_accepted_date` (provisoire, le jour de la remise) et `patient_accepted_sign` + `accepted_date` (définitive, cinq jours après au plus tôt) | Zone de signatures du bloc |
+
+## Mot pour mot (points 5, 6 et 7)
+
+Un de ces points n'est présent que si ses phrases sont celles du bloc de `texte-legal.md`, mot pour mot (compare le
+texte sans les balises). Une paraphrase, un résumé ou une copie partielle compte comme absente. Si l'un des trois points
+n'est pas mot pour mot, retire du modèle toutes les phrases des points 5 à 7 déjà présentes, justes ou non, avec leur
+éventuel titre (« Mentions obligatoires »…), et insère les mentions du bloc entières (ses sept premiers paragraphes), à
+la place prévue par `texte-legal.md`, § 3. Ne garde jamais une paraphrase, ne complète jamais une copie partielle.
 
 ## Hors périmètre
 
@@ -44,13 +69,14 @@ question au praticien (« À quoi sert le modèle "X" : des actes esthétiques, 
 
 ## Réutiliser l'existant
 
-Une zone de signatures, un `template_text` ou une phrase légale déjà présents dans le modèle sont complétés, jamais
-dupliqués : ajoute seulement ce qui manque, à la place où le modèle les met déjà. Pour comparer, cherche la clé ou
-les mots repères du tableau ci-dessus, pas la mise en page.
+Une zone de signatures déjà présente est réutilisée, jamais doublée : ajoute seulement les lignes qui manquent (depuis la
+zone de signatures du bloc), à la place où le modèle les met déjà. Pour comparer, cherche la clé, pas la mise en page.
+Les mentions légales, elles, ne se complètent jamais (§ Mot pour mot).
 
 ## Dérogation au délai de réflexion
 
 Le modèle porte une liste `template_texts` (textes prédéfinis, choisis à la création d'un devis). La mise à jour
-remplace toute la liste : envoie donc **les textes existants plus le nouveau** (nom et contenu dans `texte-legal.md`,
-§ Texte de dérogation). Si un texte de ce nom existe déjà, n'en ajoute pas. Vérifie aussi que le modèle porte
-l'élément `template_text`, juste au-dessus des signatures du patient : ajoute-le s'il manque, réutilise-le s'il est là.
+remplace toute la liste : envoie donc **les textes existants plus le nouveau** (nom et contenu dans
+`devis-textes-predefinis.md`, à côté de ce fichier). Si un texte de ce nom existe déjà, n'en ajoute pas. Le modèle doit
+aussi porter l'élément `template_text`, où s'imprime le texte choisi : s'il y est déjà, réutilise-le là où il est (les
+textes de la clinique s'y impriment déjà) ; s'il manque, ajoute-le juste au-dessus des signatures du patient.

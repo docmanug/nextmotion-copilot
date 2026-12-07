@@ -3,7 +3,7 @@
   "name": "nextmotion-copilot",
   "version": "2.1.0",
   "displayName": "Nextmotion Copilot",
-  "description": "Le copilote Nextmotion dans Claude : configurez votre compte, trouvez de l'aide au quotidien, formez votre équipe, réglez Consult IA et gérez plusieurs cliniques, en langage naturel.",
+  "description": "Le copilote Nextmotion dans Claude : configurez votre compte, trouvez de l'aide au quotidien, formez votre équipe, réglez Consult IA, gérez plusieurs cliniques et mettez vos devis en conformité avec le décret sur la médecine esthétique, en langage naturel.",
   "author": {
     "name": "Emmanuel Elard",
     "email": "support@nextmotion.net",

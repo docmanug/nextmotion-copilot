@@ -9,12 +9,12 @@
     {
       "name": "nextmotion-copilot",
       "source": "./",
-      "description": "Configurer son compte Nextmotion, trouver de l'aide au quotidien, former son équipe, régler Consult IA et gérer plusieurs cliniques, en langage naturel.",
+      "description": "Configurer son compte Nextmotion, trouver de l'aide au quotidien, former son équipe, régler Consult IA, gérer plusieurs cliniques et mettre ses devis en conformité avec le décret sur la médecine esthétique, en langage naturel.",
       "author": { "name": "Emmanuel Elard", "email": "support@nextmotion.net" },
       "homepage": "https://www.nextmotion.net",
       "repository": "https://github.com/docmanug/nextmotion-copilot",
       "license": "LicenseRef-Nextmotion-Proprietary",
-      "keywords": ["nextmotion", "medecine-esthetique", "configuration", "formation", "consult-ia"],
+      "keywords": ["nextmotion", "medecine-esthetique", "configuration", "formation", "consult-ia", "conformite"],
       "category": "productivity"
     }
   ]

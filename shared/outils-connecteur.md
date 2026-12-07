@@ -93,7 +93,8 @@ sont des garde-fous :
 - **Étiquettes (sources, statuts de leads)** — lire : `oapi_clinic_object_label_list`
 
 ### Modèles de documents avec images : lecture et écriture du HTML
-Deux outils maison (disponibles après la prochaine mise à jour du connecteur) : `document_template_html_read` et `document_template_html_write`. Ils gardent les images du modèle sous forme de repères `nm-image:` : le HTML se relit et se renvoie sans les perdre.
+Deux outils maison, à utiliser quand le connecteur les propose (cherche-les par la fin de leur nom) : `document_template_html_read` et `document_template_html_write`. Ils remplacent chaque image du modèle par un repère `nm-image:` suivi d'un numéro (les images sont numérotées dans l'ordre de leur première apparition ; une même image porte partout le même numéro) : le HTML se relit et se renvoie sans les perdre.
+- **Repères** : un repère peut être recopié (l'écriture remet l'image à chaque endroit), par exemple dans le fond ou le pied d'une page ajoutée. Ne change jamais le texte d'un repère, n'en invente pas, ne retire pas la dernière occurrence d'une image : l'écriture serait refusée.
 - **Quand** : dès que tu modifies le HTML d'un modèle qui contient des images (logo, en-tête, pied de page). L'écriture est une modification partielle : seul ce que tu envoies change.
 - **Repli** : sans ces outils, `oapi_document_template_retrieve` puis `oapi_document_template_update` ne conviennent qu'à un modèle sans image et de moins de 40 000 caractères ; sinon, ne touche pas au modèle et guide le client à l'écran.
 - **Copie de groupe** : dans la liste des modèles, une copie issue d'un modèle de groupe se repère à `has_source` ; ne la modifie pas ici sans l'accord du client.

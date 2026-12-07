@@ -1,7 +1,7 @@
 # Texte légal : décret n° 2026-1043 et bloc à insérer
 
-> Source : Décret n° 2026-1043 du 12 novembre 2026 (JORF n°0266 du 14/11/2026, texte n°18, NOR SFHH2628760D), article 1er, extrait.
-> Copié le 07/12/2026 de la reproduction intégrale du JO (kohenavocats.com, source DILA), recoupé par extraits avec Légifrance (JORFTEXT000055087571) le même jour.
+> Source : Décret n° 2026-1043 du 12 novembre 2026, article 1er, extrait. Journal officiel : JORF n°0266 du 14/11/2026,
+> texte n°18, NOR SFHH2628760D. Légifrance : JORFTEXT000055087571. Copié le 07/12/2026.
 > Portail désigné par D. 1413-58 : portail de signalement des événements sanitaires indésirables, https://signalement.social-sante.gouv.fr (répond le 07/12/2026).
 >
 > Le texte ci-dessous est recopié mot pour mot : ne le reformule jamais, ne le raccourcis pas, ne change ni les
@@ -26,8 +26,10 @@ Le quatrième paragraphe impose que ces dispositions soient reproduites sur **ch
 
 À placer après les totaux et avant la zone de signatures du modèle, tel quel (paragraphes seulement, jamais de
 `<table>`). Les sept premiers paragraphes (du titre jusqu'à « Les dispositions du présent article sont reproduites sur chaque
-devis. ») forment les mentions ; « Devis émis le… » et tout ce qui suit forment la zone de signatures. Si le modèle a déjà une de ces lignes, complète-le au lieu de la doubler
-(voir `checklist.md`, § Réutiliser l'existant).
+devis. ») forment les mentions ; « Devis émis le… » et tout ce qui suit forment la zone de signatures. Ce que le modèle
+porte déjà suit `checklist.md` : les mentions, § Mot pour mot (remplacées, jamais complétées) ; la zone de signatures,
+§ Réutiliser l'existant ; l'élément `template_text`, § Dérogation (s'il est déjà ailleurs dans le modèle, la ligne
+`template_text` du bloc n'est pas écrite).
 
 ```html
 <p style="font-size: 8.5pt; margin-top: 12px;"><strong>Mentions obligatoires (décret n° 2026-1043 du 12 novembre 2026)</strong></p>
@@ -46,23 +48,14 @@ devis. ») forment les mentions ; « Devis émis le… » et tout ce qui suit fo
 <p>Signature du patient : <input class="embed-autocomplete patient_accepted_sign--autocomplete" type="button" value="&lt;Signature du patient&gt;"></p>
 ```
 
-**Règle de la personne qui crée les devis** : quand quelqu'un d'autre que le médecin crée les devis (secrétaire,
-coordinatrice), dans le bloc ci-dessus `issuer_name`, `issuer_speciality`, `issuer_id_no_1` et `issuer_sign` deviennent
-`doctor_name`, `doctor_speciality`, `doctor_id_no_1` et `doctor_sign` (libellés « Nom du médecin », etc.), le reste
-inchangé.
-
-**Règle de la signature du médecin** : n'écris pas la ligne « Signature du médecin » tant que le praticien n'a pas
-confirmé que chaque médecin qui émet des devis a enregistré sa signature (sinon Nextmotion refuse d'émettre le devis).
-Sans cette ligne, garde le reste du bloc.
+**Clés du praticien et signature du médecin** (`checklist.md`, § Qui crée les devis, seule règle) : le bloc est écrit
+avec les clés `issuer_*`. Quand la famille retenue est `doctor_*`, `issuer_name`, `issuer_speciality`, `issuer_id_no_1` et
+`issuer_sign` y deviennent `doctor_name`, `doctor_speciality`, `doctor_id_no_1` et `doctor_sign` (libellés « Nom du
+médecin », etc.), le reste inchangé. La ligne « Signature du médecin » n'est écrite que si la règle de la signature le
+permet ; sans elle, le reste du bloc est gardé, et le médecin signe le devis imprimé à la main avant de le remettre.
 
 ## 4. Texte de dérogation
 
-Nom : « Dérogation au délai de réflexion »
-
-Contenu :
-
-```html
-<p>À ma demande, cet acte s'inscrit dans une série d'actes de même nature à laquelle j'ai préalablement consenti, réalisés selon la même technique et par le même médecin. Je renonce au délai de réflexion de cinq jours prévu à l'article D. 1152-9 du code de la santé publique.</p>
-```
-
-Ce texte s'ajoute aux textes prédéfinis du modèle (voir `checklist.md`, § Dérogation).
+Nom et contenu : `devis-textes-predefinis.md`, à côté de ce fichier (copie, tenue identique automatiquement, du texte
+source des modèles du plugin). Ce texte s'envoie tel quel et s'ajoute aux textes prédéfinis du modèle (voir
+`checklist.md`, § Dérogation).
