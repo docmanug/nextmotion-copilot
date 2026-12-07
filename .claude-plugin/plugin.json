@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "nextmotion-copilot",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "displayName": "Nextmotion Copilot",
   "description": "Le copilote Nextmotion dans Claude : configurez votre compte, trouvez de l'aide au quotidien, formez votre équipe, réglez Consult IA et gérez plusieurs cliniques, en langage naturel.",
   "author": {
@@ -23,6 +23,7 @@
     "devis",
     "consult-ia",
     "formation",
-    "multi-cliniques"
+    "multi-cliniques",
+    "conformite"
   ]
 }

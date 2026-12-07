@@ -67,7 +67,7 @@ sont des garde-fous :
 - **Horaires d'ouverture** — lire : `oapi_calendar_opening_hour_retrieve`, `oapi_clinic_calendar_opening_hour_list` ; écrire : `oapi_calendar_opening_hour_update`, `oapi_clinic_calendar_opening_hour_create` ; supprimer (interdit) : `oapi_calendar_opening_hour_destroy`
 - **Inventaire / produits** — lire : `oapi_clinic_global_product_list`, `oapi_clinic_product_list`, `oapi_clinic_product_retrieve` ; écrire : `oapi_clinic_product_create`, `oapi_clinic_product_update` ; supprimer (interdit) : `oapi_clinic_product_destroy`
 - **Machines / équipements** — lire : `oapi_appointment_device_retrieve`, `oapi_clinic_appointment_device_list` ; écrire : `oapi_appointment_device_update`, `oapi_clinic_appointment_device_create` ; supprimer (interdit) : `oapi_appointment_device_destroy`
-- **Modèles de documents** — lire : `oapi_clinic_document_template_list`, `oapi_document_template_autocomplete_list`, `oapi_document_template_retrieve` ; écrire : `oapi_clinic_document_template_create`, `oapi_document_template_duplicate`, `oapi_document_template_update` ; supprimer (interdit) : `oapi_document_template_destroy`
+- **Modèles de documents** — lire : `oapi_clinic_document_template_list`, `oapi_document_template_autocomplete_list`, `oapi_document_template_retrieve` ; écrire : `oapi_clinic_document_template_create`, `oapi_document_template_duplicate`, `oapi_document_template_update` ; HTML sans perte des images : `document_template_html_read`, `document_template_html_write` (voir ci-dessous) ; supprimer (interdit) : `oapi_document_template_destroy`
 - **Modèles e-mail / SMS / WhatsApp** — lire : `oapi_clinic_communication_template_list`, `oapi_communication_template_autocomplete_list`, `oapi_communication_template_retrieve` ; écrire : `oapi_communication_template_update`
 - **Montages photo** [dossiers patient] — lire : `oapi_patient_media_montage_list` (contenu médical : lecture ciblée)
 - **Motifs de consultation (niveaux 2 et 3)** — lire : `oapi_clinic_sub_visit_type_list`, `oapi_clinic_visit_type_list`, `oapi_sub_visit_type_retrieve`, `oapi_visit_type_retrieve` ; écrire : `oapi_clinic_visit_type_create`, `oapi_clinic_visit_type_opening_hour_list`, `oapi_clinic_visit_type_reorder`, `oapi_visit_type_update` ; supprimer (interdit) : `oapi_visit_type_destroy`
@@ -91,6 +91,12 @@ sont des garde-fous :
 - **Visites** [dossiers patient] — lire : `oapi_clinic_visit_list`, `visit_retrieve` (contenu médical : lecture ciblée) ; écrire : `oapi_clinic_visit_create` (contenu médical : ne pas écrire), `visit_update` (contenu médical : ne pas écrire) ; supprimer (interdit) : `visit_destroy`
 - **Webhooks** — lire : `oapi_clinic_webhook_list`, `oapi_webhook_retrieve` ; écrire : `oapi_clinic_webhook_create` (sur demande explicite ; événements patient, devis, facture, paiement seulement), `oapi_webhook_update` (sur demande explicite) ; supprimer (interdit) : `oapi_webhook_destroy`
 - **Étiquettes (sources, statuts de leads)** — lire : `oapi_clinic_object_label_list`
+
+### Modèles de documents avec images : lecture et écriture du HTML
+Deux outils maison (disponibles après la prochaine mise à jour du connecteur) : `document_template_html_read` et `document_template_html_write`. Ils gardent les images du modèle sous forme de repères `nm-image:` : le HTML se relit et se renvoie sans les perdre.
+- **Quand** : dès que tu modifies le HTML d'un modèle qui contient des images (logo, en-tête, pied de page). L'écriture est une modification partielle : seul ce que tu envoies change.
+- **Repli** : sans ces outils, `oapi_document_template_retrieve` puis `oapi_document_template_update` ne conviennent qu'à un modèle sans image et de moins de 40 000 caractères ; sinon, ne touche pas au modèle et guide le client à l'écran.
+- **Copie de groupe** : dans la liste des modèles, une copie issue d'un modèle de groupe se repère à `has_source` ; ne la modifie pas ici sans l'accord du client.
 
 ## 4. Règles de forme (ce qui fait échouer un appel)
 **Modifier = relire puis renvoyer l'objet complet.** Presque tous les outils `*_update` sont des remplacements complets :

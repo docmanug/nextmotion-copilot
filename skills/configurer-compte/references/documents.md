@@ -90,8 +90,11 @@ droit à l'image, compte rendu ; acompte et avoir rattachés à la facture ; adm
   son devis à l'iPad, dans son portail, ou à distance par « Envoyer en signature » (lien par e-mail ; des crédits de signature
   sont inclus chaque mois ; un rappel consomme un crédit). **Blocs de texte prédéfinis** : `template_texts` (`name` + `content`)
   et le champ `template_text` dans le modèle ; propose 2 ou 3 blocs (conditions de règlement, annulation) sans valeur
-  juridique affirmée. **Délai de réflexion et validité** : ne les écris pas en dur ; mets-les dans un bloc prédéfini « à valider
-  avec votre assurance ou votre Ordre ».
+  juridique affirmée. **Délai de réflexion et validité** : en France, le modèle de devis
+  porte le bloc du décret n° 2026-1043 (mentions obligatoires, délai de cinq jours de l'article D. 1152-9) ; le `devis.html` du
+  plugin l'a déjà, mot pour mot. Un modèle existant se met à niveau avec le skill `conformite-devis`. Hors de France, l'ancienne
+  règle : validité dans un bloc prédéfini « à valider avec votre assurance ou votre Ordre », jamais en dur. Le texte prédéfini
+  « Dérogation au délai de réflexion » (contenu dans `skills/conformite-devis/references/texte-legal.md`) se crée avec le modèle.
 - **Facture** : zone de signature du patient facultative (`patient_sign`, `patient_sign_date`).
 - **Plusieurs praticiens** : demande si chacun a son en-tête. `doctor` = identifiant du praticien (le modèle est choisi pour lui
   et la facture sort sous sa société : à valider avec le comptable). Nommage possible

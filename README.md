@@ -6,7 +6,7 @@ Pour les cliniques d'esthétique : médecin, secrétaire, gérant, nouveau colla
 
 ## Ce que fait le plugin
 
-Cinq compétences, que Claude choisit tout seul selon votre demande. Vous pouvez aussi les appeler à la main en tapant leur nom dans la conversation.
+Six compétences, que Claude choisit tout seul selon votre demande. Vous pouvez aussi les appeler à la main en tapant leur nom dans la conversation.
 
 | Compétence | Pour quoi faire | Appel à la main |
 |---|---|---|
@@ -15,6 +15,7 @@ Cinq compétences, que Claude choisit tout seul selon votre demande. Vous pouvez
 | **Former l'équipe** | Un parcours d'accueil adapté au rôle : propriétaire, médecin, secrétaire. | `/nextmotion-copilot:former-equipe` |
 | **Consult IA** | Régler Consult IA, Nextmotion Local, la dictée, et retrouver le « Bilan de vos consultations ». | `/nextmotion-copilot:consult-ia` |
 | **Plusieurs cliniques** | Gérer un groupe : Claude demande toujours quelle clinique avant d'agir. | `/nextmotion-copilot:multi-sites` |
+| **Conformité des devis** | Mettre vos modèles de devis en conformité avec le décret n° 2026-1043 : mentions obligatoires, délai de cinq jours, signatures. | `/nextmotion-copilot:conformite-devis` |
 
 Claude répond **dans votre langue** (français par défaut). Les modèles fournis (consentements, motifs, notes) sont en français.
 

@@ -36,7 +36,7 @@ création, avec tes mots.
 | Fichier | Type | Champs obligatoires | À savoir |
 |---|---|---|---|
 | `ordonnance.html` | 0 | `content` | Mise en page (en-tête, contenu, signature) ; les textes d'ordonnance types se saisissent à l'écran. Pied de page « En cas d'urgence… 15 (Samu) ». |
-| `devis.html` | 1 | `quote_number` **et** `patient_accepted_sign` | **Signature du patient obligatoire.** Mentions légales par `company_*` (Entité de facturation). Un bloc de texte prédéfini accueille validité et conditions. |
+| `devis.html` | 1 | `quote_number` **et** `patient_accepted_sign` | **Signature du patient obligatoire.** Mentions légales par `company_*` (Entité de facturation). Porte le bloc du décret n° 2026-1043 (délai de cinq jours) ; le texte prédéfini « Dérogation au délai de réflexion » se crée avec lui. |
 | `facture.html` | 2 | `invoice_number` | Dernière ligne = signature facultative du patient : retire-la si le client n'en veut pas. Option Facturation. |
 | `facture-acompte.html` | 3 | `deposit_invoice_number` | Se rattache à une facture (`master`). Option Facturation. |
 | `avoir.html` | 4 | `credit_note_number` | Se rattache à une facture (`master`). Option Facturation. |
