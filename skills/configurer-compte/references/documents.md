@@ -128,6 +128,12 @@ droit à l'image, compte rendu ; acompte et avoir rattachés à la facture ; adm
   ni ne la conseille sans accord explicite** : elle est irréversible (identité légale verrouillée, documents scellés non
   modifiables, corrections par avoir).
 - **Numérotation** : ne supprime jamais le champ de numéro, ne force jamais un numéro ; erreur = avoir + nouvelle facture.
+  **Format propre à chaque société de facturation** : dans Paramètres › Comptabilité › Entité de facturation, la fiche de la société
+  (clinique ou praticien) porte une section « Numérotation » avec quatre formats : Factures, Devis, Factures d'acompte, Avoirs. Chaque
+  champ montre en aperçu à quoi ressembleront les numéros. Le format doit contenir l'année et le numéro (cases « année » et
+  « numéro » proposées dans le champ), ne pas commencer par eux, et ne pas utiliser d'accolades ni de barres obliques. Une fois le
+  **scellement NF525 activé, les formats sont verrouillés** : demande-les donc avant, et au comptable s'il y a un doute. Écran
+  seulement : guide, ne propose jamais de changer le format d'une société qui a déjà émis des documents sans accord explicite.
 - **Ordonnance** : deux écrans distincts. La **mise en page** (en-tête, `content`, signature) est le document type 0 :
   Paramètres › Documents › Ordonnances (tu la crées ; l'option « Filtrer les modèles par praticien » existe). Les **textes
   d'ordonnance prêts à l'emploi** se saisissent à l'écran : Paramètres › Mes prescriptions (pas d'outil), puis se lient aux

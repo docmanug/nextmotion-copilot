@@ -13,7 +13,7 @@ Six compétences, que Claude choisit tout seul selon votre demande. Vous pouvez 
 | **Configurer le compte** | Découvrir votre activité, puis régler le compte : motifs, traitements, tarifs, consentements, devis et factures, agenda, messages. | `/nextmotion-copilot:configurer-compte` |
 | **Aide au quotidien** | Répondre à « comment je fais ? » : agenda, dossier patient, devis, factures, encaissements, messages, tableaux de bord, application iPhone et iPad, portail patient. | `/nextmotion-copilot:aide-quotidien` |
 | **Former l'équipe** | Un parcours d'accueil adapté au rôle : propriétaire, médecin, secrétaire. | `/nextmotion-copilot:former-equipe` |
-| **Consult IA** | Régler Consult IA, Nextmotion Local, la dictée, et retrouver le « Bilan de vos consultations ». | `/nextmotion-copilot:consult-ia` |
+| **Consult IA** | Régler Consult IA, Nextmotion Local et la dictée. | `/nextmotion-copilot:consult-ia` |
 | **Plusieurs cliniques** | Gérer un groupe : Claude demande toujours quelle clinique avant d'agir. | `/nextmotion-copilot:multi-sites` |
 | **Conformité des devis** | Mettre vos modèles de devis en conformité avec le décret n° 2026-1043 : mentions obligatoires, délai de cinq jours, signatures ; et préparer l'affiche de votre salle d'attente, en PDF prêt à imprimer. | `/nextmotion-copilot:conformite-devis` |
 
@@ -64,7 +64,7 @@ Pas à pas détaillé et dépannage : [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## Mettre à jour
 
-Une nouvelle version n'arrive pas toujours toute seule.
+Une nouvelle version sort chaque mois, avec les nouveautés du logiciel. Elle n'arrive pas toujours toute seule.
 
 - **Claude Desktop / claude.ai** : Personnaliser › Plugins, ouvrez la place de marché Nextmotion, cliquez sur **Vérifier les mises à jour**. Activez **Synchroniser automatiquement** pour ne plus y penser.
 - **Claude Code** : `/plugin marketplace update`.
@@ -75,7 +75,7 @@ Claude annonce la version du plugin dans sa première réponse, pour que vous pu
 
 - Vos données sont hébergées par Nextmotion sur des serveurs certifiés HDS (hébergeur de données de santé).
 - Claude règle le compte, vous forme et vous aide au quotidien. Il lit un dossier patient seulement quand vous lui posez une question sur ce patient, et n'y écrit qu'à votre demande, après un récapitulatif (fiche administrative, rendez-vous, appel, devis ou facture provisoire).
-- Il ne supprime ni ne fusionne aucun dossier, n'écrit jamais de contenu médical (notes, comptes rendus, antécédents, ordonnances) et n'envoie aucun message à vos patients. Les actes légaux (valider une facture, encaisser, faire signer) restent à vous.
+- Il ne supprime ni ne fusionne aucun dossier, n'écrit jamais de contenu médical (notes, comptes rendus, antécédents, ordonnances) et n'envoie aucun message à vos patients, sauf une exception : sur votre demande, il peut envoyer **un** devis validé ou **un** consentement en attente en signature à distance, après vous avoir montré le document, le patient et l'adresse qui recevra le lien, et seulement après votre « oui ». Il ne signe jamais à la place de quelqu'un ; valider une facture et encaisser restent à vous.
 - Nextmotion enregistre quelles actions Claude effectue (par exemple « création d'un motif »), jamais le contenu de vos dossiers.
 - Pour couper l'accès : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 

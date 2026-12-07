@@ -16,17 +16,17 @@ et dans les tutos **Consult IA**. Elle ne se confond pas avec toi (le plugin « 
 | **Dictée** | Vous dictez, l'IA met en forme | Note de consultation, barre ⌘K | l'option **Copilot IA** (minutes) |
 | **Barre ⌘K « Demander à l'IA »** | Lance des actions à partir d'une phrase | Toutes les pages | toutes les cliniques |
 | **Jarvis** | Assistant en bulle : répond, montre le chemin | Bas droite de l'écran | toutes les cliniques |
-| **Nextmotion Local** | Fait tourner l'IA sur un Mac du cabinet | Paramètres › IA | disponible, sans minutes décomptées |
-| **Téléphonie IA** | Un agent répond au téléphone du cabinet | Paramètres › Téléphonie | l'option **Téléphonie IA** |
+| **Nextmotion Local** | Fait tourner l'IA sur un ordinateur du cabinet, garde une copie de vos données | Paramètres › IA, et menu de votre avatar › Assistance à distance | disponible, sans minutes décomptées |
+| **Téléphonie IA** | Un agent répond au téléphone du cabinet (skill **aide-quotidien**, `references/telephonie.md`) | Paramètres › Téléphonie | l'option **Téléphonie IA** |
 | **Analyse de peau** | Analyse IA d'une photo de peau | App iPhone | l'option **Analyse de peau** |
-| **Bilan de vos consultations** | Rapport mensuel sur ce qui s'est dit | Tableau de bord | clients **Consult IA** |
+| **Bilan de vos consultations** | Rapport mensuel sur ce qui s'est dit | Tableau de bord | **cliniques pilotes** seulement (voir `references/rapports-et-bilan.md`) |
 
 Pour savoir ce qu'une clinique a : `oapi_clinic_feature_list` (voir `shared/options-et-credits.md`). Si la lecture échoue,
 **n'affirme rien** et demande au client ce qu'il voit (un cadenas = fonction non incluse). Aucun prix, jamais.
 Pas d'achat d'option à proposer avant la fin du parcours d'installation du client.
 
 Détail : dictée, ⌘K, Jarvis → `references/dictee-cmdk-jarvis.md` · IA sur Mac → `references/nextmotion-local.md` ·
-bilan, tableau de bord, téléphonie, peau → `references/rapports-et-bilan.md` · pannes → `references/depannage-ia.md`.
+bilan, tableau de bord, peau → `references/rapports-et-bilan.md` · téléphonie → skill aide-quotidien, `references/telephonie.md` · pannes → `references/depannage-ia.md`.
 
 ## 2. Enregistrer une consultation sur le web
 
@@ -36,7 +36,8 @@ bilan, tableau de bord, téléphonie, peau → `references/rapports-et-bilan.md`
 2. Dans la barre du haut, cliquez sur l'étoile **Ouvrir Copilot IA**. La fenêtre « Enregistrement Copilot IA » a trois
    onglets : **Transcription**, **Zones**, **Instructions**.
 3. Onglet **Zones** : cochez ce que l'IA doit remplir (voir § 3).
-4. Onglet **Transcription** : choisissez le **Micro** (par défaut « Micro par défaut du système »), puis
+4. Onglet **Transcription** : choisissez le **Micro** (par défaut « Micro par défaut du système »), puis la
+   **Consultation** où classer l'enregistrement (voir « Choisir la consultation » plus bas), puis
    **Démarrer l'écoute**. L'écran affiche « En cours d'écoute » et la « Transcription en direct ».
 5. **Pause** / **Reprendre** autant que nécessaire (« Écoute en pause »).
 6. **Terminer**. L'écran dit « Synchronisation en cours… » puis « Votre transcription a été synchronisée avec succès ».
@@ -44,6 +45,28 @@ bilan, tableau de bord, téléphonie, peau → `references/rapports-et-bilan.md`
 
 Navigateur : Chrome, Edge ou Safari à jour, sur app.nextmotion.net. Le micro est rarement la cause d'un souci : voir
 `references/depannage-ia.md`.
+
+### Choisir la consultation où classer l'enregistrement
+Sur l'onglet **Transcription**, avant et pendant l'écoute, le champ **Consultation** propose :
+- **Nouvelle visite** (« L'IA choisit le motif ») : une nouvelle consultation est créée, comme avant ;
+- les **Rendez-vous** du jour de ce patient ;
+- les **Consultations** du jour de ce patient qui ne sont pas reliées à un rendez-vous.
+Quand une consultation ou un rendez-vous de l'heure est proche (dans les quatre heures), l'écran la **présélectionne** :
+vérifiez que c'est la bonne. Sinon « Nouvelle visite » est choisie. Les rendez-vous affichés dépendent des droits de
+la personne sur l'agenda.
+- Si l'enregistrement va dans une consultation qui **a déjà une note**, un extrait s'affiche et deux choix :
+  **Ajouter le résumé à la suite** (choix par défaut, ce qui a déjà été écrit reste) ou **Remplacer la note**.
+  Dites-le avant que le client démarre : « Remplacer la note » efface ce qui était écrit.
+- Dans une consultation existante, le **motif reste celui de cette consultation** : l'IA ne choisit pas un autre
+  sous-motif. Les champs de la bolt note du motif sont remplis depuis la transcription (en gardant les réponses déjà
+  données si l'on ajoute à la suite).
+- Si l'enregistrement est tombé dans la mauvaise consultation, la note se corrige à la main dans le dossier : tu ne
+  déplaces pas le texte toi-même.
+
+### Si l'IA est très sollicitée
+Quand le service d'IA est saturé, Consult IA **relance le résumé tout seul** quelques fois, à quelques secondes
+d'intervalle. Le client n'a rien à faire : il attend un peu avant de s'inquiéter. Si la note affiche quand même
+« Transcript summary request failed » (phrase restée en anglais), voir `references/depannage-ia.md` § 7.
 
 ### Après « Terminer » : où regarder
 - Carte **Dernière visite** : le compte rendu. Le **Journal** : la consultation créée (à l'heure réelle).
@@ -97,8 +120,10 @@ l'onglet **Zones** : ne les présente pas comme deux réglages indépendants ; a
 que l'autre endroit montre la même chose. Section **Où s'exécute l'IA** : voir `references/nextmotion-local.md`.
 
 ### Un interrupteur par collaborateur — Paramètres › Collaborateurs › fiche › « Consult AI »
-Libellé resté en anglais dans l'interface (« Accès aux fonctionnalités d'IA »). **Activé par défaut** pour chaque nouveau
-collaborateur. C'est lui qui autorise Consult IA sur iPhone/iPad. Grisé si l'option n'est pas incluse ou s'il n'y a plus
+Libellé resté en anglais dans l'interface (« Accès aux fonctionnalités d'IA »). **Activé par défaut pour tous les
+collaborateurs**, y compris ceux déjà présents : depuis le 1er octobre 2026 ce réglage a été allumé pour tout le monde,
+et les minutes Copilot IA de la clinique restent la limite. Une clinique peut **éteindre un collaborateur** (par exemple
+un poste qui ne doit pas enregistrer). C'est lui qui autorise Consult IA sur iPhone/iPad. Grisé si l'option n'est pas incluse ou s'il n'y a plus
 de minutes (« Aucun crédit Consult AI restant disponible »).
 
 ### Préparer le compte pour que Consult IA soit bon

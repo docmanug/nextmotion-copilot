@@ -1,4 +1,4 @@
-# Chiffres, rapports, Bilan de vos consultations, téléphonie IA, analyse de peau
+# Chiffres, rapports, Bilan de vos consultations (pilote), téléphonie IA (renvoi), analyse de peau
 
 > Données : `shared/donnees-et-confidentialite.md` (des **totaux** par défaut ; jamais de notes parcourues en masse).
 > Plusieurs cliniques : skill **multi-sites**. Options : `shared/options-et-credits.md`.
@@ -29,7 +29,13 @@ statistiques de la clinique (`oapi_clinic_statistics_treatment_types`, `…_trea
 - **Mon usage / Votre bilan du trimestre** (menu de l'avatar) : tu **n'inventes rien** de son contenu, tu ne cites aucun
   prix de cet écran et tu renvoies vers le conseiller Nextmotion.
 
-## 3. Bilan de vos consultations
+## 3. Bilan de vos consultations (cliniques pilotes)
+**C'est un pilote.** Il n'est ouvert que sur les cliniques où Nextmotion l'a activé (un interrupteur par clinique) et
+pour les personnes qui ont le droit de le voir. **Ne le propose jamais** comme une fonction que le client peut
+« activer » ou demander à Claude, et ne dis pas qu'il arrivera chez lui : si le client ne voit pas la carte, réponds
+« Cette fonction n'est pas encore ouverte sur votre compte » et, s'il le souhaite, renvoie vers son conseiller
+Nextmotion, sans promesse de date. Ce qui suit sert à **expliquer** le bilan à un client qui l'a déjà.
+
 Un rapport **rédigé par l'IA chaque mois** à partir des consultations enregistrées avec Consult IA et des devis,
 rendez-vous et factures qui ont suivi.
 
@@ -55,7 +61,8 @@ toutes les consultations avec Consult IA. Une dictée de note ou un test de micr
 
 **Avertissement à répéter :** « Rédigé par l'IA… Il peut se tromper : vérifiez avant d'agir. »
 **Droits :** le bilan s'affiche pour les personnes qui ont le droit de le voir (Paramètres › Collaborateurs).
-**Sans Consult IA** : la carte propose « Ajouter Consult IA » avec un exemple fictif.
+**Sans Consult IA** : la carte propose « Ajouter Consult IA » avec un exemple fictif (uniquement sur une clinique où le
+pilote est ouvert).
 **Plusieurs cliniques :** le bilan du groupe est dans la vue de groupe (skill multi-sites).
 
 **Ce que tu fais et ne fais pas :** tu **expliques** où il est et comment le lire. Tu **ne lis pas** le bilan à la place
@@ -64,21 +71,10 @@ Pour « combien de devis oubliés ? », renvoie vers la carte. Si le client ne l
 encore ouverte sur votre compte », conseiller Nextmotion.
 
 ## 4. Téléphonie IA (l'agent qui répond au téléphone)
-**Option :** Téléphonie IA (+ minutes d'appel). **Où :** **Paramètres › Téléphonie** (onglets **Agent · Qualification ·
-Transferts · Forfait**). Si l'option manque : fonction grisée avec cadenas. **Tu guides**, tu ne peux pas la configurer.
-Assistant « Configurez votre standard téléphonique », en six étapes :
-1. **Nom et instructions** de l'agent (bouton **Rédiger avec Jarvis** pour une première version).
-2. **Langue, voix, phrase d'accueil, durée maximale** d'un appel.
-3. **Enregistrement des appels** : Désactivé / Transcrire puis supprimer l'audio / Transcrire et conserver l'audio.
-   Rappel de l'écran : **en France, laissez désactivé sauf base légale documentée.**
-4. **Obtenir mon numéro** : un numéro français est attribué (facturé chaque mois).
-5. **Redirigez les appels du cabinet vers l'agent** (renvoi total, débordement, occupé ou injoignable ; l'écran
-   donne un guide par opérateur).
-6. **Appel test** — **faites-le avant de rediriger la ligne.**
-Ensuite : modes de réception (horaires, fermetures), conditions de **transfert** (mots-clés, durée), **qualification**
-des appels par statuts, mise en pause, solde de minutes (Forfait / À la demande / Acheter).
-**Journal des appels :** **Appels** (menu de gauche) › **Exporter** (CSV, Excel ou PDF). Tu ne peux pas lire les appels
-par le connecteur.
+**Option :** Téléphonie IA (+ minutes d'appel), dans **Paramètres › Téléphonie**. Tout ce qui la concerne (assistant de
+configuration, appel test, transferts, qualification des appels, solde de minutes, journal des appels) est dans le skill
+**aide-quotidien** : renvoie-y le client et ne le détaille pas ici. Si l'option manque, la fonction est grisée avec un
+cadenas (`shared/regles-communes.md` § 9). Tu ne peux pas la configurer ni lire les appels par le connecteur.
 
 ## 5. Analyse de peau (option)
 Option payante (« Analyse de peau »), **lancée depuis l'application iPhone/iPad** : écran « Derniers conseils avant de

@@ -3,6 +3,29 @@
 Toutes les évolutions notables de **Nextmotion Copilot** sont consignées ici.
 Ce projet suit le [versionnage sémantique](https://semver.org).
 
+## 2.2.0 — 2026-12-07
+
+Le plugin rattrape le logiciel : tout ce qui est en production au 7 décembre 2026, et une version par mois à partir de maintenant.
+
+**Ce que Claude sait de nouveau**
+- Nouvelle fiche partagée `shared/nouveautes.md` : une ligne par nouveauté sortie depuis octobre 2026, avec l'endroit où la trouver. Claude la lit quand le client demande « c'est nouveau ? » ou « je ne vois plus… ».
+- Nouvelle fiche téléphonie (`aide-quotidien`, `references/telephonie.md`) : agent vocal, les cinq onglets de Paramètres › Téléphonie, onglet « À revoir », minutes et recharge, appel test, transferts.
+- Fiches mises à jour dans les cinq skills historiques : facture en quatre boutons et paiements scellés, rendez-vous suspendus par une absence, frais annexes, carte « Envoi d'e-mails » (nom de l'expéditeur et adresse de réponse, sans passer par le support), boîtes mail connectées et e-mails dans le dossier, codes promo, rubriques du portail patient et liens d'invitation derrière l'icône du portail, verrouillage par code PIN, rapports, groupes de cliniques.
+- Corrections de ce que le plugin disait faux : signature à distance sans compte patient, Consult IA ouvert à tous, liens du portail, chemins de la facturation de l'abonnement et des rubriques du portail.
+
+**Connecteur**
+- Claude peut envoyer lui-même **un** devis validé ou **un** consentement en signature à distance, après un récapitulatif (le document, le patient, l'adresse qui recevra le lien) et un « oui » explicite. Il ne signe jamais à la place de quelqu'un.
+- Outils du connecteur à jour : demandes de signature, documents du patient, liste des avoirs.
+
+**Pilotes**
+- « Bilan de vos consultations » et la synchronisation Doctolib sont décrits comme des pilotes : Claude ne les propose pas et renvoie vers le conseiller si le client en parle.
+
+**Évaluations**
+- Huit cas nouveaux (18 à 25) : facture finale et paiement, envoi d'un devis en signature par Claude, rendez-vous suspendus, photos bloquées sur l'iPad, réponses des patients non reçues, appels à revoir, un modèle de devis pour toutes les cliniques d'un groupe, Consult IA sur la mauvaise visite. Critères des cas 03 et 12 revus pour l'envoi par Claude.
+
+**Une version par mois**
+- `scripts/nouveautes.py` prépare le brouillon du mois à partir des notes de nouveautés ; la procédure est dans `docs/VERSION-MENSUELLE.md`. Prochaine version : 2.3.0, début janvier 2027.
+
 ## 2.1.0 — 2026-12-07
 
 Sixième skill : la conformité des devis au décret n° 2026-1043.
@@ -27,7 +50,7 @@ Réécriture complète : le copilote passe de un à cinq skills, sur la nouvelle
 - Descriptions rédigées avec les phrases réelles des clients pour un déclenchement fiable, dont « configure mon compte Nextmotion ».
 
 **IA**
-- Consult IA, Nextmotion Local, dictée, Jarvis et « Bilan de vos consultations » ont leur propre skill.
+- Consult IA, Nextmotion Local, dictée, Jarvis et « Bilan de vos consultations » (pilote) ont leur propre skill.
 - Le skill n'invente plus de réglage : il renvoie vers l'écran ou le guide de l'app quand il y en a un.
 
 **Formation**

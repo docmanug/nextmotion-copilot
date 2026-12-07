@@ -24,6 +24,10 @@ Titres de tutos : toujours exacts, tels que dans `references/outils-integres.md`
 | Vérifier un aperçu de document (logo, signature) | [iPhone/iPad] Faire signer un consentement et un document administratif · Du traitement au devis signé, puis à la facture et au paiement |
 | | [ordinateur] ou [iPhone/iPad] Consult IA (« Consult IA : transcrire… » / « Consultation IA : laisser l'IA écouter… ») · [ordinateur] Explorer les statistiques et leurs trois points de vue (vue Docteur) |
 
+- Ce que le praticien rencontre en plus au quotidien (aucun tuto de la liste ne l'enseigne en entier) :
+  - **Points d'injection** : dans le dossier du patient, le bouton « Points d'injection » à côté des groupes de traitements ouvre la fenêtre (placer et doser les points par produit, dessiner, comparer les séances, exporter). À la première ouverture avec un produit, Jarvis propose « Première fois sur les points d'injection ? » : « Me montrer » lance le guide, « Plus tard » ou « Ne plus afficher » le rangent. Il se rejoue aussi depuis « Nouveautés ». Sur iPhone : [iPhone/iPad] Annoter une photo et reporter ses points d'injection.
+  - **Parcours patient** : les étapes « Photos avant » et « Photos après » de la journée (voir « Secrétaire ou assistante »).
+
 Ordre de la boucle d'un praticien : photo, consultation, documents, devis puis facture. Praticien seul : maîtriser « créer un patient + faire un devis » avant stocks et statistiques.
 
 ## Médecin associé (10)
@@ -39,6 +43,10 @@ Elle prend en main un compte déjà configuré : le quotidien d'abord, pas le pa
 - Visites de page utiles : La messagerie · Les leads · La conversion de vos devis.
 - [iPhone/iPad] Écrire à vos patients par chat · L'Agenda : lire sa journée, bloquer un jour, prendre un rendez-vous · Leads : traiter une demande en une minute.
 - Claude fait : rien à configurer. Aide à retrouver un patient, un rendez-vous ou un devis, et à préparer un devis sur demande (voir `shared/donnees-et-confidentialite.md`).
+- Ce qu'elle rencontre chaque jour de nouveau (pas de tuto ni de visite dédiés : Claude l'explique en quelques phrases, sans inventer de clic) :
+  - **Fenêtre de facture** : le « + » de la colonne Facture ouvre « Créer une facture ». Elle se termine sur quatre choix : « Enregistrer en brouillon », « Entrer un règlement provisoire » (bleu), « Créer la facture finale » (orange, rien n'est encaissé) et « Créer la facture finale et encaisser » (vert). Un acompte, c'est encaisser une partie. Le tuto « Créer un devis, le faire signer puis le transformer en facture » mène jusqu'à la facture ; Claude précise les quatre choix à voix haute.
+  - **Parcours patient** : la ligne « Parcours patient » de la barre de gauche (visible avec le droit de voir tous les patients). Une journée à la fois (« Aujourd'hui », jour précédent et suivant, calendrier), les patients ajoutés au parcours (« Ajouter au parcours patient » depuis la liste ou le rendez-vous). Chaque étape ouvre la vraie action : Informations du patient, Antécédents médicaux, Devis, Consentement(s) éclairé(s), Photos (ou Photos avant et Photos après), Observation médicale, Produits utilisés, Facture. Un document signé ou validé complète l'étape. Le menu de l'étape propose « Passer l'étape » (elle devient « Non vérifiée »), puis « Marquer comme vérifiée » ou « Marquer à vérifier ». Le bouton « Configurer les étapes » (réservé à qui peut modifier les réglages de la clinique) fixe l'ordre pour les prochains parcours.
+  - **Agenda sur tablette** : le nom du patient en premier sur la carte, un toucher sur un créneau vide ouvre la prise de rendez-vous, déplacer un rendez-vous au doigt demande de confirmer (« Déplacer ce rendez-vous ? »). L'option « Couleurs vives des rendez-vous » est dans la « Configuration de l'agenda ». Le tuto « Découvrir et configurer le nouvel agenda » reste la base.
 - Rôles : une assistante n'est pas administratrice. Lui donner le rôle Manager (administrateur, qui voit et modifie les réglages sensibles) est une **recommandation à confirmer avec le titulaire**, pas une règle.
 
 ## Manager (12)
@@ -46,21 +54,25 @@ Administrateur de la clinique : à réserver à quelqu'un de confiance. Ordre : 
 - [ordinateur] Explorer les statistiques et leurs trois points de vue · Découvrir et configurer le nouvel agenda · Consulter les appels et activer la téléphonie · Activer WhatsApp et paramétrer les messages automatiques ; visites de réglages (Vos collaborateurs, Vos consommables, Les messages aux patients) si le client les voit.
 - [iPhone/iPad] Rapports : composer et lire votre tableau de bord · Configurer votre cabinet dans Paramètres.
 - Claude fait : droits et collaborateurs (avec l'accord du titulaire), modèles de documents, communications automatiques.
+- Le Manager règle aussi le « Parcours patient » (« Configurer les étapes ») : voir « Secrétaire ou assistante ».
 
 ## Gérant de plusieurs sites (clinique-témoin)
 1. Former d'abord **une clinique-témoin** avec les tutos classiques (titulaire, assistante…), comme ci-dessus.
 2. Montrer ensuite l'espace de groupe (« Multi-clinique », dans le sélecteur de clinique en bas de la barre de gauche) : réglages partagés, exports de tous les sites. Le détail est dans le skill multi-sites.
-3. Dire clairement : les tutos et les visites de Jarvis se lancent **depuis une clinique**, pas depuis la vue de groupe. Pour les suivre, choisir une clinique avec « Changer de clinique ».
+3. Dire clairement : les tutos et les visites de Jarvis se lancent **depuis une clinique**, pas depuis la vue de groupe. Pour les suivre, choisir une clinique avec « Changer de clinique ». Dans la vue de groupe, le menu de la photo garde « Tutos IA » et « Assistance à distance ».
 4. Distinguer le rôle dans une clinique (titulaire, Manager, praticien, assistante…) et le rôle dans le groupe (**Administrateur** ou **Regular**, libellé resté en anglais).
 
 ## Ancien utilisateur
 Si la personne connaissait Nextmotion avant l'été, ou décrit des écrans ou des boutons que tu ne reconnais pas : invite-la d'abord à passer sur la nouvelle interface (app.nextmotion.net/?nm_app=2), puis propose les **6 guides « Je connaissais l'ancienne version »** (titres dans `references/outils-integres.md`, section 3). Ne décris jamais un écran de l'ancienne interface. Ne cite aucune date d'arrêt.
 
+## Compte vide : le kit de démarrage
+Sur un compte tout neuf, le premier tuto iPhone prépare une clinique de démonstration (un type de traitement, un modèle de consentement, des questions médicales, des mots-clés, un produit en stock, des modèles de documents). Jamais dans un compte déjà établi. Pour tout retirer : dans l'app, Paramètres › Éléments de démonstration (visible seulement pour un administrateur et tant qu'il en reste), puis « Retirer les éléments de démonstration ». Ce qu'un patient a utilisé est gardé. Le patient d'essai s'archive depuis son dossier. Le client le fait lui-même.
+
 ## Installer l'app iPhone / iPad et s'y connecter
 Nom : « l'app Nextmotion » (fiche App Store : NM Capture), https://apps.apple.com/fr/app/nm-capture/id1540112534. Même nom partout.
 1. Installer l'app. Prérequis : iPhone ou iPad sous iOS / iPadOS 26 minimum. Si l'iPad est trop ancien : « Utilisez Nextmotion dans le navigateur de l'iPad. »
 2. Se connecter avec **le même e-mail et le même mot de passe que sur le web** (Face ID possible ensuite).
-3. Mettre l'app à jour (6.9.17 ou plus récente) pour avoir les Tutos IA, la dictée et Consult IA ; 6.9.18 pour le parcours « ordinateur + iPhone ».
+3. Mettre l'app à jour (6.9.17 ou plus récente) pour avoir les Tutos IA, la dictée et Consult IA ; 6.9.18 pour le parcours « ordinateur + iPhone » (QR code d'appairage).
 4. Onglet **Tutos IA** > « Commencez ici » (« Premier lancement et première photo avant »).
 - **Jamais** de « mot de passe iPad du client » : ne le demande pas, ne le note nulle part, et dis au client de ne jamais communiquer son mot de passe, ni celui de l'iPad. Vérification utile : « Arrivez-vous à vous connecter à l'app sur l'iPad avec vos identifiants Nextmotion ? »
 - **Android** : « L'application officielle est sur iPhone et iPad. Une première version Android existe mais n'est pas encore recommandée. » Ne la propose pas à l'installation.
@@ -74,7 +86,7 @@ Claude peut préparer l'arrivée, mais **créer le compte envoie aussitôt un e-
 4. **Jamais** de compte de type 13 (titulaire) par outil, ni de promotion vers ce type. Pour un Manager (12), demande d'abord la confirmation du titulaire. Changer un rôle plus tard : `oapi_doctor_update`, avec le même accord. Le type applique le jeu de droits du rôle ; seuls les ajustements fins se font à l'écran (Paramètres > Collaborateurs > clic sur le nom du rôle).
 5. Remets au titulaire ce texte, adapté au rôle réel :
 ```
-Kit de démarrage Nextmotion — <prénom>
+Kit de démarrage Nextmotion : <prénom>
 Mon identifiant : mon e-mail   ·   Mon rôle : <rôle>
 Ce que je vais voir en arrivant : une invitation par e-mail, un assistant de 2 minutes,
 puis la bulle Jarvis (en bas à droite) qui me guide pendant mon premier mois.

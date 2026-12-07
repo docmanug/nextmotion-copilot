@@ -48,6 +48,11 @@ Il n'y a pas de délai maximum ni de durée de créneau par défaut : la durée 
 **Confirmation des rendez-vous par e-mail** (facultatif, **éteinte par défaut**, ne l'active qu'avec l'accord du client) : trois
 choix de délai (2 jours avant, 24 heures avant, ou personnalisé de 1 à 168 heures). L'e-mail « Demande de confirmation de rendez-vous » se
 personnalise dans Paramètres › Communication › Emails (`references/finance-communication.md`).
+Le délai par défaut est 24 heures avant. Cette demande est un **e-mail** : elle ne part que si la carte « Envoi d'e-mails » est
+allumée (`references/finance-communication.md` § 7, allumée d'office) et que le patient a une adresse. Le patient clique « Je
+confirme » dans l'e-mail ; le rendez-vous prend alors le statut **« Confirmé »**. Ce statut est **intégré** (« Statut intégré ») :
+il existe dans chaque clinique, ne se renomme pas et ne se supprime pas. Les autres statuts se gèrent dans la fenêtre de gestion
+des statuts d'un rendez-vous (à l'écran). Pas d'outil : guide.
 
 ## 6. Consignes avant et après le rendez-vous
 Onglet **Consignes pré-consultation** (Paramètres › Agenda) : on y règle, par visite, ce que le patient reçoit avant (et après) sa

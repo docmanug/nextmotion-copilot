@@ -18,12 +18,13 @@
 ### Barre de gauche (de haut en bas, le libellé s'affiche au survol)
 | Entrée | À quoi ça sert | Remarque |
 |---|---|---|
-| **Tableau de bord** | Chiffres de l'activité, vues Manager / Docteur / Assistant, « Bilan de vos consultations » | Visible seulement avec l'autorisation « tableau de bord » |
+| **Tableau de bord** | Chiffres de l'activité, vues Manager / Docteur / Assistant ; « Bilan de vos consultations » (pilote, seulement s'il est ouvert sur le compte) | Visible seulement avec l'autorisation « tableau de bord » |
 | **Patients** | Liste des patients, dossier de chaque patient | |
 | **Calendrier** (page « Agenda ») | Rendez-vous, absences, demandes de rendez-vous en ligne | Cadenas si l'option Agenda manque |
+| **Parcours patient** | La journée de la clinique, patient par patient : étapes à vérifier, prochaine étape, photos avant et après | Visible avec le droit de voir tous les patients ; § 2 |
 | **Stock** (page « Mes consommables ») | Produits, lots, dates d'expiration, alertes | |
 | **Messages** | Conversations avec les patients (message interne, SMS, WhatsApp) | WhatsApp selon l'option |
-| **Appels** | Journal des appels, relances par SMS ou WhatsApp, exports | |
+| **Appels** | Journal des appels, relances par SMS ou WhatsApp, exports. Deux onglets : **Tous les appels** et **À revoir** (appels de l'agent vocal à contrôler) | |
 | **Leads** | Personnes qui vous ont contacté sans être encore patientes | |
 | **Conversion des devis** | Suivi et relance des devis en cours | Autorisation « devis » requise |
 | En bas : **sélecteur de clinique** | « Changer de clinique » ; « Multi-clinique » pour un propriétaire de plusieurs cliniques | Visible à partir de deux cliniques |
@@ -42,7 +43,8 @@
 **Profil et préférences** (ouvre Paramètres › Mon compte) · le **nom de la clinique** et son **ID** avec un bouton pour le
 copier · **Donner mon avis** · **Mon usage** (si activé ; n'en dis rien de plus, voir `shared/regles-communes.md` § 5) ·
 **Nouveautés** (notes de version, pastille des non-lus) · **Tutos IA** (tutoriels guidés par Jarvis, ordinateur et iPhone) ·
-**Documentation API** · **Factures d'abonnement** (« Factures et facturation », portail de l'abonnement) · **Me déconnecter**.
+**Assistance à distance** (§ 5.13) · **Documentation API** · **Facturation** (moyens de paiement et factures Nextmotion,
+§ 5.14 ; visible des administrateurs et des personnes autorisées à voir les factures de l'abonnement) · **Me déconnecter**.
 Le sélecteur de clinique n'est **pas** dans ce menu : il est en bas de la barre de gauche.
 
 ### Bulle Jarvis (en bas à droite de toutes les pages)
@@ -54,25 +56,37 @@ Bouton **« Ouvrir Jarvis »** : poser une question, demander « montre-moi comm
 - **Dossier patient** : menu ⋮ **« Plus d'actions »** (Ajouter une visite, Rédiger une ordonnance, Visioconsultation, Documents
   administratifs, Envoyer des documents groupés, Fusionner, Envoyer un message, Envoyer une demande d'avis positif, Créer une
   photo avant / après, Créer une comparaison de photos, Dessiner une note, Ajouter un nouveau groupe de traitements, Ajouter
-  aux favoris, Copier l'ID du patient, Modifier les informations du patient, Renvoyer le lien d'invitation, Renvoyer le lien
-  de connexion au portail patient). Chaque ligne de traitement a des colonnes (Devis, Consentement, Ordonnance, Facture,
+  aux favoris, Copier l'ID du patient, Modifier les informations du patient). Les liens du portail patient (invitation,
+  connexion) sont derrière l'**icône du portail** de l'en-tête de la carte patient, pas dans ce menu. Chaque ligne de traitement a des colonnes (Devis, Consentement, Ordonnance, Facture,
   Avoir…) : un « + » ou une pastille de couleur ouvre le menu de l'action. Détail : skill d'aide au quotidien.
 - **Agenda** : « Aujourd'hui », « Vue jour / semaine / mois », interrupteur « Praticiens | Salles », « Prendre un rendez-vous »
-  (onglets RDV, Absence, Horaire d'ouverture), « Plus d'options ».
+  (onglets RDV, Absence, Horaire d'ouverture), « Plus d'options ». Un rendez-vous couvert par une absence apparaît **grisé, nom
+  barré, avec la mention « Suspendu »** (info-bulle au survol) et ne reçoit plus de rappel.
+- **Parcours patient** (barre de gauche, entre Calendrier et Stock) : une journée à la fois (« Jour précédent », « Aujourd'hui »,
+  « Jour suivant »), filtres « Tous les praticiens » et « Tous les motifs », puis « Tous les parcours ». Chaque parcours est une
+  suite d'étapes : **Informations du patient · Antécédents médicaux · Devis · Consentement(s) éclairé(s) · Photos (ou Photos avant
+  et Photos après) · Observation médicale · Produits utilisés · Facture**. Chaque étape ouvre l'action correspondante ; on peut la
+  « Marquer comme vérifiée », la « Marquer à vérifier » ou « Passer l'étape ». Bouton **« Configurer les étapes »** (« Étapes du
+  parcours » : ajouter, retirer, réordonner ; une clinique choisit « Photos » **ou** la paire « Photos avant » / « Photos après »).
+  Le réglage qui y ajoute les patients en salle d'attente est dans Paramètres › Agenda › « Paramètres » (§ 5.5).
+- **Dossier patient, autres repères** : le bouton **« Points d'injection »** (à côté de « Ajouter un traitement », au-dessus des
+  groupes de traitements) ouvre la fenêtre des points ; la carte **« Journal »** du dossier regroupe visites, notes, documents et
+  médias ; quatre **marqueurs** en icônes (**Litige, Vigilance, Impayé, Patient difficile**) se cochent dans l'en-tête de
+  l'historique des visites et dans la liste des patients.
 - **Comptabilité au quotidien** : Paramètres › Comptabilité (§ 3.8).
 
 ## 3. Paramètres : toutes les rubriques (menu de la roue dentée, dans l'ordre)
 | # | Rubrique | Onglets / contenu | Condition |
 |---|---|---|---|
-| 1 | **Mon compte** | Mon profil · Ma clinique · Programme de parrainage · Sessions de connexion · Clés API | Tous ; « Clés API » : option API et automatisations |
+| 1 | **Mon compte** | Mon profil · Ma clinique · Programme de parrainage · Sessions de connexion · Clés API · Portail patient | Tous ; « Clés API » : option API et automatisations ; « Portail patient » : option Portail patient |
 | 2 | **Antécédents** | Questionnaire médical de la clinique | Tous |
 | 3 | **Informations patient** | Champs invariables · Champs additionnels | Tous |
 | 4 | **Mots-clés** | Étiquettes pour les photos et vidéos | Tous |
 | 5 | **Mes consultations** | Liste (motifs) · Bolt notes | Tous |
-| 6 | **Mes traitements** | Liste · Consentement(s) éclairé(s) · Protocoles | Tous |
+| 6 | **Mes traitements** | Liste · Frais annexes · Consentement(s) éclairé(s) · Protocoles | Tous |
 | 7 | **Documents** | Modèles : ordonnances, devis, factures, acomptes, avoirs, droit à l'image, administratifs… | Tous (familles masquées selon les options) |
 | 8 | **Comptabilité** | Factures · Règlements · Devis · Avoirs · Répartition des honoraires · Moyens de paiement · Codes promo · Entité de facturation | Factures, Règlements, Avoirs : option Facturation |
-| 9 | **Rapports** | Export des données de toutes les cliniques d'un groupe | Mode multi-clinique, propriétaire de la chaîne |
+| 9 | **Rapports** | Rapports à lancer (listes de factures, de règlements, de devis, consultations par type de visite…) et vos exports (fichiers Excel) | Droit d'accès aux rapports ; en mode groupe : un seul fichier pour toutes les cliniques |
 | 10 | **Parrainages** | Parrainage de patients | Tous |
 | 11 | **Correspondants** | Confrères avec qui partager devis, factures, consentements | Tous, par clinique |
 | 12 | **Communication** | Emails · SMS · WhatsApp | SMS : crédits + interrupteur ; WhatsApp : option |
@@ -83,18 +97,21 @@ Bouton **« Ouvrir Jarvis »** : poser une question, demander « montre-moi comm
 | 17 | **Centre d'intégration** | Intégration native · Plugin Claude · CLI · Webhooks · Clés API | Tous ; Clés API et Make/Zapier : option API et automatisations |
 | 18 | **IA** | Copilot (ce qu'il remplit) · Où s'exécute l'IA | Tous ; l'ordinateur local demande l'autorisation de gérer les machines |
 | 19 | **Serveur privé** | Serveur dédié géré, n8n | Par clinique |
-| 20 | **Téléphonie** | Agent · Qualification · Transferts · Forfait | Option agent vocal |
+| 20 | **Téléphonie** | Agent · Réception des appels · Qualification · Transferts · Forfait | Option agent vocal |
 
-Il y a donc **19 rubriques** pour une clinique seule ; « Rapports » s'ajoute en mode multi-clinique. L'onglet « CLI » du
-Centre d'intégration : n'en parle pas.
+Il y a donc **20 rubriques** pour une clinique seule (certaines se masquent sans le droit correspondant) ; en mode groupe
+s'ajoute **« Mes consommables »** (produits créés dans le stock de toutes les cliniques). **« Facturation » n'est pas dans cette
+liste** : elle s'ouvre par le menu de l'avatar (§ 5.14). L'onglet « CLI » du Centre d'intégration : n'en parle pas.
 
 ## 4. Détail des rubriques
 
-### 4.1 Mon compte (5 onglets)
+### 4.1 Mon compte (6 onglets)
 - **Mon profil** : photo (« Changer de photo », image de 2 Mo maximum, cases « Je suis médecin » et **« Créer le portail patient
   par défaut »**), « Informations personnelles » (prénom, nom, signatures), **« Code à 4 chiffres »**, « Modifier mon mot de
   passe », **« Authentification multi-facteurs »**, « Gestion du mot de passe » (propriétaire : forcer la réinitialisation pour
-  toute l'équipe). Pas-à-pas : § 5.1.
+  toute l'équipe). Section « Photo » : l'interrupteur **« Traitements à mon nom »** (« Les traitements que vous ajoutez portent
+  votre nom comme praticien »). Une session restée inactive **une heure** se verrouille et demande le code à 4 chiffres, **si ce
+  code est activé**. Pas-à-pas : § 5.1.
 - **Ma clinique** (titre « Paramètres de l'entreprise ») : Logo de la clinique, Nom de la société, Téléphone, Adresse, Ville,
   Code postal, Pays, Devise, **Fuseau horaire** (le changer recharge la page), numéro de TVA, URL, **URL de demande d'avis
   positifs**, Site internet, Langue ; **Utilisation du stockage** et « Télécharger les médias » ; **Export de mes patients**,
@@ -106,6 +123,10 @@ Centre d'intégration : n'en parle pas.
 - **Sessions de connexion** : « Vos appareils », « Autres appareils », « Déconnecter les autres appareils » (utile en cas
   d'appareil perdu ou volé).
 - **Clés API** : « Créer une nouvelle clé », copier, supprimer. Cadenas sans l'option API et automatisations.
+- **Portail patient** (titre « Ce que vos patients voient sur leur portail ») : une ligne par rubrique du portail, en trois
+  groupes : Accueil (Rendez-vous, Messagerie), Documents (Plan de traitement, Devis et consentements, Questionnaires, Ordonnances,
+  Factures), Photos et produits (Photos et vidéos, Comparaisons d'images, Produits utilisés), que la clinique **masque** ou affiche ; « Voir tout » les réaffiche ;
+  chaque changement s'enregistre tout de suite et vaut pour tous les patients. Les documents restent dans le dossier patient.
 
 ### 4.2 Antécédents
 Texte d'introduction, « Ajouter une question » (Réponse ouverte, Oui/Non, Choix simple, Choix multiples, Echelle, Date, plus un
@@ -125,6 +146,7 @@ client veut que ses patients remplissent le questionnaire avant le rendez-vous.
 (pas les patients) et servent à les retrouver dans le Portfolio de l'app iPhone/iPad. Sur iPhone : Paramètres › Compte › Mots-clés.
 
 ### 4.5 Mes consultations
+(page intitulée « Studio de visite »)
 - **Liste** (titre « Mes motifs de consultation ») : catégorie › sous-catégorie › visite (la visite est le motif réservable).
   Vues « Tableau » et « Tableau de bord ». Champs d'une visite : Nom, Durée, Tarif, Canaux (RDV en ligne, Calendrier, Fichier),
   **Bolt note**, Traitements liés (préréglages), Prépaiement, couleur. Import et export Excel (.xlsx) possibles.
@@ -133,8 +155,11 @@ client veut que ses patients remplissent le questionnaire avant le rendez-vous.
 
 ### 4.6 Mes traitements
 - **Liste** : « Ajouter un traitement ». Lignes de tarifs : Sous-traitements, Prix (€), TVA (%), Produits obligatoires, Pack.
-  (nombre de séances), Répart. honoraires, Rappel / Jours, Motif de consultation, **Consentement**, **Ordonnances**. « Document
+  (nombre de séances), **Distribué à** (clinique ou praticien, ligne par ligne), Répart. honoraires, Rappel / Jours, Motif de consultation, **Consentement**, **Ordonnances**. « Document
   d'information » (PDF). Import et export Excel.
+- **Frais annexes** : « Ajouter un frais annexe » (Nom, Prix TTC, TVA %, Code comptable, **Distribué à** : Clinique ou Praticien, ou
+  un modèle de répartition ; case **« Coché par défaut »**). Ce que le patient règle en plus d'un traitement : on les coche dans
+  les devis et les factures. En mode groupe, la même page existe au niveau du groupe.
 - **Consentement(s) éclairé(s)** : création, modification, duplication. Pour lier un consentement à un tarif : ouvrir le traitement ›
   la ligne de tarif › colonne « Consentement ».
 - **Protocoles** (paquets) : « Nouveau pack » (nom, TVA, répartition, lignes traitement › tarif › séances ; 25 traitements au maximum).
@@ -151,8 +176,10 @@ Interrupteur « Partagez automatiquement les documents comptables avec vos patie
 **Factures · Règlements · Devis · Avoirs** (les trois premiers sous cadenas sans l'option Facturation ; Devis reste ouvert) ·
 **Répartition des honoraires** (« Ajouter un nouveau modèle » ; les lignes d'un modèle font 100 %) · **Moyens de paiement**
 (« Ajouter un moyen de paiement ») · **Codes promo** (« Ajouter un code promo » : Code, Début et Fin de validité, Montant,
-« Appliquer à » : Global, Clinique uniquement, Médecin uniquement) · **Entité de facturation** (visible des administrateurs :
-raison sociale, forme juridique, adresse, TVA, SIREN, RCS, capital ; « Activer le scellement NF525 »). **Le scellement NF525 est
+« Appliquer à » : Global, Clinique uniquement, Médecin uniquement, case « Utilisable plusieurs fois » ; un code se modifie
+ensuite, sauf son texte) · **Entité de facturation** (visible des administrateurs :
+raison sociale, forme juridique, adresse, TVA, SIREN, RCS, capital ; section « Numérotation » propre à chaque société de
+facturation, avec un exemple de numéro ; « Activer le scellement NF525 »). **Le scellement NF525 est
 irréversible : explique-le, ne l'active jamais à la place du client.** Les exports (« Exporter » : PDF en lot, récapitulatif,
 Excel) se trouvent dans chaque liste. Le menu d'une pastille de facture (valider, encaisser, avoir) est décrit dans le skill
 d'aide au quotidien.
@@ -166,9 +193,11 @@ rendez-vous, Envoi des documents administratifs, Lien de connection rapide, Rapp
 Envoyer à un correspondant, SMS libre.
 - **SMS** : interrupteur **« Envoi de SMS »** (éteint par défaut) puis sous-onglets Modèles · Crédits · Consommation · Messages.
 - **WhatsApp** : interrupteur **« Envoi WhatsApp »** + modèles ; le téléphone se connecte dans le Centre d'intégration.
-- Il n'y a **aucun champ « nom d'expéditeur » ni « adresse de réponse »** pour les e-mails : le nom d'expéditeur des e-mails
-  se change pour l'instant via le support. Pour les SMS et WhatsApp, le nom affiché est l'« Objet » de chaque modèle
-  (11 caractères maximum), modifiable dans le modèle.
+- **Onglet Emails, carte « Envoi d'e-mails »** (en haut de l'onglet) : un interrupteur (**Activé / Désactivé** ; éteint, aucun
+  e-mail ne part vers les patients, même avec des modèles activés), puis **« Nom de l'expéditeur »** et **« Adresse e-mail pour
+  les réponses »**, avec le bouton **« Modifier »**. Sans adresse pour les réponses, la carte l'indique et les réponses des
+  patients n'arrivent pas à la clinique. Un collaborateur sans droit voit la carte en lecture seule : un administrateur la change.
+  Pour les SMS et WhatsApp, le nom affiché est l'« Objet » de chaque modèle (11 caractères maximum), modifiable dans le modèle.
 - Conditions et crédits : `shared/options-et-credits.md`.
 
 ### 4.10 Collaborateurs
@@ -193,7 +222,7 @@ Il n'existe pas de rubrique « Ordonnancier ».
 « Historique des activités » avec recherche et filtres par type d'action. Utile pour répondre à « qui a supprimé ce devis ? ».
 
 ### 4.14 Centre d'intégration
-Onglets : **Intégration native** (cartes : Stripe, WhatsApp, Zapier, Make.com, Twilio, Brevo, Mailchimp, HubSpot, SendGrid et d'autres) · **Plugin Claude** (installation de ce plugin) · CLI (ne pas en parler) ·
+Onglets : **Intégration native** (cartes : **Email**, Stripe, WhatsApp, Zapier, Make.com, Twilio, Brevo, Mailchimp, HubSpot, SendGrid et d'autres ; § 5.15 pour la carte Email) · **Plugin Claude** (installation de ce plugin) · CLI (ne pas en parler) ·
 **Webhooks** (envoi d'événements : Patient créé / supprimé, Devis accepté, Facture validée, Rendez-vous mis à jour / supprimé,
 Demande d'avis envoyée, Visite créée ; destination « URL Internet » ou « Nextmotion Local ») · **Clés API**. Il n'y a pas de carte
 Doctolib (voir `shared/options-et-credits.md`).
@@ -203,7 +232,12 @@ Doctolib (voir `shared/options-et-credits.md`).
   **« Où s'exécute l'IA »** (« Dans le cloud » ou « Sur un ordinateur de la clinique » = Nextmotion Local). Réglage optionnel :
   laisse tout coché au début. Si l'IA est réglée en local et que l'ordinateur est éteint, l'IA s'arrête.
 - **Serveur privé** : serveur dédié géré et n8n pour les automatisations. Pour un client qui veut « automatiser avec n8n ».
-- **Téléphonie** : assistant de mise en service puis onglets Agent · Qualification · Transferts · Forfait.
+- **Téléphonie** : assistant de mise en service puis cinq onglets **Agent · Réception des appels · Qualification · Transferts ·
+  Forfait**. En haut de la page, une carte d'état (agent actif ou en pause, qui répond actuellement, « Minutes restantes », « Appels
+  à revoir » avec le lien « Voir les appels à revoir »). **Réception des appels** : « Qui décroche ? » (quatre modes : l'agent tout le temps, la ligne de la clinique
+  qui sonne d'abord, la clinique pendant ses horaires, ou le télésecrétariat pendant ses horaires, l'IA répondant en dehors), horaires et fermetures, « Enregistrement des
+  appels décrochés par un humain », et un contrôle « Vérifier la réception » (« Qui répondrait à ce moment-là ? »). **Forfait** :
+  minutes restantes, achat de minutes, recharge ; un bandeau le dit sur cet onglet et la carte d'état propose « Recharger ».
 
 ## 5. Écrans sans outil : le pas-à-pas
 Pour chacun : annonce le chemin, demande ce que le client voit, avance étape par étape.
@@ -227,7 +261,7 @@ Logo, son compte n'est pas administrateur : il demande au titulaire. Le reste (n
 
 ### 5.3 Codes promo et bons cadeaux
 - **Codes promo** : Paramètres › Comptabilité › **Codes promo** › « Ajouter un code promo » (code, début et fin de validité, montant,
-  « Appliquer à »). Il n'y a ni « nombre d'utilisations maximum » ni type de remise.
+  « Appliquer à »). Case **« Utilisable plusieurs fois »** : cochée, la remise entière s'applique à chaque utilisation jusqu'à la fin de validité. Il n'y a ni « nombre d'utilisations maximum » ni type de remise.
 - **Bons cadeaux** : se créent depuis le dossier du patient (carte patient › informations administratives › « Bons cadeaux »).
   Le modèle d'e-mail « Bons cadeaux » se personnalise dans Paramètres › Communication › Emails.
 
@@ -278,9 +312,32 @@ Paramètres › Mon compte › **Clés API** (« Créer une nouvelle clé ») ; 
 Claude **ne peut pas** activer le portail à la place du client : il guide. À la création d'un patient (bouton « Ajouter un patient »
 de la liste), l'interrupteur **« Créer l'espace patient »** envoie au patient un e-mail pour activer son espace (activé par défaut
 selon la préférence « Créer le portail patient par défaut » de Paramètres › Mon compte › Mon profil ; l'option Portail patient est
-nécessaire et le patient doit avoir une adresse e-mail). Pour un patient existant : dossier › menu ⋮ « Plus d'actions » ›
-**« Renvoyer le lien d'invitation »** (compte non activé) ou **« Renvoyer le lien de connexion au portail patient »** (compte
+nécessaire et le patient doit avoir une adresse e-mail). Pour un patient existant : dossier › **icône du portail patient**
+de l'en-tête de la carte patient › **« Renvoyer le lien d'invitation »** (compte non activé) ou **« Renvoyer le lien de connexion »** (compte
 déjà activé). Le patient doit utiliser le **dernier** e-mail reçu.
+
+### 5.13 Assistance à distance
+Menu de l'avatar › **Assistance à distance** (ou le lien dans le panneau « Support & tickets »). La page liste les **ordinateurs**
+de la clinique : « Ajouter un ordinateur » (installation), « Démarrer une session » pour que le support puisse intervenir.
+Un administrateur de l'ordinateur doit démarrer la session : le support n'entre jamais seul. La page sert aussi à installer
+Nextmotion Local (l'IA sur un ordinateur de la clinique, Paramètres › IA) et à donner ses données à sa propre IA. Claude guide,
+il ne démarre pas de session.
+
+### 5.14 Facturation (moyens de paiement et factures Nextmotion)
+Menu de l'avatar › **Facturation** (page « Facturation », hors de la liste des rubriques de Paramètres). Deux blocs :
+**« Moyens de paiement »** (administrateurs : « Ajouter un moyen de paiement », carte ou « Prélèvement SEPA », « Définir par
+défaut », « Retirer ») et **« Factures »** (celles que Nextmotion adresse à la clinique : aperçu, « Télécharger », « Régler »,
+pour les personnes autorisées). Sert aux recharges (SMS, minutes de l'agent vocal) et au serveur privé. Ne pas confondre avec
+Paramètres › Comptabilité, qui concerne les factures de la clinique à ses patients.
+
+### 5.15 E-mails des patients dans le dossier (boîte mail connectée)
+Paramètres › **Centre d'intégration** › **Intégration native** › carte **Email** : chaque e-mail échangé avec un patient
+apparaît dans son dossier (seuls les e-mails avec des patients sont importés). « Ajouter une boîte mail » : **« Ma propre boîte
+mail »** ou **« Boîte mail partagée de la clinique »**, puis **« Se connecter avec Google »** (Gmail, Google Workspace, en un clic)
+ou **« Autre fournisseur »** (OVH, Ionos, Orange, iCloud ; « Tester et connecter »). Les boîtes connectées se listent sous
+« Boîtes mail connectées » (« Reconnecter », « Déconnecter cette boîte mail » ; seul son propriétaire change les réglages d'une
+boîte personnelle). Ne pas confondre avec la carte « Envoi d'e-mails » de Paramètres › Communication, qui règle ce que la clinique
+envoie.
 
 ## 6. Plusieurs cliniques
 Pour un propriétaire de plusieurs cliniques : « Changer de clinique » ou **« Multi-clinique »** en bas de la barre de gauche. En mode
@@ -289,7 +346,7 @@ groupe, la roue dentée ouvre les mêmes rubriques avec un bandeau :
   répartition des honoraires, comptabilité) ;
 - « Vous modifiez la clinique « X » — Ces réglages ne s'appliquent qu'à cette clinique ».
 Collaborateurs et Agenda ont une page de groupe ; **Rapports** exporte les données de tous les sites dans un seul Excel (un onglet par
-clinique). Correspondants, IA, Serveur privé et Téléphonie restent **par clinique**. Fais lire le bandeau au client avant d'écrire, et
+clinique) ; **Mes consommables**, **Frais annexes** et **Codes promo** se gèrent aussi au niveau du groupe. Correspondants, IA, Serveur privé et Téléphonie restent **par clinique**. Fais lire le bandeau au client avant d'écrire, et
 demande « une ou plusieurs cliniques ? » avant de créer le catalogue.
 
 ## 7. Assistant de démarrage

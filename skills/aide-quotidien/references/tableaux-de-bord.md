@@ -24,13 +24,19 @@ Règles pratiques :
 Barre de gauche → **Tableau de bord** (visible seulement si le droit est accordé). Il s'ouvre sur votre vue habituelle.
 - **Trois vues** via « Changer de rôle » (votre choix est mémorisé). Ce sont des **vues**, pas des rôles ni des droits : à ne pas confondre avec
   Owner / Manager / Praticien.
-  - **Manager** : CA encaissé, nouveaux patients, taux de conversion des devis, activité des praticiens, meilleurs traitements, remboursements et avoirs, « À traiter ».
+  - **Manager** : CA encaissé, « Nouveaux patients » (courbe comparée à la période de référence), taux de conversion des devis, activité des praticiens,
+    meilleurs traitements, remboursements et avoirs, stock critique, une carte par question personnalisée (voir plus bas), « À traiter ».
+    Le CA encaissé de la tuile et celui du graphique donnent le même chiffre ; cliquer dessus ouvre la liste des règlements (Paramètres → Comptabilité).
   - **Docteur** : « Mes consultations », « Mes procédures réalisées », « Mes patients fidèles », « Mes patients à rappeler », « Suivi de la qualité des dossiers »,
     BoltNotes en retard, consentements manquants, « Photos après à prendre ».
   - **Assistant** : « Planning du jour », « RDV du jour », « Patients à préparer », « Relances de devis », « Suivis post-procédure », stock critique,
     « Confirmations de RDV pour demain ».
 - **Période** : Aujourd'hui, 7 j, 30 j, 90 j, Année. **« Comparer à »** la période précédente ou à la même période l'an dernier (courbes superposées).
   Les graphes de la semaine et du mois incluent la période en cours.
+- **Une carte par question du dossier patient** : sous « Informations du patient », une carte par question **à choix unique** (par exemple
+  « Comment nous avez-vous connu ? ») montre la répartition des réponses sur la période, comparée à la période de référence. Pour qu'une question y
+  figure : Paramètres → **Informations patient** → champs additionnels → case **« Afficher dans le tableau de bord »**. Sans case cochée, aucune
+  carte. « Aucune réponse sur cette période » est normal s'il n'y a pas encore de réponses.
 - **Un chiffre manque ?** C'est un droit : Paramètres → Collaborateurs → fiche du collègue → « Visible sur le tableau de bord ». Sans le droit, le CA encaissé
   n'apparaît pas. Sur l'iPhone, l'onglet Rapports reste accessible pour l'instant : ne dis pas que décocher le droit masque aussi ces chiffres sur le téléphone.
 - Autres chiffres : « Conversion des devis », « Stock », « Leads », « Appels » (barre de gauche).
@@ -49,13 +55,15 @@ Roue **Paramètres → Comptabilité** (module facturation requis pour Factures,
 Exports et formats : `references/devis-factures-encaissements.md`.
 
 ## Bilan de vos consultations
-Un rapport mensuel construit à partir des consultations enregistrées avec Consult IA. Où : **Tableau de bord** (carte « Bilan de vos consultations », en
+**Pilote**, ouvert à certaines cliniques seulement : ne le proposez pas. Si le client ne le voit pas : « Cette fonction n'est
+pas encore ouverte sur votre compte », et renvoi vers son conseiller. Pour une clinique qui l'a : un rapport mensuel construit à partir des consultations enregistrées avec Consult IA. Où : **Tableau de bord** (carte « Bilan de vos consultations », en
 bas de la vue Manager ; sous les chiffres de la vue Docteur ; « À faire après les consultations » en vue Assistant), puis la page dédiée.
 - Rubriques : **À faire** (actions à marquer « Fait » ou « Pas pertinent »), **Opportunités** (devis ouverts, soins demandés jamais chiffrés,
   patients sans prochaine étape, « Récupérables (estimation) »), **Conseils** (le conseil du mois), **Vos règles** (les bonnes pratiques
   de consultation suivies ou non), **Vos patients**.
 - Il arrive chaque début de mois ; il faut au moins dix consultations analysées (sinon le bilan couvre les trois derniers mois, puis une jauge indique
-  « Encore N consultations »). Il est réservé aux cliniques qui utilisent Consult IA.
+  « Encore N consultations »). **Il est en pilote** : activé clinique par clinique, seulement pour des cliniques qui utilisent Consult IA. Ne le propose
+  pas comme une fonction que tout le monde peut activer, et ne promets ni accès ni date. Aucun outil du connecteur ne le lit.
 - Rappelle toujours : « **Il peut se tromper : vérifiez avant d'agir.** » Les montants « récupérables » sont des estimations.
 - Si le client ne le voit pas : « cette fonction n'est pas encore ouverte sur votre compte ». Le détail de la fonction : mode Consult IA.
 
@@ -74,10 +82,14 @@ ni prix de cet écran, et renvoie vers son conseiller Nextmotion.
   les « Récemment consultées ». Ouvrir un dossier peut aussi montrer « Tous les sites ».
 - **Vue clinique ou vue groupe ?** Dans la vue de groupe, l'adresse contient `/multiclinic` et le bandeau dit « Vous modifiez le groupe ». Seul le
   propriétaire d'une chaîne (au moins deux cliniques) y accède : « Multi-clinique », tableau de bord multiclinique (évolution, comparaison des cliniques,
-  bilan des consultations du groupe).
+  bilan des consultations du groupe, pilote, seulement s'il est ouvert).
 - **Paramètres communs** à tous les sites (traitements, consultations, comptabilité, documents) : dans la vue groupe.
 - **Rapports** : Paramètres → **Rapports** (vue groupe) → « Lancer » : un seul fichier Excel pour tous les sites, un onglet par clinique ; l'historique est
   sous « Exports ».
+  Pour **une seule clinique**, la même page existe dans ses Paramètres (« Rapports disponibles », bouton « Lancer », liste « Exports ») : Liste des factures,
+  Factures détaillées par soin, Liste des règlements, Liste des devis et **« Consultations »** (fichier Excel avec la feuille « Par type de consultation »,
+  les consultations sans type étant regroupées sous « Sans type de consultation », et la feuille « Consultations » ; filtres : dates et praticien). Chaque rapport
+  n'apparaît que si le collaborateur en a le droit ; celui des consultations demande le droit d'exporter les données de consultation.
 Pour aller plus loin, passe au mode multi-sites.
 
 ## Sur l'iPhone / l'iPad [iPhone/iPad]

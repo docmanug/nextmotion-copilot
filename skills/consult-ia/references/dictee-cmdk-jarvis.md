@@ -56,7 +56,21 @@ Si le micro ne répond pas ou si un message apparaît : `references/depannage-ia
 - Il **ne remplace pas le support** : pour un souci qu'il ne règle pas, il aide à **ouvrir un ticket** (suivi dans la
   section Support). Le bouton **Support & tickets** (en haut de l'écran) fait la même chose et permet aussi de
   **réserver un appel** avec le support. **Tu ne crées pas de ticket toi-même.**
+- **Historique des conversations** : le bouton **Historique** de la bulle liste **vos** conversations passées (chacun ne voit que les siennes ; Aujourd'hui,
+  Hier, Cette semaine, Plus ancien), avec un champ **Rechercher dans vos conversations** et **Afficher plus**. On en
+  rouvre une pour la reprendre ; **Retour à l'historique** ramène à la liste et **Nouvelle conversation** repart de zéro.
+  Une photo envoyée dans une ancienne conversation n'est pas rechargée : seule sa mention reste (« Photo »). Si
+  une conversation n'est plus disponible, l'écran le dit (« Cette conversation n'est plus disponible. »).
+- **« Je vous montre ? »** : après sa réponse, Jarvis propose parfois le **guide pas à pas** qui correspond (carte « Guide
+  pas à pas » : **Montrez-moi** ou **Non merci**). Le guide surligne les boutons à l'écran, à la place du client ; si
+  un guide est déjà en cours, Jarvis demande d'abord s'il faut le remplacer. Tu **nommes** le guide, tu ne le lances pas.
+- Jarvis répond à partir des **articles du centre d'aide** (lus en entier), et ses réponses sont mises en forme (listes,
+  étapes). Il reste utilisable **avec une fenêtre ouverte** : la bulle se décale pour ne pas masquer les boutons de la
+  fenêtre (Enregistrer, par exemple).
 - Avec Nextmotion Local, Jarvis (texte) répond depuis l'ordinateur du cabinet : s'il est hors ligne, il ne répond pas.
+  Si la **copie des données** est active, il peut aussi répondre sur les patients, les rendez-vous et les chiffres de la
+  clinique, pour les personnes qui ont l'autorisation « Peut lire les données de l'ordinateur IA »
+  (`references/nextmotion-local.md` § 8).
 - **Visites « Découvrir cette page »** : sur les pages où elles sont proposées, le bouton lance une visite guidée.
   Si le client ne le voit pas, il demande à Jarvis.
 - N'annonce pas de commande **vocale** de Jarvis (micro de la bulle) : ce n'est pas ouvert aux clients.

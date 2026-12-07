@@ -23,10 +23,17 @@ servent surtout aux factures) mais ne masque pas la section. Deux étapes :
 Vérifie avec `oapi_clinic_accounting_distribution_list`.
 
 ## 3. Codes promo et bons cadeaux (écran seulement)
-- **Codes promo** : Paramètres › Comptabilité › **Codes promo**. Champs : Code ; « Début de la validité du code » et « Fin de la
-  validité du code » (obligatoires) ; montant **en euros ou en pourcentage** (l'un ou l'autre) ; « Appliquer à » (global,
-  clinique seulement, médecin seulement). Un code est unique par clinique. Il s'utilise avec le bouton « Utiliser un bon
-  d'achat » sur un devis ou une facture. Il n'y a ni type de remise, ni nombre d'utilisations maximum. Pas d'outil : guide.
+- **Codes promo** : Paramètres › Comptabilité › **Codes promo** (« Ajouter un code promo »). Champs : Code (ne se modifie plus après
+  la création) ; « Début de la validité du code » et « Fin de la validité du code » (obligatoires) ; Montant **en euros ou en
+  pourcentage** (boutons € et %, l'un ou l'autre) ; « Appliquer à » (« Global (clinique + médecin) », « Clinique uniquement »,
+  « Médecin uniquement » ; les deux derniers ne s'appliquent qu'à un devis ou une facture réparti entre clinique et praticien) ;
+  interrupteur **« Utilisable plusieurs fois »** (« Remise entière à chaque utilisation, jusqu'à la fin de validité » ; la liste
+  affiche le badge « Réutilisable »). Un code est unique (sur un compte de groupe : dans tout le groupe). Il se **modifie** après
+  coup (montant, dates, « Appliquer à », réutilisable), pour les prochaines utilisations seulement : les devis et factures déjà
+  faits restent inchangés. Il se supprime tant qu'il n'a pas servi. La colonne « Utilisateurs » de la liste ouvre les patients qui
+  l'ont utilisé. Un devis ne prend qu'un seul code ; le code s'applique aussi sur la facture finale d'un devis signé (cure).
+  Il s'utilise avec le bouton « Utiliser un bon d'achat » (ou « Ajouter un code promo ») sur un devis ou une facture. Il n'y a ni
+  type de remise, ni nombre maximal d'utilisations. Pas d'outil : guide.
 - **Bons cadeaux** : créés depuis le dossier du patient (« Nouveau bon cadeau »), comptés comme moyen de paiement. Personnalise
   l'e-mail « Bons cadeaux » (§ 7). Non pilotable par Claude.
 
@@ -34,6 +41,16 @@ Vérifie avec `oapi_clinic_accounting_distribution_list`.
 En haut de Paramètres › Comptabilité, l'interrupteur « Partagez automatiquement les documents comptables avec vos patients »
 publie leurs factures dans leur portail. Pose la question quand le client active le portail patient ; ne l'active pas à sa
 place. Mentions légales et certification des factures : `references/documents.md`.
+
+### Les rubriques du portail patient
+Paramètres › Mon compte › onglet **Portail patient** (option Portail patient dans l'offre) : « Ce que vos patients voient sur leur
+portail ». Le client **masque** les rubriques qu'il ne veut pas montrer, chaque changement s'enregistre tout de suite et vaut pour
+tous les patients de la clinique (compteur « N rubriques sur 10 affichées », bouton « Voir tout »). Rubriques : Accueil
+(Rendez-vous, Messagerie) ; Documents (Plan de traitement, Devis et consentements, Questionnaires, Ordonnances, Factures) ; Photos et
+produits (Photos et vidéos, Comparaisons d'images, Produits utilisés). Masquer une rubrique la retire aussi des notifications et de
+l'accueil, sans rien supprimer du dossier. Deux avertissements à relayer : masquer « Devis et consentements » empêche les patients
+de les signer depuis le portail ; masquer « Messagerie » empêche aussi de rejoindre une visioconsultation depuis le portail. Pose
+la question avant de proposer d'en masquer, et ne le fais jamais à sa place (écran seulement, pas d'outil).
 
 ## 5. Questionnaire d'antécédents
 Paramètres › **Antécédents** (à ne pas confondre avec « Consignes pré-consultation » de l'Agenda). C'est la première brique utile :
@@ -75,10 +92,29 @@ pas de nouveaux.
   d'ordonnances », « Envoi des documents administratifs », « Rappel du portail patient », « Lien de connection rapide », « Rappel
   (nouveau RDV) », « Bons cadeaux », « Consultation », « Evaluation ». Quelques-uns sont encore en anglais à l'écran : décris-les.
 - Chaque modèle s'**active ou se désactive** (« activer/désactiver ce message ») : demande lesquels le client veut.
-- **Nom de l'expéditeur** des e-mails : il est posé à l'inscription ; pour le changer, **passer par le support** pour l'instant
-  (pas de réglage à l'écran). Pour les SMS et WhatsApp, c'est l'objet de chaque modèle (voir plus bas). Ne présente ni adresse
-  de réponse ni réglage technique d'envoi comme modifiables.
+- **Carte « Envoi d'e-mails »** (en haut de l'onglet Emails, écran seulement, pas d'outil) : un interrupteur d'envoi (allumé d'office :
+  éteint, **aucun e-mail ne part vers les patients**, même avec des modèles activés), puis deux réglages avec un bouton « Modifier » :
+  **« Nom de l'expéditeur »** (ce que le patient voit en recevant l'e-mail, 64 caractères au plus) et **« Adresse e-mail pour les
+  réponses »**. Sans adresse de réponse (la carte passe en orange : « Aucune pour l'instant »), les réponses des patients n'arrivent
+  pas à la clinique : demande-la toujours, et dis au client de la saisir. Il faut le droit de modifier la clinique (propriétaire ou
+  administrateur), sinon la carte est en lecture seule. Ne passe plus par le support pour le nom de l'expéditeur. Pour les SMS et
+  WhatsApp, c'est l'objet de chaque modèle (voir plus bas). Les e-mails de compte (mot de passe, double authentification) ne
+  dépendent pas de cet interrupteur.
 - Le client peut tester un e-mail avec « Envoyer un e-mail de test ».
+
+### Boîte mail connectée (les e-mails dans le dossier du patient)
+Paramètres › Centre d'intégration › Intégration native › tuile **Email** : relie une boîte mail à Nextmotion pour que chaque e-mail
+échangé **avec un patient** (reçu ou envoyé) apparaisse dans son dossier (Journal, onglet « Emails » de la conversation, menu
+Messages avec compteur de non-lus). Seuls les e-mails avec des patients sont importés. À l'écran, le client choisit : « À qui est cette
+boîte mail ? » (**Boîte mail partagée de la clinique** ou **Ma propre boîte mail**), son fournisseur (**Gmail, Google Workspace** avec
+« Se connecter avec Google » en un clic, ou **Autre fournisseur** en IMAP : OVH, Ionos, Orange, iCloud, avec un mot de passe
+d'application si le fournisseur le propose), l'historique à importer (nouveaux e-mails seulement, ou 1, 3, 6, 12 ou 24 mois) et **« Qui peut lire ces
+emails »** (« Uniquement moi » ou tous ceux qui peuvent ouvrir le dossier du patient). Ensuite : répondre à un e-mail ou en écrire un
+premier depuis Messages, « Retrouver les anciens emails » dans un dossier. La boîte se reconnecte (« Reconnecter ») ou se déconnecte
+en gardant ou supprimant ses e-mails des dossiers. C'est un geste du client, avec son mot de passe ou sa connexion Google : tu ne
+saisis jamais de mot de passe à sa place. Demande son accord explicite avant de lui conseiller de connecter une boîte partagée
+(tous ceux qui ouvrent le dossier d'un patient en liront les e-mails). Pour un compte Google Workspace, l'administrateur du domaine
+doit parfois autoriser Nextmotion ou activer IMAP : l'écran le dit.
 
 ### SMS
 Un SMS part si **trois conditions** sont réunies, à vérifier **dans cet ordre** avant de dire que « les SMS fonctionnent » :

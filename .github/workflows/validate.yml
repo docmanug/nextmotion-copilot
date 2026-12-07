@@ -14,6 +14,9 @@ jobs:
       - name: Copies de shared/ et templates/ à jour
         run: scripts/sync-shared.sh --check
 
+      - name: Tests du script des nouveautés
+        run: python3 -B scripts/test_nouveautes.py
+
       - name: Manifestes JSON valides, version unique
         run: |
           python3 - <<'PY'

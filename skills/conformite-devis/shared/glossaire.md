@@ -17,6 +17,8 @@
 | **Bouée Support & tickets** | Le bouton d'aide en haut à droite : écrire au support, suivre ses demandes, réserver un appel. | Barre du haut. |
 | **Plugin / connecteur Nextmotion Copilot** | Ce qui permet à Claude (moi) d'agir sur votre compte et de vous aider. À ne pas confondre avec la fonction « Copilot IA » (voir § 3). | Paramètres › Centre d'intégration › Plugin Claude. |
 | **Clinique / ID de la clinique** | Votre cabinet dans Nextmotion. L'ID est affiché dans le menu de l'avatar (bouton pour le copier). | Je le récupère moi-même ; vous n'avez rien à saisir. |
+| **Assistance à distance** | La page où la clinique voit ses ordinateurs et ouvre une session pour que le support de Nextmotion l'aide à l'écran. | Menu de l'avatar › Assistance à distance. Le support n'entre que si un administrateur démarre la session. |
+| **Facturation** (menu de l'avatar) | La page des moyens de paiement de la clinique (carte, prélèvement SEPA) et des factures que Nextmotion lui adresse. | Menu de l'avatar › Facturation. Pas la comptabilité de la clinique. |
 | **Multi-clinique** | Une vue qui regroupe plusieurs cliniques d'un même propriétaire, avec des réglages communs. | Sélecteur de clinique, en bas de la barre de gauche. |
 
 ## 2. Le dossier patient et les soins
@@ -24,11 +26,18 @@
 |---|---|---|
 | **Groupe de traitements** | Un ensemble de soins d'un patient regroupés (par exemple « Visage – septembre »). Chaque soin y est une ligne, avec ses colonnes : devis, consentement, ordonnance, facture. | Un groupe par projet de soins. |
 | **Ligne de traitement** | Un soin précis dans un groupe (type, tarif, date, praticien). | — |
+| **Parcours patient** | Deux sens à distinguer. La **page** « Parcours patient » (barre de gauche) suit la journée de la clinique : pour chaque patient, la liste des étapes (informations, antécédents, devis, consentements, photos, observation médicale, produits, facture) à vérifier une à une. Le **suivi** d'un patient, lui, est son dossier. | Barre de gauche › Parcours patient ; étapes réglables par « Configurer les étapes ». |
+| **Points d'injection** | La fenêtre où l'on place et dose les points d'injection d'un patient produit par produit, avec le lot ; on peut comparer les séances et exporter. | Dossier patient, bouton « Points d'injection » au-dessus des groupes de traitements. |
+| **Marqueurs du patient** | Quatre petites icônes à cocher sur un patient : **Litige**, **Vigilance**, **Impayé**, **Patient difficile**. Elles servent de repère à l'équipe. | En-tête de l'historique des visites du dossier, et liste des patients. |
+| **Journal** | La carte du dossier patient qui regroupe, dans l'ordre du temps, les visites, notes, documents et médias du patient. | Dossier patient. |
 | **Consultation / visite** | Un rendez-vous médical enregistré dans le dossier, avec sa note. | — |
 | **Motif de consultation** | La raison du rendez-vous, telle que le patient la voit en réservant. À l'écran : catégorie › sous-catégorie › **visite** (la visite est le motif réservable). | Des noms clairs et uniques. |
 | **Type de traitement / tarif** | Le soin du catalogue (par exemple « Acide hyaluronique lèvres ») et son prix TTC ; un soin peut avoir plusieurs tarifs (variantes). | — |
+| **Frais annexes** | Ce que le patient règle en plus d'un traitement (anesthésie, vêtement de compression…), à cocher dans le devis ou la facture. Chaque frais a son prix TTC, sa TVA et un « Coché par défaut ». | Paramètres › Mes traitements › Frais annexes. |
+| **Distribué à** | La colonne qui dit **qui reçoit le paiement** d'une ligne de traitement : la clinique ou le praticien (ou une répartition des honoraires). | Fiche d'un traitement, lignes de tarifs ; lignes de devis et de facture. Une ligne sans choix revient à la clinique. |
 | **Pack. (séances)** | Le nombre de séances d'un tarif simple. | Laisser vide pour un soin à l'unité. |
 | **Protocole** (ou « pack ») | Un ensemble de plusieurs soins vendus ensemble avec un tarif global (« Pack rajeunissement 3 séances »). Paramètres › Mes traitements › Protocoles, 25 soins au maximum. | À ne faire que si vous vendez des forfaits. |
+| **Traitements à mon nom** | Un interrupteur du profil : quand il est allumé, les traitements que vous ajoutez portent votre nom comme praticien, et non celui du médecin du patient. | Paramètres › Mon compte › Mon profil, section « Photo ». Éteint : ne le change que sur demande. |
 | **Bolt note** | Un **modèle de compte rendu** : quand vous ouvrez une consultation d'un certain motif, la note est déjà pré-remplie avec votre trame (produit, zone, technique…) et quelques champs à compléter par le praticien, ou par Consult IA. Ce n'est pas un raccourci clavier. | Nextmotion fournit des bolt notes de base ; on peut les personnaliser. |
 | **Consentement éclairé** | Le document que le patient signe avant un soin, après explication des risques. Il est lié à un tarif. | Un par type de soin. |
 | **Consentement droit à l'image** | L'accord du patient pour utiliser ses photos (par exemple avant/après). | — |
@@ -53,7 +62,7 @@
 | **Dictée** | Parler au lieu de taper (note de consultation, barre ⌘K). Elle consomme aussi des minutes. | — |
 | **Nextmotion Local** | L'IA qui tourne sur un **Mac du cabinet** au lieu du cloud : les données de patients restent dans vos locaux, et aucune minute n'est décomptée. Le Mac doit rester allumé et connecté. | Paramètres › IA › Où s'exécute l'IA. |
 | **Agent vocal / Téléphonie IA** | Un répondeur intelligent qui répond au téléphone du cabinet. Option à part. | Faire un appel test avant de rediriger la ligne. |
-| **Bilan de vos consultations** | Un rapport mensuel fait par l'IA à partir de vos consultations : à faire, opportunités, conseils. Il peut se tromper : vérifiez avant d'agir. | Dans le Tableau de bord. |
+| **Bilan de vos consultations** | Un rapport mensuel fait par l'IA à partir de vos consultations : à faire, opportunités, conseils. Il peut se tromper : vérifiez avant d'agir. **Pilote**, ouvert à certaines cliniques seulement : à ne pas proposer. | Dans le Tableau de bord, s'il est ouvert sur le compte. |
 | **Tableau de bord : vues Manager / Docteur / Assistant** | Trois façons de voir les chiffres, que **vous** choisissez ; ce ne sont pas des rôles. | — |
 
 ## 4. Argent et documents légaux
@@ -78,10 +87,14 @@
 | **Crédits SMS** | Le solde de SMS, comme une carte prépayée. Pour que les SMS partent il faut aussi l'interrupteur « Envoi de SMS » allumé. | Ne jamais allumer sans l'accord du client. |
 | **Crédits de signature** | Le solde pour faire signer un devis ou un consentement par e-mail (« Envoyer en signature »). Une partie est incluse chaque mois. | — |
 | **Portail patient** | L'espace en ligne de votre patient : signer ses devis et consentements, remplir son questionnaire, voir ses rendez-vous, ses photos, ses documents, vous écrire. | Créé par « Créer l'espace patient » ; le patient reçoit un e-mail d'activation. |
-| **Passerelle Doctolib** | La liaison qui échange patients et rendez-vous avec Doctolib. Proposée à tous, activée par Nextmotion. | À demander à votre conseiller. |
+| **Passerelle Doctolib** | La liaison qui fait entrer dans Nextmotion les patients et rendez-vous pris sur Doctolib. Proposée à tous, activée par Nextmotion. (L'envoi vers Doctolib est un pilote, à ne pas proposer.) | À demander à votre conseiller. |
 | **Webhook / clé API / automatisation** | Des moyens avancés pour relier Nextmotion à d'autres outils (Make, Zapier, n8n). | Seulement si le client en a besoin. |
-| **Statut de rendez-vous** | L'état d'un rendez-vous (en salle d'attente, vu, absent…) ; la clinique peut créer les siens, à ses couleurs. | — |
-| **Nom d'expéditeur** | Le nom qui apparaît sur les e-mails et SMS envoyés aux patients. | E-mails : se change via le support pour l'instant. SMS et WhatsApp : c'est l'« Objet » du modèle (11 caractères maximum). |
+| **Statut de rendez-vous** | L'état d'un rendez-vous (en salle d'attente, vu, absent…) ; la clinique peut créer les siens, à ses couleurs. Le statut **Confirmé** existe d'office et ne se renomme ni ne se supprime. | — |
+| **Suspendu** | La mention d'un rendez-vous grisé, au nom barré, parce qu'une **absence** du praticien le couvre : il ne reçoit plus de rappel. | Agenda ; info-bulle au survol. |
+| **À revoir** | Deux endroits : l'onglet « À revoir » de la page Appels (appels de l'agent vocal à contrôler : mal compris, sans suite…) et le compteur « Appels à revoir » de la carte d'état de Paramètres › Téléphonie. | Page Appels › À revoir. |
+| **Réception des appels** | L'onglet qui règle **qui décroche et quand** : la ligne de la clinique d'abord, l'agent ensuite, ou seulement sur certains horaires. | Paramètres › Téléphonie › Réception des appels. |
+| **Envoi d'e-mails** | La carte qui allume ou coupe les e-mails vers les patients et fixe le **nom de l'expéditeur** et l'**adresse pour les réponses**. | Paramètres › Communication › Emails. |
+| **Nom d'expéditeur** | Le nom qui apparaît sur les e-mails et SMS envoyés aux patients. | E-mails : carte « Envoi d'e-mails » de Paramètres › Communication › Emails (« Nom de l'expéditeur », à côté de « Adresse e-mail pour les réponses »). SMS et WhatsApp : c'est l'« Objet » du modèle (11 caractères maximum). |
 
 ## 6. Rôles
 | Terme | En clair |
@@ -92,7 +105,9 @@
 | **Secrétaire / Assistant** | Équipe d'accueil et de soutien ; droits ajustés module par module (Paramètres › Collaborateurs › Modifier › Autorisations). |
 
 ## 7. Mots à ne jamais employer avec le client
-Ne dis pas : endpoint, API, JSON, payload, feature, clic « Enregistrer » (il n'y en a presque pas), « Academy » (n'existe plus →
+Ne dis pas : « Extras » (c'est « Frais annexes »), « Réparti à » (c'est « Distribué à »), « Routage des appels » (c'est
+« Réception des appels »), « Envoi des e-mails » (c'est « Envoi d'e-mails »), « Soins à mon nom » (c'est « Traitements à mon
+nom »), « Factures d'abonnement » (c'est « Facturation »), endpoint, API, JSON, payload, feature, clic « Enregistrer » (il n'y en a presque pas), « Academy » (n'existe plus →
 Tutos IA), « roue dentée en haut à droite », « Ma clinique › Informations générales », « Ordonnancier », « Finance », « raccourci
 /toxine ». Une clinique n'a **pas** de numéro RPPS (c'est celui du praticien) ni de « SIRET » à saisir à cet endroit : parle de
 SIREN dans l'entité de facturation. Les documents n'utilisent pas de « {{variables}} » : ils utilisent des champs automatiques
