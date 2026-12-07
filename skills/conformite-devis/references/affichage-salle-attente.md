@@ -72,7 +72,9 @@ python3 scripts/affiche_salle_attente.py <dossier de travail>/affiche.json <doss
 
 Donne le fichier `affiche-salle-attente.pdf` au praticien. Au-delà de cinq médecins, la liste passe en deux colonnes ;
 si elle ne tient plus sur une page, le programme s'arrête : propose une affiche par salle d'attente, avec les médecins
-qui y reçoivent. S'il prévient que des caractères ne s'imprimeront pas, dis lesquels et demande comment les écrire.
+qui y reçoivent. S'il dit que les lignes des diplômes sont trop longues, propose au médecin de les raccourcir
+(l'intitulé, l'organisme qui l'a délivré, l'année), avec son accord. S'il prévient que des caractères ne s'imprimeront
+pas, dis lesquels et demande comment les écrire.
 Si `reportlab` manque, le programme écrit à la place
 `affiche-salle-attente.html`, une page A4 à imprimer : donne ce fichier et dis « Ouvrez-le, puis Imprimer ›
 Enregistrer en PDF ».

@@ -28,6 +28,8 @@ ENCRE, GRIS, TRAIT = "#1F2430", "#6B6F7A", "#2F6F6A"
 MAX_MEDECINS = 16  # au-delà, la liste ne tient plus lisiblement sur une page, même en deux colonnes
 TROP = ("Trop de médecins pour une page lisible : faites une affiche par salle d'attente, "
         "avec les médecins qui y reçoivent.")
+TROP_LONG = ("Les lignes des diplômes sont trop longues pour tenir sur une page : gardez pour chacun l'intitulé, "
+             "l'organisme qui l'a délivré et l'année.")
 
 
 def entete_medecins(n):
@@ -185,7 +187,7 @@ def pdf(clinique, medecins, sortie):
         k = round(k - 0.05, 2)
         total, entete, cols = mesure(k, kd)
     if total > dispo:
-        sys.exit(TROP)
+        sys.exit(TROP_LONG)
 
     c = canvas.Canvas(sortie, pagesize=A4)
     c.setTitle("Affichage en salle d'attente (article D. 1152-6)")
@@ -226,6 +228,46 @@ def pdf(clinique, medecins, sortie):
     pied.drawOn(c, marge, bas_pied)
     c.showPage()
     c.save()
+
+
+def tient_en_html(clinique, medecins):
+    """Sans reportlab, on ne peut pas mesurer : estimation prudente de la page HTML (largeur moyenne d'un caractère
+    d'Arial majorée), avec le même rétrécissement que son script. Faux seulement dans le sens de la prudence."""
+    PT = 0.3528  # mm par point
+    deux = len(medecins) > 5
+    l_page, l_col = 166.0, (166.0 - 10) / 2 if deux else 166.0
+
+    def lignes(t, taille, largeur, gras=False):
+        par_car = taille * PT * (0.57 if gras else 0.52)
+        n, cur = 1, 0.0
+        for mot in t.split():
+            w = len(mot) * par_car
+            if cur and cur + par_car + w > largeur:
+                n, cur = n + 1, w
+            else:
+                cur += (par_car if cur else 0) + w
+        return n
+
+    def hauteur(k, kt):
+        h = (13 * 1.25 * PT + 6) if clinique else 0
+        h += lignes(TITRE, 30 * kt, l_page, True) * 30 * kt * 1.15 * PT + 14 * kt
+        h += 12 * kt + lignes(PHRASE, 27 * kt, l_page - 9, True) * 27 * kt * 1.3 * PT
+        h += 18 * k + lignes(entete_medecins(len(medecins)), 15 * k, l_page, True) * 15 * k * 1.15 * PT
+        fiches = [7.5 * k + lignes(n, 18 * k, l_col, True) * 18 * k * 1.15 * PT + 1.5 * k
+                  + lignes(t or A_COMPLETER, 13.5 * k, l_col) * 13.5 * k * 1.35 * PT for n, t in medecins]
+        if deux:
+            moitie = -(-len(fiches) // 2)
+            return h + max(sum(fiches[:moitie]), sum(fiches[moitie:]))
+        return h + sum(fiches)
+
+    dispo = 297 - 22 - 34
+    for k in [round(1 - 0.05 * i, 2) for i in range(9)]:
+        if hauteur(k, 1) <= dispo:
+            return True
+    for kt in [round(1 - 0.05 * i, 2) for i in range(7)]:
+        if hauteur(0.6, kt) <= dispo:
+            return True
+    return False
 
 
 def page_html(clinique, medecins, sortie):
@@ -287,6 +329,8 @@ def main():
     try:
         import reportlab  # noqa: F401
     except ImportError:
+        if not tient_en_html(clinique, medecins):
+            sys.exit(TROP_LONG)
         sortie = os.path.splitext(sortie)[0] + ".html"
         page_html(clinique, medecins, sortie)
     else:

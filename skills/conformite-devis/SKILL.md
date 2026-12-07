@@ -153,9 +153,9 @@ salle d'attente. Je vous le prépare, en PDF prêt à imprimer ? » Sur oui : é
 ## Étape 6 : l'affiche de la salle d'attente
 Suis `references/affichage-salle-attente.md` : ce que dit l'article D. 1152-6, les questions (une à la fois : les
 médecins qui réalisent des actes esthétiques dans ces locaux, puis le diplôme ou le droit d'exercice de chacun, recopié
-tel qu'il figure sur le document, puis le nom en tête), une relecture, puis le PDF par le programme du skill, ou l'affiche
-dessinée dans la conversation si tu ne peux pas exécuter de code. La phrase imposée s'imprime mot pour mot ; tu
-n'inventes aucun diplôme.
+tel qu'il figure sur le document, puis le nom en tête), une relecture, puis le PDF par le programme du skill ; si tu ne
+peux pas exécuter de code, l'affiche en page à part et son texte à coller dans un traitement de texte. La phrase imposée
+s'imprime mot pour mot ; tu n'inventes aucun diplôme.
 
 ## Les pièges
 - **Jamais** `oapi_document_template_destroy`, jamais un devis émis, jamais un vrai patient dans le rendu.
