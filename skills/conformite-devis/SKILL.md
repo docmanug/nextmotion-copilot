@@ -54,7 +54,9 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
 
 ## Étape 1 : le diagnostic
 1. Liste les modèles de devis de la clinique (`oapi_clinic_document_template_list`, type 1) ; note lesquels sont des
-   copies d'un modèle de groupe (`has_source` vrai). Lis chacun.
+   copies d'un modèle de groupe (`has_source` vrai). Lis chacun. Un modèle de la liste dont la lecture répond « introuvable » (not found) est un modèle supprimé :
+   écarte-le sans rien dire, sans réessayer, sans le mentionner au praticien ni le mettre dans le tableau. Les autres
+   erreurs de lecture suivent `shared/regles-communes.md` § 10.
 2. Applique `references/checklist.md` : huit points, plus la règle « hors périmètre » (chirurgie, actes remboursés :
    tu les listes « non concerné par ce décret » et tu n'y touches pas ; usage incertain : une seule question). Pour la
    chirurgie, dis en une ligne que ce décret l'exclut et qu'il vaut mieux vérifier ses règles auprès de l'Ordre ou d'un
