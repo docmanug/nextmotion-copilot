@@ -27,6 +27,12 @@ y arrives, ne les recopie pas.
 Tu ne touches qu'aux **modèles de devis** (type 1), jamais à un devis déjà émis, une facture, un consentement ni un
 autre document. Tu ne donnes aucun avis juridique au-delà de ce que dit le décret.
 
+**Règle absolue.** Un « oui » n'autorise l'enregistrement que si le rendu « Après » **de ce modèle** a déjà été montré
+dans la conversation et que la question « J'enregistre ce modèle ? » a été posée. Une demande d'enregistrer arrivée plus
+tôt (« enregistrez », « vas-y », « faites-le », « pareil pour les autres ») déclenche d'abord le rendu et la question,
+jamais l'écriture. Une réponse qui ne répond pas à la question posée (par exemple « oui, enregistrez » à la question sur
+les signatures) se clarifie en une courte phrase avant de continuer ; elle ne compte jamais comme réponse à une autre question.
+
 ## Étape 0 : au démarrage
 1. Résous la clinique (`shared/regles-communes.md` § 6). Le skill vaut pour la **France** : lis le champ `country` de la
    clinique (liste des cliniques) ; `FR` : continue ; toute autre valeur : dis poliment que le décret ne s'applique qu'en
@@ -73,7 +79,7 @@ autre document. Tu ne donnes aucun avis juridique au-delà de ce que dit le déc
    Cette liste mentionne l'ajout du texte prédéfini « Dérogation au délai de réflexion » (étape 4).
 4. Si le modèle est une copie d'un modèle de groupe, dis-le **avant** de demander : la prochaine mise à jour du groupe
    effacera la correction, et le modèle du groupe se corrige par le support Nextmotion.
-5. Demande : **« J'enregistre ce modèle ? »** Rien n'est écrit avant un oui clair.
+5. Demande : **« J'enregistre ce modèle ? »** seulement une fois le rendu de ce modèle affiché. Rien n'est écrit avant un oui clair à cette question (règle absolue plus haut).
 
 ## Étape 3 : l'enregistrement
 1. Sur oui, écris ce modèle seul (mode complet : l'outil d'écriture avec le HTML au format reçu en lecture, et, quand la dérogation est ajoutée, la liste complète des
