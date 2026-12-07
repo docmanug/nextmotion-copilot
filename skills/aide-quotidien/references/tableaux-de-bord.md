@@ -82,7 +82,7 @@ ni prix de cet écran, et renvoie vers son conseiller Nextmotion.
   les « Récemment consultées ». Ouvrir un dossier peut aussi montrer « Tous les sites ».
 - **Vue clinique ou vue groupe ?** Dans la vue de groupe, l'adresse contient `/multiclinic` et le bandeau dit « Vous modifiez le groupe ». Seul le
   propriétaire d'une chaîne (au moins deux cliniques) y accède : « Multi-clinique », tableau de bord multiclinique (évolution, comparaison des cliniques,
-  bilan des consultations du groupe).
+  bilan des consultations du groupe, pilote, seulement s'il est ouvert).
 - **Paramètres communs** à tous les sites (traitements, consultations, comptabilité, documents) : dans la vue groupe.
 - **Rapports** : Paramètres → **Rapports** (vue groupe) → « Lancer » : un seul fichier Excel pour tous les sites, un onglet par clinique ; l'historique est
   sous « Exports ».

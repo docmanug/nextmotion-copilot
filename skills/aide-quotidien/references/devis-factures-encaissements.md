@@ -98,8 +98,8 @@ il faut valider d'abord, puis encaisser (« Créer la facture finale et encaisse
   **« Paiement différé »** : indiquez la date (utile pour un chèque ; le comptable s'en sert). Un **code cadeau** se saisit sur chaque ligne de paiement.
   Un **code promo** se met sur le devis ou la facture (« Ajouter un code promo ») ; un devis ne prend qu'un code, et il s'applique aussi à la facture
   finale d'un devis signé (cure).
-- **Codes promo** : Paramètres → Comptabilité → onglet **Codes promo** → « Ajouter un code promotionnel » (code, début et fin de validité, montant ou
-  pourcentage, « Appliquer à » : global clinique + médecin, clinique uniquement, médecin uniquement, ou paiement). Interrupteur **« Utilisable plusieurs
+- **Codes promo** : Paramètres → Comptabilité → onglet **Codes promo** → « Ajouter un code promo » (fenêtre « Ajouter un code promotionnel » : code, début et fin de validité, montant ou
+  pourcentage, « Appliquer à » : global clinique + médecin, clinique uniquement ou médecin uniquement). Interrupteur **« Utilisable plusieurs
   fois »** (badge « Réutilisable » : remise entière à chaque utilisation jusqu'à la fin de validité). Un code existant se **modifie** (« Modifier le code
   promo » : « Appliquer à » et le reste ; le code lui-même ne change plus) : les changements valent pour les prochains usages, les devis et factures déjà
   faits restent inchangés. Le nombre dans la colonne des utilisateurs, cliquable, donne la liste des patients qui l'ont utilisé.
@@ -120,7 +120,7 @@ il faut valider d'abord, puis encaisser (« Créer la facture finale et encaisse
 | Facture **réglée**, erreur de paiement | « Modifier l'encaissement » (changer un paiement) ou « Annuler l'encaissement » (elle redevient « Validée »). **Impossible** si un avoir actif existe sur la facture (annulez d'abord l'avoir) ou si la facture est scellée NF525 (faire un avoir) |
 | Facture réglée à reprendre | colonne **Avoir** → « Faire un avoir » |
 | Remboursement encore dû | menu de l'avoir → **« Rembourser »** (onglet Avoirs de la comptabilité aussi) |
-| Remboursement mal saisi | Comptabilité → Avoirs, menu de l'avoir → **« Modifier le remboursement »** : moyens de paiement, date, montant. On peut **baisser** le montant, jamais l'augmenter (pour plus, « Rembourser » ajoute un paiement) |
+| Remboursement mal saisi | Comptabilité → Factures, menu de l'avoir → **« Modifier le remboursement »** : moyens de paiement, date, montant. On peut **baisser** le montant, jamais l'augmenter (pour plus, « Rembourser » ajoute un paiement) |
 | Avoir validé par erreur | Comptabilité → onglet Avoirs → **« Annuler l'avoir »** : il garde son numéro et apparaît comme annulé, il n'est jamais supprimé. Réservé aux collaborateurs ayant accès aux avoirs ; refusé si un remboursement est déjà enregistré (contacter le support) ou si l'avoir est scellé NF525 (établir un nouveau document) |
 | Carte cadeau déjà facturée | elle ne se supprime plus : faire un **avoir** sur sa facture, qui rembourse la carte |
 

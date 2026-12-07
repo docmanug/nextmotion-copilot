@@ -108,7 +108,7 @@ Paramètres › Centre d'intégration › Intégration native › tuile **Email*
 Messages avec compteur de non-lus). Seuls les e-mails avec des patients sont importés. À l'écran, le client choisit : « À qui est cette
 boîte mail ? » (**Boîte mail partagée de la clinique** ou **Ma propre boîte mail**), son fournisseur (**Gmail, Google Workspace** avec
 « Se connecter avec Google » en un clic, ou **Autre fournisseur** en IMAP : OVH, Ionos, Orange, iCloud, avec un mot de passe
-d'application si le fournisseur le propose), l'historique à importer (le mois écoulé ou les derniers mois) et **« Qui peut lire ces
+d'application si le fournisseur le propose), l'historique à importer (nouveaux e-mails seulement, ou 1, 3, 6, 12 ou 24 mois) et **« Qui peut lire ces
 emails »** (« Uniquement moi » ou tous ceux qui peuvent ouvrir le dossier du patient). Ensuite : répondre à un e-mail ou en écrire un
 premier depuis Messages, « Retrouver les anciens emails » dans un dossier. La boîte se reconnecte (« Reconnecter ») ou se déconnecte
 en gardant ou supprimant ses e-mails des dossiers. C'est un geste du client, avec son mot de passe ou sa connexion Google : tu ne

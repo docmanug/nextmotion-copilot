@@ -2,7 +2,7 @@
 
 Le **portail patient** est l'espace en ligne du patient (adresse patient.nextmotion.net). Il demande l'option **Portail patient** dans l'offre (sans elle, un cadenas apparaît
 côté clinique). Il n'y a pas d'application patient dans l'App Store : le patient l'utilise dans son navigateur. Langue : celle du navigateur.
-Tu **guides** : tu n'envoies pas d'e-mail au patient (`shared/donnees-et-confidentialite.md`).
+Tu **guides** : tu n'envoies pas d'e-mail au patient, sauf la demande de signature à distance d'un seul devis validé ou consentement en attente, selon la règle « Envoi d'une demande de signature à distance » de `shared/outils-connecteur.md` (`shared/donnees-et-confidentialite.md`).
 
 ## À quoi sert le portail (à dire simplement)
 Le patient y **signe ses devis et ses consentements**, remplit son questionnaire de santé, voit ses rendez-vous et ses photos (celles que vous partagez), son plan de traitement,
@@ -51,7 +51,7 @@ Un devis **peut** se signer à distance (depuis fin octobre 2026), à condition 
    l'envoi coûte en crédits de signature. Chaque envoi utilise 1 crédit (500 inclus chaque mois) ; suivi et relance via
    « Demande de signature » (`references/devis-factures-encaissements.md`).
 
-**Avant d'envoyer** : un e-mail part au patient. Montrez au praticien le document et l'adresse qui recevra le lien, et
+**Avant d'envoyer** : un e-mail part au patient. Montrez à la personne connectée (le client) le document et l'adresse qui recevra le lien, et
 n'envoyez qu'après son oui explicite (Claude n'envoie rien tout seul : `shared/donnees-et-confidentialite.md`).
 
 **Ce qui est possible, et ce qui ne l'est pas** (établi dans le code)
@@ -78,7 +78,7 @@ En présentiel, la signature se fait à l'écran (ordinateur ou iPad : `referenc
 ## Choisir ce que voient les patients dans le portail
 Paramètres › **Mon compte** › onglet **Portail patient** (« Ce que vos patients voient sur leur portail ») : une rubrique masquée disparaît
 du portail pour **tous** les patients de la clinique ; les documents restent dans le dossier, rien n'est supprimé. Chaque
-changement s'enregistre tout de suite ; « Voir tout » réaffiche tout ; le compteur dit « n rubriques sur N affichées ». Trois groupes :
+changement s'enregistre tout de suite ; « Voir tout » réaffiche tout ; le compteur dit « n rubriques sur 10 affichées ». Trois groupes :
 - **Accueil** : « Rendez-vous » (prochain rendez-vous, passés, modifier ou annuler), « Messagerie » (masquée, les visioconsultations
   ne se rejoignent plus depuis le portail) ;
 - **Documents** : « Plan de traitement », « Devis et consentements » (masquée, **les patients ne signent plus depuis le

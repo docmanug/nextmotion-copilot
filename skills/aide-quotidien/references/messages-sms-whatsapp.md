@@ -1,6 +1,6 @@
 # Messages, SMS, WhatsApp, appels et leads
 
-Tu **guides** : tu n'envoies jamais de message, SMS, WhatsApp ou e-mail à un patient (`shared/donnees-et-confidentialite.md`).
+Tu **guides** : tu n'envoies jamais de message, SMS, WhatsApp ou e-mail à un patient (seule exception : la demande de signature à distance, règle de `shared/outils-connecteur.md`) (`shared/donnees-et-confidentialite.md`).
 Tout se passe sur [ordinateur] sauf mention.
 
 ## Écrire à un patient

@@ -50,7 +50,7 @@ Réécriture complète : le copilote passe de un à cinq skills, sur la nouvelle
 - Descriptions rédigées avec les phrases réelles des clients pour un déclenchement fiable, dont « configure mon compte Nextmotion ».
 
 **IA**
-- Consult IA, Nextmotion Local, dictée, Jarvis et « Bilan de vos consultations » ont leur propre skill.
+- Consult IA, Nextmotion Local, dictée, Jarvis et « Bilan de vos consultations » (pilote) ont leur propre skill.
 - Le skill n'invente plus de réglage : il renvoie vers l'écran ou le guide de l'app quand il y en a un.
 
 **Formation**

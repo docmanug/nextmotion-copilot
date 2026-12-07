@@ -8,7 +8,7 @@
 - Les outils s'appellent `oapi_…` (par exemple `oapi_clinic_list`). **Selon l'application, le nom est précédé du nom du
   connecteur** : **cherche par la fin du nom**. Trois outils de visites n'ont pas le préfixe `oapi_` : `visit_retrieve`,
   `visit_update`, `visit_destroy` ; les outils maison (§ 2) non plus.
-- Il y a environ **200 outils** : 198 générés à partir de l'API ouverte de Nextmotion (préfixe `oapi_`) et 6 outils maison
+- Il y a environ **200 outils**, générés pour l'essentiel à partir de l'API ouverte de Nextmotion (préfixe `oapi_`), et 6 outils maison
   pour les cliniques (ne cite aucun numéro de version). Cherche un outil **une seule fois** ; s'il ne ressort pas,
   ne boucle jamais : essaie un synonyme une fois, puis contourne ou demande au client.
 - Deux outils sont déjà chargés d'office : `oapi_user_me_retrieve` (qui est connecté, son rôle) et `oapi_clinic_list`

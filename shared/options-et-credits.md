@@ -139,7 +139,7 @@ règle par carte directement ; pour un abonnement payé par virement, la fenêtr
 (voir § 3).
 
 **Facturation (moyens de paiement et factures de Nextmotion).** Menu de l'**avatar** › **Facturation** (remplace l'ancienne
-entrée « Mes factures Nextmotion » ; visible pour un administrateur de la clinique ou pour qui a le droit de voir les factures
+interface ; visible pour un administrateur de la clinique ou pour qui a le droit de voir les factures
 d'abonnement). **Ne confonds pas** avec l'option « Facturation » (les factures que la clinique fait à ses patients, menu
 Comptabilité) : ici, il s'agit de ce que **Nextmotion facture à la clinique**. Deux blocs : **Moyens de paiement** (« Ajouter un
 moyen de paiement » : carte ou prélèvement SEPA ; « Définir par défaut » ; « Retirer ») et **Factures** (voir, « Télécharger »,

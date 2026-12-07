@@ -73,9 +73,8 @@ Multi-clinique › Paramètres › **Collaborateurs** : trois onglets.
   d'une personne dans une clinique : Owner, Manager, Praticien…). Boutons « Ajouter un cadre », « Modifier un cadre »,
   « Supprimer le cadre » (irréversible : c'est le client qui le fait, `shared/donnees-et-confidentialite.md`).
 - **Modèles d'autorisations** : des préréglages de droits pour les cadres.
-**Ajouter un collaborateur** (bouton de l'onglet « Collaborateurs ») depuis l'espace de groupe : le collègue est ajouté
-dans toutes les cliniques du groupe d'un seul geste (selon les notes de mise en production ; vérifier sur l'écran que la
-personne apparaît dans les cliniques voulues). Une invitation part par e-mail à la personne : annonce-le et attends
+**Ajouter un collaborateur** (bouton de l'onglet « Collaborateurs ») ajoute la personne à la clinique sélectionnée. Pour une autre
+clinique du groupe, changez de clinique et refaites l'ajout. Une invitation part par e-mail à la personne : annonce-le et attends
 l'accord. « Renvoyer l'invitation » est dans le menu de la ligne.
 L'interrupteur **Consult AI** de chaque collaborateur reste dans la fiche du collaborateur de sa clinique.
 

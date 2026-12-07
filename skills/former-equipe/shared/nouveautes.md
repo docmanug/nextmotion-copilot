@@ -7,7 +7,7 @@
 > Les chemins d'écran complets sont dans `shared/chemins-doctor-portal.md`. Mêmes règles de copie que partout : vouvoiement,
 > jamais de prix, nouvelle interface seulement. Si la clinique ne voit pas une nouveauté, elle n'a peut-être pas la bonne
 > option, le bon droit, ou la dernière version de l'application : ne promettez rien, guidez.
-> **Pilotes** (Synchronisation Doctolib, Bilan de consultation) : à nommer comme des pilotes si le client en parle, jamais à proposer.
+> **Pilotes** (Synchronisation vers Doctolib, « Bilan de vos consultations ») : à nommer comme des pilotes si le client en parle, jamais à proposer.
 > **Photos qui ne partent pas depuis l'iPhone ou l'iPad** : un chantier est ouvert, ne dites jamais que c'est réglé.
 
 ## Décembre 2026
@@ -44,8 +44,8 @@
   patient crée un contact à rappeler (lead).
 - **Nextmotion Local, vos données pour votre propre IA** : sur la page Assistance à distance, l'installation se fait en donnant
   une phrase à l'outil d'IA de la clinique (OpenCode, Codex, Claude Code), avec une vidéo. Réservé aux administrateurs.
-- **Ordinateurs de groupe** : pour une chaîne, un responsable du groupe autorise un ordinateur pour toutes les cliniques. Un
-  bouton « Mettre à jour » existe sur la page Assistance à distance.
+- **Ordinateurs de groupe** : pour une chaîne, un responsable du groupe autorise un ordinateur pour toutes les cliniques. Quand
+  une mise à jour est disponible, le bouton « Mettre à jour » est dans le menu de Nextmotion Local, sur l'ordinateur.
 - **Tableau de bord** : « Cette semaine », « Ce mois » et « Cette année » courent depuis leur début jusqu'à aujourd'hui.
 - **Connecteur Claude, devis d'un patient** : la liste des devis se filtre par patient.
 - **Jarvis** : il reste utilisable fenêtre ouverte et se décale pour ne pas cacher les boutons. Un onglet Jarvis existe dans
@@ -86,13 +86,12 @@
 - **Le patient déplace son rendez-vous et choisit le praticien** : le choix démarre sur le praticien habituel ; le rendez-vous prend
   le praticien, la salle et l'appareil du créneau choisi.
 - **Groupes de traitements numérotés automatiquement** : numéro dans la langue de la clinique, jamais réutilisé.
-- **Avoirs** : « Modifier le remboursement » (on peut baisser le montant, jamais l'augmenter ; le reste passe par « Ajouter un
-  paiement »). Un avoir validé par erreur peut être annulé par un administrateur. Une carte cadeau ou un acompte facturés ne se
+- **Avoirs** : « Modifier le remboursement » (on peut baisser le montant, jamais l'augmenter ; le reste passe par « Rembourser »). Un avoir validé par erreur peut être annulé par un administrateur. Une carte cadeau ou un acompte facturés ne se
   suppriment plus : on émet un avoir. Où : Paramètres › Comptabilité › Factures, menu de l'avoir.
 - **Paiements scellés (NF525)** : pour les établissements concernés, un paiement sur un brouillon est refusé ; il faut valider la
   facture d'abord.
 - **Traitements à mon nom** : un interrupteur dans Mon profil fait porter au praticien, et non au médecin du patient, les traitements qu'il ajoute.
-- **Mes visites** : on peut renommer ou supprimer une catégorie. Où : Paramètres › Mes visites.
+- **Mes consultations** : on peut renommer ou supprimer une catégorie. Où : Paramètres › Mes consultations (page « Studio de visite »), menu « Options de la catégorie ».
 - **Permissions** : « Voir tous les devis » s'ajoute à « Voir toutes les factures » ; sans elles, on ne voit que les documents de
   l'employé. Créer ou signer une ordonnance exige le droit. Les menus des Paramètres suivent les droits.
 - **Devis chirurgicaux (actes CCAM)** : le code de ligne ouvre une recherche d'actes ; tableaux séparés chirurgien et anesthésiste ;
@@ -111,7 +110,7 @@
 - **Consult IA** : si l'IA est saturée, le résumé est relancé automatiquement.
 - **Clé d'API** : les appels directs à l'API (clé d'API) exigent l'option « API & automatisations ». Le connecteur Claude n'est pas
   concerné : il n'a pas besoin de cette option.
-- **Téléchargement des médias préparés** : liste des fichiers (taille, état), téléchargement un à un ou suppression. Où : Ma société.
+- **Téléchargement des médias préparés** : liste des fichiers (taille, état), téléchargement un à un ou suppression. Où : Paramètres › Mon compte › Ma clinique, section « Sauvegarde de vos données (médias) ».
 - **E-mails et intégrations** : modèles d'e-mail Nextmotion, Brevo ou SendGrid au choix ; les fenêtres de connexion de Brevo,
   SendGrid et des autres intégrations demandent les bons identifiants.
 - **Achat en ligne** : le propriétaire peut acheter lui-même une option, des sièges, un forfait supérieur ou du stockage. Une
@@ -130,8 +129,10 @@
 - **Envoi d'e-mails** : une carte de réglage avec l'interrupteur d'envoi aux patients, le nom d'expéditeur et l'adresse de
   réponse. Sans adresse de réponse, la réponse d'un patient n'arrive pas à la clinique. Où : Paramètres › Communication › onglet Emails, carte « Envoi d'e-mails ».
 - **Demandes de signature par le connecteur Claude** : le connecteur peut envoyer, lister et annuler des demandes de signature pour
-  un devis ou un consentement. C'est un e-mail envoyé à un patient : montrez d'abord ce qui part et à quelle adresse, n'envoyez
-  qu'après le oui explicite du praticien, et jamais pour un devis qui n'est pas validé.
+  un devis ou un consentement. C'est un e-mail envoyé à un patient : montrez d'abord le patient, le document et l'adresse exacte, dites qu'un crédit de
+  signature est utilisé et que le lien vaut 7 jours, n'envoyez qu'après le oui explicite de la personne connectée (le client), un seul
+  document et un seul patient à la fois, jamais en lot, et jamais pour un devis qui n'est pas validé. Règle complète :
+  `shared/outils-connecteur.md`, « Envoi d'une demande de signature à distance ».
 - **Documents du dossier patient par le connecteur** : lister, ajouter, renommer et supprimer. Pour remplacer un fichier : supprimer
   puis ajouter.
 - **Liste des avoirs par le connecteur** : avec la facture d'origine et la répartition.
@@ -139,13 +140,13 @@
   un conseil, un lien pour signaler et un bouton pour marquer réglé). Où : Appels, onglet « À revoir » ; Paramètres › Téléphonie.
 - **Webhooks de l'agent vocal** : envoi vers Zapier, Make ou une adresse web à la fin de l'appel, puis quand le résumé est prêt.
 - **SMS** : solde et durée restante, alerte avant la fin, onglets d'usage et de messages envoyés (export), recharge automatique.
-  Un SMS compte 160 caractères, puis 153 par tranche. Où : Paramètres › SMS.
+  Un SMS compte 160 caractères, puis 153 par tranche. Où : Paramètres › Communication › onglet SMS.
 - **Statut « Confirmé » et demande de confirmation par e-mail** : chaque clinique a un statut « Confirmé » (non renommable). Le
   réglage « Demander aux patients de confirmer leur rendez-vous » est désactivé par défaut ; il demande que l'envoi des e-mails
   soit actif. Où : Paramètres › Agenda › « Paramètres ».
 - **Statuts de rendez-vous et webhooks** : un webhook peut être limité à un statut de rendez-vous. Où : Paramètres › Centre
   d'intégration › Webhooks.
-- **Synchronisation vers Doctolib** : pilote, deux cliniques. Ne la proposez pas.
+- **Synchronisation vers Doctolib** : pilote, ouvert à certaines cliniques. Ne la proposez pas.
 - **Consignes « Avant votre rendez-vous »** : elles s'affichent après la réservation en ligne et dans la carte du prochain
   rendez-vous du portail patient.
 - **Bilan de consultation** : pilote, réservé à quelques cliniques. Ne le proposez pas.

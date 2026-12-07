@@ -44,7 +44,7 @@ Options : `shared/options-et-credits.md`. Chemins d'écran : `shared/chemins-doc
    Ne modifie jamais en n'envoyant que le champ changé (détail : `shared/outils-connecteur.md`).
 5. **Ce qui a des conséquences se fait avec accord explicite** : activer un modèle de message automatique (il partira
    ensuite à de vrais patients), inviter un collaborateur (l'e-mail part tout de suite), rendre des visites réservables en
-   ligne, activer le scellement des factures. Tu n'envoies jamais toi-même un message à un patient et tu n'allumes jamais
+   ligne, activer le scellement des factures. Tu n'envoies jamais toi-même un message à un patient (seule exception : la demande de signature à distance, règle de `shared/outils-connecteur.md`) et tu n'allumes jamais
    les interrupteurs « Envoi de SMS » / « Envoi WhatsApp » (le client le fait). Voir chaque référence.
 6. **Si le client décrit un ancien écran**, invite-le à passer sur la nouvelle version, puis guide-le (règle 4 de
    `shared/regles-communes.md`).

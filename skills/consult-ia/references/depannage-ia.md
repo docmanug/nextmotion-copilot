@@ -96,7 +96,7 @@ l'installateur (voir le fichier Nextmotion Local).
 | Le compte rendu est un résumé, pas la bolt note | Le sous-motif choisi n'a pas de bolt note avec champs | Rattacher une bolt note au motif |
 | Un rendez-vous a été créé | Zone « Rendez-vous » cochée | Décocher la zone ; supprimer le rendez-vous dans l'agenda |
 | Rien dans « Plan de traitement » | Traitements mal nommés, zone décochée | Nommer le catalogue comme les praticiens le disent |
-| Le bilan n'apparaît pas | Moins de 10 consultations analysées, pas encore le 1er du mois, pas de droit, pas de Consult IA | `references/rapports-et-bilan.md` § 3 ; sinon « pas encore ouverte sur votre compte » |
+| Le bilan n'apparaît pas | C'est un **pilote** : le plus souvent, il n'est pas ouvert sur le compte. Réponds « Cette fonction n'est pas encore ouverte sur votre compte » et renvoie vers le conseiller. Seulement si le client l'a déjà vu : moins de 10 consultations analysées, pas encore le 1er du mois, pas de droit | `references/rapports-et-bilan.md` § 3 |
 | Jarvis ne répond pas | Mac hors ligne (si IA locale) | Tableau 6 |
 | La note affiche « Transcript summary request failed » | Le service d'IA n'a pas répondu, même après les nouvelles tentatives automatiques | Relire la transcription, écrire ou dicter la note à la main ; refaire un enregistrement plus tard si besoin. Ne pas promettre qu'elle se remplira seule |
 | Je ne vois pas la bonne consultation dans le champ « Consultation » de Copilot IA | Le champ n'affiche que les rendez-vous et consultations **du jour** du patient ; une consultation déjà reliée à un rendez-vous apparaît sous ce rendez-vous | Choisir le rendez-vous, ou « Nouvelle visite », puis corriger la note après coup |

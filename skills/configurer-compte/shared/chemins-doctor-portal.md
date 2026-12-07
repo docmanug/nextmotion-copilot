@@ -123,9 +123,9 @@ liste** : elle s'ouvre par le menu de l'avatar (§ 5.14). L'onglet « CLI » du 
 - **Sessions de connexion** : « Vos appareils », « Autres appareils », « Déconnecter les autres appareils » (utile en cas
   d'appareil perdu ou volé).
 - **Clés API** : « Créer une nouvelle clé », copier, supprimer. Cadenas sans l'option API et automatisations.
-- **Portail patient** (titre « Ce que vos patients voient sur leur portail ») : une ligne par rubrique du portail (Accueil,
-  Rendez-vous, Messagerie, Documents, Plan de traitement, Devis et consentements, Questionnaires, Ordonnances, Factures, Photos
-  et vidéos, Comparaisons d'images, Produits utilisés), que la clinique **masque** ou affiche ; « Voir tout » les réaffiche ;
+- **Portail patient** (titre « Ce que vos patients voient sur leur portail ») : une ligne par rubrique du portail, en trois
+  groupes : Accueil (Rendez-vous, Messagerie), Documents (Plan de traitement, Devis et consentements, Questionnaires, Ordonnances,
+  Factures), Photos et produits (Photos et vidéos, Comparaisons d'images, Produits utilisés), que la clinique **masque** ou affiche ; « Voir tout » les réaffiche ;
   chaque changement s'enregistre tout de suite et vaut pour tous les patients. Les documents restent dans le dossier patient.
 
 ### 4.2 Antécédents
@@ -234,11 +234,10 @@ Doctolib (voir `shared/options-et-credits.md`).
 - **Serveur privé** : serveur dédié géré et n8n pour les automatisations. Pour un client qui veut « automatiser avec n8n ».
 - **Téléphonie** : assistant de mise en service puis cinq onglets **Agent · Réception des appels · Qualification · Transferts ·
   Forfait**. En haut de la page, une carte d'état (agent actif ou en pause, qui répond actuellement, « Minutes restantes », « Appels
-  à revoir » avec le lien « Voir les appels à revoir »). **Réception des appels** : « Qui décroche ? » (la ligne de la clinique
-  sonne d'abord, ou l'agent tout le temps, ou seulement sur certains horaires), horaires et fermetures, « Enregistrement des
+  à revoir » avec le lien « Voir les appels à revoir »). **Réception des appels** : « Qui décroche ? » (quatre modes : l'agent tout le temps, la ligne de la clinique
+  qui sonne d'abord, la clinique pendant ses horaires, ou le télésecrétariat pendant ses horaires, l'IA répondant en dehors), horaires et fermetures, « Enregistrement des
   appels décrochés par un humain », et un contrôle « Vérifier la réception » (« Qui répondrait à ce moment-là ? »). **Forfait** :
-  minutes restantes, achat de minutes, recharge ; une alerte apparaît quand il reste peu de minutes et que la recharge automatique
-  est désactivée (« Voir le forfait »).
+  minutes restantes, achat de minutes, recharge ; un bandeau le dit sur cet onglet et la carte d'état propose « Recharger ».
 
 ## 5. Écrans sans outil : le pas-à-pas
 Pour chacun : annonce le chemin, demande ce que le client voit, avance étape par étape.
@@ -314,7 +313,7 @@ Claude **ne peut pas** activer le portail à la place du client : il guide. À l
 de la liste), l'interrupteur **« Créer l'espace patient »** envoie au patient un e-mail pour activer son espace (activé par défaut
 selon la préférence « Créer le portail patient par défaut » de Paramètres › Mon compte › Mon profil ; l'option Portail patient est
 nécessaire et le patient doit avoir une adresse e-mail). Pour un patient existant : dossier › **icône du portail patient**
-de l'en-tête de la carte patient › **« Renvoyer le lien d'invitation »** (compte non activé) ou **« Renvoyer le lien de connexion au portail patient »** (compte
+de l'en-tête de la carte patient › **« Renvoyer le lien d'invitation »** (compte non activé) ou **« Renvoyer le lien de connexion »** (compte
 déjà activé). Le patient doit utiliser le **dernier** e-mail reçu.
 
 ### 5.13 Assistance à distance
@@ -327,7 +326,7 @@ il ne démarre pas de session.
 ### 5.14 Facturation (moyens de paiement et factures Nextmotion)
 Menu de l'avatar › **Facturation** (page « Facturation », hors de la liste des rubriques de Paramètres). Deux blocs :
 **« Moyens de paiement »** (administrateurs : « Ajouter un moyen de paiement », carte ou « Prélèvement SEPA », « Définir par
-défaut », « Retirer ») et **« Factures »** (celles que Nextmotion adresse à la clinique : aperçu, « Télécharger », « Payer »,
+défaut », « Retirer ») et **« Factures »** (celles que Nextmotion adresse à la clinique : aperçu, « Télécharger », « Régler »,
 pour les personnes autorisées). Sert aux recharges (SMS, minutes de l'agent vocal) et au serveur privé. Ne pas confondre avec
 Paramètres › Comptabilité, qui concerne les factures de la clinique à ses patients.
 

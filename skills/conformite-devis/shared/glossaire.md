@@ -87,7 +87,7 @@
 | **Crédits SMS** | Le solde de SMS, comme une carte prépayée. Pour que les SMS partent il faut aussi l'interrupteur « Envoi de SMS » allumé. | Ne jamais allumer sans l'accord du client. |
 | **Crédits de signature** | Le solde pour faire signer un devis ou un consentement par e-mail (« Envoyer en signature »). Une partie est incluse chaque mois. | — |
 | **Portail patient** | L'espace en ligne de votre patient : signer ses devis et consentements, remplir son questionnaire, voir ses rendez-vous, ses photos, ses documents, vous écrire. | Créé par « Créer l'espace patient » ; le patient reçoit un e-mail d'activation. |
-| **Passerelle Doctolib** | La liaison qui échange patients et rendez-vous avec Doctolib. Proposée à tous, activée par Nextmotion. | À demander à votre conseiller. |
+| **Passerelle Doctolib** | La liaison qui fait entrer dans Nextmotion les patients et rendez-vous pris sur Doctolib. Proposée à tous, activée par Nextmotion. (L'envoi vers Doctolib est un pilote, à ne pas proposer.) | À demander à votre conseiller. |
 | **Webhook / clé API / automatisation** | Des moyens avancés pour relier Nextmotion à d'autres outils (Make, Zapier, n8n). | Seulement si le client en a besoin. |
 | **Statut de rendez-vous** | L'état d'un rendez-vous (en salle d'attente, vu, absent…) ; la clinique peut créer les siens, à ses couleurs. Le statut **Confirmé** existe d'office et ne se renomme ni ne se supprime. | — |
 | **Suspendu** | La mention d'un rendez-vous grisé, au nom barré, parce qu'une **absence** du praticien le couvre : il ne reçoit plus de rappel. | Agenda ; info-bulle au survol. |
