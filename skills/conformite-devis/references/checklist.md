@@ -12,7 +12,7 @@
 | 1 | Actes et prix | `treatments` (ou `treatments_plus`) et un total (`total_price` ou `total_vat_price`) présents | Signaler seulement, ne jamais reconstruire le tableau des actes |
 | 2 | Date du devis | `issue_date` présent | L'ajouter près du bloc du praticien |
 | 3 | Praticien qui fait l'acte | `issuer_name`, avec `issuer_id_no_1` (RPPS) et `issuer_speciality`. Les clés `doctor_*` impriment le médecin référent du patient, figé à la création, et non le praticien de la ligne | Si les médecins créent eux-mêmes leurs devis : remplacer les clés `doctor_*` par leurs équivalents `issuer_*` (liste ci-dessous). Si quelqu'un d'autre les crée (secrétaire, coordinatrice) : ne pas remplacer, garder ou utiliser `doctor_*` (voir SKILL.md, étape 2) |
-| 4 | Signature du médecin | `issuer_sign` présent (ou `doctor_sign`, qui signe en tant que référent : le remplacer) | Ajouter `issuer_sign` seulement quand le praticien a confirmé que chaque médecin émetteur a une signature enregistrée |
+| 4 | Signature du médecin | `issuer_sign` ou `doctor_sign` présent | Médecins qui créent leurs devis : `issuer_sign` (remplace `doctor_sign`), seulement quand chaque médecin émetteur a une signature enregistrée. Quelqu'un d'autre crée les devis : `doctor_sign`, sans remplacement, seulement quand le médecin du patient a une signature enregistrée |
 | 5 | Mention « non thérapeutique » (D. 1152-8, III, 2°) | Le texte contient « cadre non thérapeutique » | Bloc légal |
 | 6 | Événements indésirables graves (D. 1152-8, III, 1°) | Le texte contient « indésirables graves » | Bloc légal |
 | 7 | Article D. 1152-9 reproduit | Le texte contient « D. 1152-9 » et ses quatre paragraphes | Bloc légal |

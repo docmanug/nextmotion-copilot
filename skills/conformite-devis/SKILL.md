@@ -73,8 +73,8 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
      (`references/checklist.md`).
    - **Quelqu'un d'autre les crée** : utilise la famille `doctor_*` (médecin du patient) et dis que le médecin indiqué sur
      la fiche du patient doit être celui qui fait l'acte ; sinon le devis imprimerait la secrétaire.
-   - **Mixte ou incertain** : repose la question plus simplement ; `doctor_*` par défaut seulement s'il confirme que le
-     médecin du patient est celui qui soigne.
+   - **Mixte ou incertain** : repose la question plus simplement ; `doctor_*` seulement s'il confirme que le
+     médecin du patient est celui qui soigne ; sans cette confirmation, utilise `issuer_*`.
 
    Puis : « La personne dont la signature s'imprimera (celui qui crée le devis, ou le médecin du patient) a-t-elle
    enregistré sa signature ? » Chemin : Informations personnelles › « Ajouter une signature » (sur iPhone : Paramètres ›
