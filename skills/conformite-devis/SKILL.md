@@ -66,11 +66,21 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
    clé technique. Demande par quel modèle commencer.
 
 ## Étape 2 : la proposition, pour un modèle
-1. **Signatures.** Demande-le avant de mettre la signature du médecin au devis : « Avez-vous enregistré votre signature
-   (Paramètres › votre profil) ? » (lis d'abord qui est connecté avec `oapi_user_me_retrieve`, mais **demande**, ne
-   suppose pas ; une seule fois par conversation, pas par modèle), puis « Les autres médecins qui émettent des devis ont-ils enregistré la leur ? ». Si une
-   signature manque, n'ajoute pas la ligne « Signature du médecin » (règle de `references/texte-legal.md`), dis qui doit
-   l'enregistrer et propose de revenir l'ajouter ensuite : sans signature enregistrée, Nextmotion refuserait d'émettre le devis.
+1. **Qui crée les devis, et leurs signatures** (une seule fois par conversation, pas par modèle ; **demande**, ne suppose
+   pas). D'abord : « Qui crée les devis dans Nextmotion : le médecin qui fait l'acte, ou quelqu'un d'autre (secrétaire,
+   coordinatrice) ? » (`oapi_user_me_retrieve` dit qui est connecté, mais ne répond pas à la place du praticien).
+   - **Les médecins créent leurs devis** : le devis imprime la personne qui le crée, donc les clés `issuer_*`
+     (`references/checklist.md`).
+   - **Quelqu'un d'autre les crée** : utilise la famille `doctor_*` (médecin du patient) et dis que le médecin indiqué sur
+     la fiche du patient doit être celui qui fait l'acte ; sinon le devis imprimerait la secrétaire.
+   - **Mixte ou incertain** : repose la question plus simplement ; `doctor_*` par défaut seulement s'il confirme que le
+     médecin du patient est celui qui soigne.
+
+   Puis : « La personne dont la signature s'imprimera (celui qui crée le devis, ou le médecin du patient) a-t-elle
+   enregistré sa signature ? » Chemin : Informations personnelles › « Ajouter une signature » (sur iPhone : Paramètres ›
+   Compte › Ma signature), `shared/chemins-doctor-portal.md` § 5.1. Dis que **sans cette signature, Nextmotion refuse de
+   créer tout devis avec ce modèle**. Si elle manque, n'ajoute pas la ligne « Signature du médecin » (règle de
+   `references/texte-legal.md`), dis qui doit l'enregistrer et propose de revenir l'ajouter ensuite.
 2. Construis la version « Après » : le bloc de `references/texte-legal.md` à sa place (après les totaux, avant les
    signatures), les clés corrigées selon `references/checklist.md`, rien d'autre. Garde la mise en page, le logo et les
    textes du modèle ; ne reconstruis jamais le tableau des actes. En mode complet, le HTML contient à la place de chaque
@@ -90,6 +100,10 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
    vérifie que le bloc y est.
 2. Confirme en une phrase et dis **où le voir** : Paramètres › Documents › Mes modèles › Devis (`shared/chemins-doctor-portal.md`
    § 4.7). Conseille un coup d'œil au premier vrai devis imprimé (le rendu est une reconstruction).
+   Si l'enregistrement contient la ligne de signature du médecin, ajoute une ligne : si la création d'un devis affiche un
+   message sur la signature, c'est que celle de [la personne qui crée le devis / du médecin du patient] manque :
+   enregistrez-la (Informations personnelles › « Ajouter une signature »; iPhone : Paramètres › Compte › Ma signature) ou
+   demandez-moi de retirer la ligne.
 3. **« Annule »** : renvoie l'« Avant » gardé de ce modèle, HTML **et** liste des textes prédéfinis, comme une nouvelle
    version, et dis-le. Si cette liste était **vide**, renvoie
    seulement le HTML (l'envoi d'une liste vide garde les textes actuels, c'est la limite de l'outil, en mode complet comme

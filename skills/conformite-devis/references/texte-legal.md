@@ -46,6 +46,11 @@ devis. ») forment les mentions ; « Devis émis le… » et tout ce qui suit fo
 <p>Signature du patient : <input class="embed-autocomplete patient_accepted_sign--autocomplete" type="button" value="&lt;Signature du patient&gt;"></p>
 ```
 
+**Règle de la personne qui crée les devis** : quand quelqu'un d'autre que le médecin crée les devis (secrétaire,
+coordinatrice), dans le bloc ci-dessus `issuer_name`, `issuer_speciality`, `issuer_id_no_1` et `issuer_sign` deviennent
+`doctor_name`, `doctor_speciality`, `doctor_id_no_1` et `doctor_sign` (libellés « Nom du médecin », etc.), le reste
+inchangé.
+
 **Règle de la signature du médecin** : n'écris pas la ligne « Signature du médecin » tant que le praticien n'a pas
 confirmé que chaque médecin qui émet des devis a enregistré sa signature (sinon Nextmotion refuse d'émettre le devis).
 Sans cette ligne, garde le reste du bloc.
