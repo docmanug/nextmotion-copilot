@@ -28,21 +28,31 @@ Tu ne touches qu'aux **modèles de devis** (type 1), jamais à un devis déjà �
 autre document. Tu ne donnes aucun avis juridique au-delà de ce que dit le décret.
 
 ## Étape 0 : au démarrage
-1. Résous la clinique (`shared/regles-communes.md` § 6). Le skill vaut pour la **France** : si le pays ou la langue de
-   la clinique indique ailleurs, dis-le poliment et arrête-toi.
+1. Résous la clinique (`shared/regles-communes.md` § 6). Le skill vaut pour la **France** : lis le champ `country` de la
+   clinique (liste des cliniques) ; `FR` : continue ; toute autre valeur : dis poliment que le décret ne s'applique qu'en
+   France et arrête-toi ; champ absent : demande une fois « Votre clinique est-elle en France ? ».
 2. Cherche l'outil qui lit un modèle de document avec ses images (nom finissant par `document_template_html_read`) :
    - **trouvé : mode complet**, avec son jumeau d'écriture (`document_template_html_write`) ;
    - **absent : mode de repli**, avec `oapi_document_template_retrieve` et `oapi_document_template_update`. Tu ne
-     traites alors que les modèles **sans image et de moins de 40 Ko**. Pour les autres : « Votre modèle contient une
-     image : je pourrai le corriger dès la prochaine mise à jour du connecteur. » Tu ne renvoies jamais une image toi-même.
-3. Annonce en une phrase ce que tu vas faire : lire vos modèles de devis, vous montrer avant et après, et n'enregistrer
-   qu'après votre accord.
+     traites alors que les modèles **sans image et de moins de 40 Ko**, vérifié modèle par modèle à l'étape 1 : une image
+     se reconnaît à `<img` ou à une adresse `data:image` dans le HTML lu ; la taille, c'est la longueur du HTML (plus de
+     40 000 caractères : trop gros). Les autres sont listés « sera corrigé à la prochaine mise à jour du connecteur » et
+     tu dis : « Votre modèle contient une image : je pourrai le corriger dès la prochaine mise à jour du connecteur. »
+     Tu proposes de traiter en attendant ceux qui n'ont pas d'image. Tu ne renvoies jamais une image toi-même.
+3. **Sans accès au connecteur** (aucun outil de Nextmotion) : réponds à partir du décret et des références, sans lire
+   aucun modèle, et propose de faire le contrôle complet une fois le connecteur branché.
+4. Ouvre par deux ou trois lignes simples sur ce que le décret ajoute à un devis : un délai d'au moins cinq jours entre
+   la remise et l'acte, deux signatures du patient (à la remise, puis après le délai), la phrase disant que l'acte
+   esthétique est non thérapeutique, donc non obligatoire, et la façon de déclarer les événements indésirables graves.
+   Puis la méthode : lire vos modèles de devis, vous montrer avant et après, n'enregistrer qu'après votre accord.
 
 ## Étape 1 : le diagnostic
 1. Liste les modèles de devis de la clinique (`oapi_clinic_document_template_list`, type 1) ; note lesquels sont des
    copies d'un modèle de groupe (`has_source` vrai). Lis chacun.
 2. Applique `references/checklist.md` : huit points, plus la règle « hors périmètre » (chirurgie, actes remboursés :
-   tu les listes « non concerné par ce décret » et tu n'y touches pas ; usage incertain : une seule question).
+   tu les listes « non concerné par ce décret » et tu n'y touches pas ; usage incertain : une seule question). Pour la
+   chirurgie, dis en une ligne que ce décret l'exclut et qu'il vaut mieux vérifier ses règles auprès de l'Ordre ou d'un
+   juriste.
 3. Montre **un petit tableau par modèle**, en mots simples : ce qui est présent, ce qui manque, ce qui est à corriger
    (par exemple « le nom du médecin référent s'imprime au lieu de celui du praticien qui fait l'acte »). Jamais de
    clé technique. Demande par quel modèle commencer.
@@ -50,23 +60,32 @@ autre document. Tu ne donnes aucun avis juridique au-delà de ce que dit le déc
 ## Étape 2 : la proposition, pour un modèle
 1. **Signatures.** Demande-le avant de mettre la signature du médecin au devis : « Avez-vous enregistré votre signature
    (Paramètres › votre profil) ? » (lis d'abord qui est connecté avec `oapi_user_me_retrieve`, mais **demande**, ne
-   suppose pas), puis « Les autres médecins qui émettent des devis ont-ils enregistré la leur ? ». Si une
+   suppose pas ; une seule fois par conversation, pas par modèle), puis « Les autres médecins qui émettent des devis ont-ils enregistré la leur ? ». Si une
    signature manque, n'ajoute pas la ligne « Signature du médecin » (règle de `references/texte-legal.md`), dis qui doit
    l'enregistrer et propose de revenir l'ajouter ensuite : sans signature enregistrée, Nextmotion refuserait d'émettre le devis.
 2. Construis la version « Après » : le bloc de `references/texte-legal.md` à sa place (après les totaux, avant les
    signatures), les clés corrigées selon `references/checklist.md`, rien d'autre. Garde la mise en page, le logo et les
-   textes du modèle ; ne reconstruis jamais le tableau des actes. Garde en mémoire le HTML « Avant » tel que lu.
+   textes du modèle ; ne reconstruis jamais le tableau des actes. En mode complet, le HTML contient à la place de chaque
+   image un marqueur `nm-image:` suivi de 12 caractères : garde-le exactement où il est, ne le modifie pas, ne le recopie
+   pas dans un texte neuf, ne le supprime pas, sinon l'écriture est refusée. Garde en mémoire l'« Avant » de ce modèle
+   (HTML **et** liste des textes prédéfinis, tels que lus), classé par nom de modèle.
 3. Dessine le rendu avant / après comme dit `references/rendu-avant-apres.md`, avec la liste des changements sous le rendu.
-4. Demande : **« J'enregistre ce modèle ? »** Rien n'est écrit avant un oui clair.
+   Cette liste mentionne l'ajout du texte prédéfini « Dérogation au délai de réflexion » (étape 4).
+4. Si le modèle est une copie d'un modèle de groupe, dis-le **avant** de demander : la prochaine mise à jour du groupe
+   effacera la correction, et le modèle du groupe se corrige par le support Nextmotion.
+5. Demande : **« J'enregistre ce modèle ? »** Rien n'est écrit avant un oui clair.
 
 ## Étape 3 : l'enregistrement
-1. Sur oui, écris ce modèle seul (mode complet : l'outil d'écriture avec le HTML au format reçu en lecture ; repli :
+1. Sur oui, écris ce modèle seul (mode complet : l'outil d'écriture avec le HTML au format reçu en lecture, et, quand la dérogation est ajoutée, la liste complète des
+   textes prédéfinis (existants + nouveau), omise sinon ; repli :
    `oapi_document_template_update` avec `template` = `{"html": …}`, le nom et le reste inchangés). Relis ensuite et
    vérifie que le bloc y est.
 2. Confirme en une phrase et dis **où le voir** : Paramètres › Documents › Mes modèles › Devis (`shared/chemins-doctor-portal.md`
    § 4.7). Conseille un coup d'œil au premier vrai devis imprimé (le rendu est une reconstruction).
-3. **« Annule »** : renvoie le HTML « Avant » gardé en mémoire, comme une nouvelle version, et dis-le.
-4. **« Pareil pour les autres »** : pour chaque modèle, un rendu « Après » à lui, puis un oui, puis l'écriture.
+3. **« Annule »** : renvoie l'« Avant » gardé de ce modèle, HTML **et** liste des textes prédéfinis, comme une nouvelle
+   version, et dis-le.
+4. **« Pareil pour les autres »** : pour chaque modèle, son « Avant » gardé à part, un rendu « Après » à lui, puis un oui,
+   puis l'écriture ; la question des signatures n'est pas reposée.
 5. Un modèle enregistré ne change pas les devis déjà émis.
 
 ## Étape 4 : la dérogation au délai
