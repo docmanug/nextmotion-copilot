@@ -6,7 +6,8 @@ Tu **guides** : tu n'envoies pas d'e-mail au patient (`shared/donnees-et-confide
 
 ## À quoi sert le portail (à dire simplement)
 Le patient y **signe ses devis et ses consentements**, remplit son questionnaire de santé, voit ses rendez-vous et ses photos (celles que vous partagez), son plan de traitement,
-ses ordonnances et ses factures, et vous écrit par chat (avec l'option chat/visio). Il peut prendre, modifier ou annuler un rendez-vous.
+ses ordonnances et ses factures, et vous écrit par chat (avec l'option chat/visio). Il peut prendre, modifier ou annuler un rendez-vous ; en le déplaçant, il peut choisir le praticien (`references/agenda.md`). Selon
+les réglages de la clinique, certaines de ces rubriques sont masquées (voir plus bas).
 
 ## Ouvrir le portail à un patient [ordinateur]
 1. À la création du patient (Patients → « Ajouter un patient »), laissez la case **« Créer l'espace patient »** cochée : « Le patient recevra un e-mail pour activer son espace personnel ».
@@ -17,9 +18,14 @@ ses ordonnances et ses factures, et vous écrit par chat (avec l'option chat/vis
 
 ## « Mon patient n'arrive pas à entrer dans son portail »
 1. Vérifiez l'adresse e-mail du patient (⋮ → « Modifier les informations du patient »).
-2. Dossier du patient → menu ⋮ « Plus d'actions » :
-   - compte **pas encore activé** → **« Renvoyer le lien d'invitation »** ;
-   - compte **déjà activé** → **« Renvoyer le lien de connexion au portail patient »** (e-mail « Rappel du portail patient »).
+2. Dossier du patient → **icône du portail patient** sur l'en-tête bleu de la carte patient (un écran avec un téléphone ; barrée
+   tant que le patient n'a pas activé son espace). Elle ouvre la fenêtre « Portail patient », qui affiche l'état et l'adresse
+   e-mail du patient :
+   - compte **pas encore activé** (« Portail non activé ») → bouton **« Renvoyer le lien d'invitation »** ;
+   - compte **déjà activé** (« Portail actif depuis le … ») → bouton **« Renvoyer le lien de connexion »** (e-mail « Rappel du
+     portail patient »), réservé aux collaborateurs qui en ont le droit ;
+   - **sans adresse e-mail**, aucun lien ne peut partir : la fenêtre propose « Modifier les informations du patient ».
+   Ces deux actions ne sont plus dans le menu ⋮ du dossier.
 3. Dites au patient d'ouvrir le **dernier** e-mail reçu (les liens plus anciens ne marchent plus) et de regarder ses courriers indésirables.
 4. Sinon, sur la page de connexion, il choisit **« Recevoir un lien de connexion par e-mail »** (lien à usage unique) ou « Mot de passe oublié ? ».
 Si le patient ne reçoit rien : `references/messages-sms-whatsapp.md` (statut de livraison de l'e-mail), puis le support.
@@ -37,12 +43,48 @@ Plusieurs patients peuvent partager un compte (proches) : le patient choisit « 
   passer une commande de produits.
 
 ## Faire signer un devis ou un consentement à distance
-Deux chemins, au choix [ordinateur] :
+Un devis **peut** se signer à distance (depuis fin octobre 2026), à condition d'être **validé**. Deux chemins, au choix [ordinateur] :
 1. **Le patient signe dans son portail** : il se connecte (lien d'invitation ou de connexion), ouvre « Devis à signer » puis ses consentements, qui s'enchaînent. Il faut l'option Portail patient et
    qu'il ait activé son espace.
-2. **Vous l'envoyez en signature** : pastille Devis (ou Consentement) → **« Envoyer en signature »**. Le patient reçoit un lien par e-mail. Chaque envoi utilise 1 crédit de signature (500 inclus chaque mois) ;
-   suivi et relance via « Demande de signature » (`references/devis-factures-encaissements.md`).
+2. **Vous l'envoyez en signature, sans compte** : pastille Devis (ou Consentement) → **« Envoyer en signature »** ; la fenêtre
+   « Demande de signature » affiche le statut, l'adresse du destinataire (« L'invitation sera envoyée par email à … ») et ce que
+   l'envoi coûte en crédits de signature. Chaque envoi utilise 1 crédit (500 inclus chaque mois) ; suivi et relance via
+   « Demande de signature » (`references/devis-factures-encaissements.md`).
+
+**Avant d'envoyer** : un e-mail part au patient. Montrez au praticien le document et l'adresse qui recevra le lien, et
+n'envoyez qu'après son oui explicite (Claude n'envoie rien tout seul : `shared/donnees-et-confidentialite.md`).
+
+**Ce qui est possible, et ce qui ne l'est pas** (établi dans le code)
+- Un **devis** doit être **validé** (pas un brouillon, pas un devis déjà accepté ou refusé). Un **consentement** doit être **en
+  attente de signature** (pas déjà signé, pas un document importé). Sinon : « Ce document n'est pas en attente de signature ».
+- Le patient doit avoir une **adresse e-mail** (« Ajoutez une adresse email au dossier du patient avant d'envoyer une invitation à signer »).
+- **Refusés** : un devis dont le modèle demande le parcours de signature en deux étapes du portail (« Ce devis nécessite le
+  parcours de signature en deux étapes du portail patient »), un devis en signature certifiée, et un document que le médecin ou
+  l'émetteur n'a pas encore signé quand le modèle l'exige (« Le médecin doit signer ce document avant qu'il puisse être envoyé au
+  patient »). Dans ces cas, le patient signe dans son portail ou à l'écran.
+- **Un renvoi remplace le lien précédent** une fois le nouvel e-mail parti ; deux envois pour le même document doivent être
+  espacés d'**une minute** (« Veuillez attendre une minute avant de renvoyer l'invitation »). « Annuler la demande » désactive le
+  lien (« Le patient ne pourra plus signer avec ce lien »). Le lien est valable **7 jours** ; ensuite le statut est « Lien de signature
+  expiré ». Un échec d'envoi se voit : « Échec de l'envoi de l'email de signature ». Sans crédit : « Plus de crédits de signature ».
+
+**Ce que fait le patient, étape par étape** (aucun compte, aucun mot de passe) : il ouvre le lien reçu par e-mail, dans la langue
+de son profil ; la page lui dit « <clinique> vous a envoyé ce document à signer » et lui montre le **document exact** en PDF ;
+pour un consentement avec questionnaire, il clique « Répondre aux questions » puis « Continuer » ; il clique « Signer », trace sa
+signature et valide. L'écran affiche « Votre document est signé » (« <clinique> l'a bien reçu »). Côté clinique, un devis passe
+en **accepté** et un consentement en **signé**, avec son PDF régénéré, sans rien faire. Un lien déjà utilisé, annulé ou expiré
+affiche un message et invite à redemander un lien à la clinique.
 En présentiel, la signature se fait à l'écran (ordinateur ou iPad : `references/app-iphone-ipad.md`).
+
+## Choisir ce que voient les patients dans le portail
+Paramètres › **Mon compte** › onglet **Portail patient** (« Ce que vos patients voient sur leur portail ») : une rubrique masquée disparaît
+du portail pour **tous** les patients de la clinique ; les documents restent dans le dossier, rien n'est supprimé. Chaque
+changement s'enregistre tout de suite ; « Voir tout » réaffiche tout ; le compteur dit « n rubriques sur N affichées ». Trois groupes :
+- **Accueil** : « Rendez-vous » (prochain rendez-vous, passés, modifier ou annuler), « Messagerie » (masquée, les visioconsultations
+  ne se rejoignent plus depuis le portail) ;
+- **Documents** : « Plan de traitement », « Devis et consentements » (masquée, **les patients ne signent plus depuis le
+  portail**), « Questionnaires », « Ordonnances », « Factures » (factures et avoirs à télécharger) ;
+- **Photos et produits** : « Photos et vidéos », « Comparaisons d'images », « Produits utilisés ».
+Si un patient ne voit plus une chose, vérifier d'abord cet onglet.
 
 ## Les photos : le patient ne voit que ce que vous partagez
 « Mon patient ne voit pas ses photos » → **les avez-vous partagées ?** Dossier du patient → section **Journal** → ligne de la photo ou du montage → **« Partagez »**. Sans partage, il ne voit rien.

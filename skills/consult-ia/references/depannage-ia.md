@@ -77,8 +77,12 @@ Pastille dans **Paramètres › IA**. Tant que le Mac est hors ligne, **l'IA est
 4. **Pare-feu / réseau** : demander à la personne qui gère le réseau d'autoriser le trafic **UDP sortant sur le port 51820**.
 5. Premier démarrage : le **modèle d'IA** télécharge encore (« Téléchargement du modèle d'IA : N % ») — patienter.
 6. Attendre deux minutes, actualiser Paramètres › IA.
-7. Dernier recours : **Retirer l'ordinateur** (Paramètres › IA), puis relancer l'installateur
-   (`references/nextmotion-local.md`).
+7. Dernier recours : **Retirer l'ordinateur** (Paramètres › IA, ou menu de l'avatar › **Assistance à distance**), puis
+   relancer l'installateur (`references/nextmotion-local.md`).
+Plusieurs ordinateurs peuvent être reliés à la clinique, mais **un seul fait tourner l'IA** (badge « Fait tourner l'IA de
+la clinique »). Si l'IA est arrêtée alors que le bon ordinateur est allumé, vérifiez que c'est bien lui qui porte ce
+badge (bouton **Utiliser pour l'IA** sur un autre ordinateur). Seul un Mac Apple silicon sous macOS 27 ou plus récent
+peut faire tourner l'IA ; un PC Windows ne le peut pas.
 **En attendant :** proposer de repasser provisoirement sur **Dans le cloud** (sans perte). Si le moteur ou la dictée
 « est arrêté » alors que le Mac est « Connecté » : support (Jarvis ou Support & tickets).
 « Ce lien est invalide ou a déjà été utilisé » / « Ce lien a expiré » / « Ce code ne correspond pas… » : relancer
@@ -94,4 +98,8 @@ l'installateur (voir le fichier Nextmotion Local).
 | Rien dans « Plan de traitement » | Traitements mal nommés, zone décochée | Nommer le catalogue comme les praticiens le disent |
 | Le bilan n'apparaît pas | Moins de 10 consultations analysées, pas encore le 1er du mois, pas de droit, pas de Consult IA | `references/rapports-et-bilan.md` § 3 ; sinon « pas encore ouverte sur votre compte » |
 | Jarvis ne répond pas | Mac hors ligne (si IA locale) | Tableau 6 |
+| La note affiche « Transcript summary request failed » | Le service d'IA n'a pas répondu, même après les nouvelles tentatives automatiques | Relire la transcription, écrire ou dicter la note à la main ; refaire un enregistrement plus tard si besoin. Ne pas promettre qu'elle se remplira seule |
+| Je ne vois pas la bonne consultation dans le champ « Consultation » de Copilot IA | Le champ n'affiche que les rendez-vous et consultations **du jour** du patient ; une consultation déjà reliée à un rendez-vous apparaît sous ce rendez-vous | Choisir le rendez-vous, ou « Nouvelle visite », puis corriger la note après coup |
+| L'ancienne note a disparu après un enregistrement | « Remplacer la note » était coché | Expliquer que le résumé a pris la place de l'ancien texte, ne pas promettre de le récupérer, aider à le réécrire ; conseiller de laisser « Ajouter le résumé à la suite » |
+| Jarvis ne répond pas aux questions sur les patients ou les chiffres de la clinique | La copie des données n'est pas activée sur l'ordinateur du cabinet, ou la personne n'a pas l'autorisation « Peut lire les données de l'ordinateur IA » | `references/nextmotion-local.md` § 8 |
 | Un webhook ne reçoit rien depuis Nextmotion Local | URL « test » n8n, ou workflow inactif | Utiliser l'URL de **production**, activer le workflow, localhost seulement |

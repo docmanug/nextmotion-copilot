@@ -70,14 +70,14 @@ Les noms de la colonne 2 sont ceux que voit le client.
 | `consult_digital.agenda` | Agenda | Menu Agenda, Paramètres › Agenda (salles, appareils, horaires, praticiens, consignes, prépaiement, formulaires de rendez-vous), bouton « Prendre un rendez-vous », application patient (rendez-vous et messagerie), rappels de rendez-vous | `is_enabled` |
 | `consult_digital.patient_portal` | Portail patient | Espace patient en ligne : signature des devis et consentements, questionnaire, rendez-vous, photos, plan de traitement, chat (avec l'option chat/visio) | `is_enabled` |
 | `consult_digital.chat_and_video_consultation` | Visio intégrée (et chat) | Appel vidéo et chat depuis le dossier | `is_enabled` |
-| `consult_digital.api_and_automations` | API et automatisations | Clés API, Make, Zapier, automatisations. **Ne conditionne pas ton aide** (voir `shared/regles-communes.md` § 11) | `is_enabled` |
+| `consult_digital.api_and_automations` | API et automatisations | Clés d'API, Make, Zapier, n8n, scripts : **les appels directs à l'API de Nextmotion avec une clé exigent cette option**. Le connecteur Claude (toi) **en est exempté** : tes appels ne la demandent pas. **Ne conditionne pas ton aide** (voir `shared/regles-communes.md` § 11) | `is_enabled` |
 | `consult_digital.whatsapp` | WhatsApp | Chat et rappels par WhatsApp | `is_enabled` |
 | `good_review` | Avis patients | Demande d'avis après la visite (menu du patient) | `is_enabled` |
 | `collaborator` | Collaborateurs (sièges supplémentaires) | Sièges de collègues en plus du titulaire, partagés sur l'abonnement | `count`, `remaining_count` |
 | `consult_digital.copilot_ai` | Copilot IA (minutes) | Transcription, Consult IA, dictée ; réserve mensuelle remise à zéro | somme de `remaining_count` de cette ligne et de la ligne « à la demande » |
 | `consult_digital.copilot_ai_on_demand` | Copilot IA à la demande | Minutes supplémentaires achetées | idem |
-| `consult_digital.voice_agent` | Agent vocal IA (Téléphonie) | Répondeur IA de la ligne du cabinet ; minutes incluses chaque mois | `is_enabled`, `remaining_count` |
-| `consult_digital.voice_agent_on_demand` | Minutes d'agent vocal | Minutes supplémentaires | `remaining_count` |
+| `consult_digital.voice_agent` | Agent vocal IA (Téléphonie) | Répondeur IA de la ligne du cabinet ; minutes incluses chaque mois. Le propriétaire peut **l'ajouter lui-même en ligne** (bouton « Ajoutez l'agent vocal », Paramètres › Téléphonie) | `is_enabled`, `remaining_count` |
+| `consult_digital.voice_agent_on_demand` | Minutes d'agent vocal | Minutes supplémentaires, achetées dans Paramètres › Téléphonie (« Acheter des minutes ») ou par recharge automatique | `remaining_count` |
 | `consult_digital.ai_skin_analysis` | Analyse de peau IA | Analyses de peau par IA, lancées depuis l'iPhone ; résultat dans le journal du dossier | `remaining_count` |
 | `consult_digital.document_signature` | Crédits de signature | « Envoyer en signature » (devis, consentements) par lien e-mail | `remaining_count` |
 | `sms_communication` | Crédits SMS | Envoi des SMS (confirmations, rappels). Un porte-monnaie, pas un abonnement | `remaining_count` + interrupteur « Envoi de SMS » |
@@ -104,6 +104,8 @@ mots-clés photos). La signature du praticien se dessine ou s'importe dans Mon c
 **SMS : trois conditions distinctes.** Pour qu'un SMS parte, il faut (1) l'interrupteur **« Envoi de SMS »** allumé
 (éteint par défaut), (2) un modèle de SMS activé, (3) des crédits.
 - Crédits > 0 et interrupteur allumé : les SMS partent.
+- **Décompte des crédits** : un message de **160 caractères** au plus coûte **un crédit** ; au-delà, **un crédit par tranche de 153 caractères** (le texte compte une fois le nom du patient, le soin et la date insérés ; certains symboles comptent double). Raccourcir un modèle réduit donc son coût. Le coût dépend aussi du pays du numéro : n'annonce jamais un montant.
+- **Recharge automatique** : dans la page des crédits SMS, le propriétaire ou un administrateur choisit un seuil (« Quand il reste moins de… SMS, ajouter… ») et une quantité ; le moyen de paiement par défaut (voir « Facturation » ci-dessous) est débité **une fois par semaine au plus**. Elle existe aussi pour les minutes d'agent vocal. Tu ne l'actives pas à la place du client : elle déclenche des paiements.
 - **0 crédit** : ne dis pas « option non activée, contactez le support ». Dis « Il ne vous reste plus de crédits SMS :
   Paramètres › Communication › SMS › Crédits › Recharger » (un achat par prélèvement peut
   rester « en attente » jusqu'à confirmation de la banque ; les SMS en attente partent dès le rechargement).
@@ -125,8 +127,25 @@ client peut aussi désactiver Consult IA par collaborateur (Paramètres › Coll
 
 **Stockage.** Paramètres › Mon compte › onglet Ma clinique › **Utilisation du stockage**. Un espace est inclus dans l'abonnement, davantage avec une
 option cloud. Bandeau orange quand il reste moins de 5 Go ; bandeau rouge quand c'est plein : **les nouvelles photos de
-l'iPhone ne sont plus enregistrées**. Le propriétaire clique sur **« Augmenter mon espace »** (envoie une demande à son
-conseiller). Tu n'achètes rien toi-même.
+l'iPhone ne sont plus enregistrées**. Le propriétaire clique sur **« Augmenter mon espace »**, dans le bandeau ou dans la
+page **Mon usage** (menu de l'avatar, quand elle est proposée) : une fenêtre lui présente les **paliers d'espace** disponibles
+et il en achète un lui-même en ligne ; si aucune fenêtre ne s'ouvre, la demande part à son conseiller, qui le recontacte.
+Les autres utilisateurs n'ont pas ce bouton : « Demandez au propriétaire du compte ». Tu n'achètes rien toi-même et tu ne cites ni palier chiffré ni prix.
+
+**Acheter en ligne (options, collaborateurs, offre supérieure, stockage).** Seul le **propriétaire** peut acheter : clic sur la
+fonction grisée ou sur « Ajouter un collaborateur », puis la fenêtre d'achat. Selon la façon dont l'abonnement est payé, l'achat se
+règle par carte directement ; pour un abonnement payé par virement, la fenêtre propose de payer l'écart par carte ou
+**« Parler à mon conseiller »**. Les autres utilisateurs ont le bouton « Parler à mon conseiller ». Jamais de prix de ta part
+(voir § 3).
+
+**Facturation (moyens de paiement et factures de Nextmotion).** Menu de l'**avatar** › **Facturation** (remplace l'ancienne
+entrée « Mes factures Nextmotion » ; visible pour un administrateur de la clinique ou pour qui a le droit de voir les factures
+d'abonnement). **Ne confonds pas** avec l'option « Facturation » (les factures que la clinique fait à ses patients, menu
+Comptabilité) : ici, il s'agit de ce que **Nextmotion facture à la clinique**. Deux blocs : **Moyens de paiement** (« Ajouter un
+moyen de paiement » : carte ou prélèvement SEPA ; « Définir par défaut » ; « Retirer ») et **Factures** (voir, « Télécharger »,
+« Régler »). Seuls les administrateurs gèrent les moyens de paiement. Le moyen **par défaut** sert aux recharges (SMS, minutes
+d'agent vocal) et au serveur privé, même si l'abonnement lui-même est payé autrement. Tu ne saisis jamais de numéro de carte ou
+de compte : le client le fait lui-même à l'écran.
 
 **WhatsApp.** Quatre conditions : l'option WhatsApp ; le téléphone connecté (Paramètres › Centre d'intégration › Intégration
 native › WhatsApp) ; l'interrupteur **« Envoi WhatsApp »** (Paramètres › Communication › WhatsApp) ; des modèles activés.
@@ -135,7 +154,9 @@ Sans option, le serveur refuse l'envoi. Ne l'active jamais sans l'accord du clie
 **Téléphonie IA (agent vocal).** Option « Agent vocal IA » ; écran Paramètres › Téléphonie ; minutes incluses chaque mois, plus
 des minutes à la demande (onglet Forfait). Tu ne peux rien régler par outil : tu **guides**. Conseils : faire un **appel test**
 avant de rediriger la ligne ; en France, laisser l'enregistrement audio désactivé sauf base légale documentée (texte de
-l'écran). Sans l'option, l'écran affiche « Contactez Nextmotion ».
+l'écran). Sans l'option, le propriétaire peut l'ajouter lui-même (« Ajoutez l'agent vocal »). La page **Appels** a un onglet **« À revoir »**
+(avec un compteur) pour les appels que l'agent n'a pas bien traités : le client y lit un conseil et peut le marquer réglé ou dire qu'il est
+faux. Tu ne règles rien par outil.
 
 **Nextmotion Local** (IA sur un ordinateur du cabinet). Ce n'est pas une option à lire : c'est un réglage de Paramètres › IA,
 réservé aux utilisateurs qui ont le droit de gérer les machines. Il faut un Mac Apple silicon récent, allumé en permanence et

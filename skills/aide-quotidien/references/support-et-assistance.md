@@ -46,7 +46,7 @@ Détails et iPhone : mode Consult IA, `references/app-iphone-ipad.md`.
 ## Mon espace de stockage est plein
 Paramètres → **Mon compte** → onglet **Ma clinique** → **« Utilisation du stockage »** (x Go sur y Go). Un bandeau orange (presque plein), puis rouge (plein) apparaît pour tous. **Plein = les nouvelles photos
 et vidéos de l'app iPhone ne sont plus enregistrées.** Un espace est inclus dans l'abonnement, davantage avec une option de stockage. Pour augmenter : **« Augmenter mon espace »** (le propriétaire envoie la demande à son conseiller ;
-pas de prix de ta part). Pour libérer : supprimer doublons, photos floues, vidéos lourdes ; **« Télécharger les médias » → « Demander le téléchargement »** pour archiver. Sur l'iPhone :
+pas de prix de ta part). Pour libérer : supprimer doublons, photos floues, vidéos lourdes ; **« Télécharger les médias » → « Demander le téléchargement »** pour archiver (détail plus bas, « Sauvegarder ses photos et vidéos »). Sur l'iPhone :
 Paramètres → Stockage → « Réglages du stockage ». Photo ≈ 2 à 3 Mo, vidéo ≈ 50 à 100 Mo.
 
 ## Équipe et droits
@@ -60,6 +60,16 @@ Paramètres → Stockage → « Réglages du stockage ». Photo ≈ 2 à 3 Mo, v
 ## Affichage et connexion
 Navigateur à jour (Chrome recommandé). Zoom à 100 % (Ctrl+0 ou Cmd+0) : l'avatar doit être visible en haut à droite. Affichage bizarre : videz le cache (Ctrl+Maj+Suppr ou Cmd+Maj+Suppr, « Images et fichiers en cache »)
 et rechargez. La page se met à jour en direct. **Se déconnecter** : avatar → « Me déconnecter ». Si le client décrit un ancien écran, voir la méthode dans `SKILL.md` (nouvelle version).
+
+## Écran verrouillé par le code PIN
+Si l'utilisateur a activé son code PIN à 4 chiffres (Paramètres → Mon compte → Mon profil → « Activer le code PIN »), sa session se **verrouille après une heure sans activité** : un écran demande le code, puis
+l'on revient où l'on était. Une consultation enregistrée ne verrouille pas l'écran. Sans code PIN, aucun verrouillage de ce genre. Code oublié : le support.
+Ne demande ni ne répète jamais le code.
+
+## Sauvegarder ses photos et vidéos (téléchargement des médias)
+Paramètres → Mon compte → **Ma clinique** (section « Sauvegarde de vos données (médias) ») : **« Demander le téléchargement »** (mot de passe du compte demandé). Les fichiers sont préparés en
+plusieurs parties (« Vos fichiers sont en cours de préparation ») ; chaque partie se télécharge ensuite avec « Télécharger » (états : Non téléchargé, Téléchargement en cours, Téléchargé). Une nouvelle demande remplace les fichiers
+préparés ; « Supprimer ce téléchargement » n'enlève que ces fichiers : les photos et dossiers restent dans Nextmotion.
 
 ## Cadenas « hors offre »
 Une fonction avec un cadenas n'est pas dans l'offre : un clic ouvre une fenêtre qui explique comment la débloquer ; seul le propriétaire peut l'acheter. Concerne facturation, calendrier, WhatsApp, portail patient,

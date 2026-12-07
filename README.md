@@ -64,7 +64,7 @@ Pas à pas détaillé et dépannage : [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ## Mettre à jour
 
-Une nouvelle version n'arrive pas toujours toute seule.
+Une nouvelle version sort chaque mois, avec les nouveautés du logiciel. Elle n'arrive pas toujours toute seule.
 
 - **Claude Desktop / claude.ai** : Personnaliser › Plugins, ouvrez la place de marché Nextmotion, cliquez sur **Vérifier les mises à jour**. Activez **Synchroniser automatiquement** pour ne plus y penser.
 - **Claude Code** : `/plugin marketplace update`.

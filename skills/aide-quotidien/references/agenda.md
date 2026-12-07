@@ -13,6 +13,14 @@ Si l'icône porte un cadenas, l'agenda n'est pas dans l'offre (voir `SKILL.md`).
 - L'agenda s'ouvre sur vos horaires d'ouverture (une heure avant et après). Pour tout voir sans faire défiler :
   « Plus d'options » → « Configurer le calendrier » → « Configuration de l'agenda » (durée du créneau, début, fin,
   jours affichés) ; l'option « Afficher toute la journée à l'écran » ajuste l'agenda à la hauteur de l'écran.
+  Le même écran propose « Couleurs vives des rendez-vous » : désactivée, les cartes gardent une teinte douce de la couleur
+  du motif ; activée, elles sont pleines.
+- **Sur tablette** : le nom du patient s'affiche en premier sur chaque carte, la note est visible dès 30 minutes de durée,
+  le nom de la colonne n'est pas répété et les heures restent visibles quand on fait défiler l'agenda sur le côté.
+  Un **toucher sur un créneau vide** ouvre la prise de rendez-vous ; pour déplacer ou allonger un rendez-vous, appuyez
+  une seconde dessus puis glissez : une fenêtre « Déplacer ce rendez-vous ? » (ou « Modifier la durée de ce rendez-vous ? »)
+  montre l'avant et l'après et demande de **confirmer**, car l'enregistrement prévient le patient. À la souris, le
+  glisser-déposer s'enregistre tout de suite.
 - Les rendez-vous en même temps s'affichent côte à côte. **Survolez** un rendez-vous : une carte montre praticien,
   salle et statut. **Cliquez** : il s'ouvre.
 - « Plus d'options » : **Vues personnalisées** (« Créer une vue personnalisée » : un nom + les praticiens ou salles à voir),
@@ -28,10 +36,21 @@ Si l'icône porte un cadenas, l'agenda n'est pas dans l'offre (voir `SKILL.md`).
    pour prévenir les patients concernés.
 3. **Horaire d'ouverture** : pour ajouter une plage d'ouverture.
 
+**Quand une absence couvre des rendez-vous.** À la création, une fenêtre « Rendez-vous impactés » donne le nombre de
+rendez-vous concernés et demande quoi faire : « Annuler ces rendez-vous et notifier vos patients » (puis « Envoyer à vos
+patients un message prédéfini », avec un motif à choisir dans « Raison », ou « Contacter vos patients individuellement »)
+ou « Conserver ces rendez-vous et fermer l'horaire d'ouverture » (les rendez-vous restent, mais plus aucun nouveau ne peut
+être pris). Dans tous les cas, les rendez-vous couverts apparaissent **grisés, avec le nom barré et la mention
+« Suspendu »**, et **ne reçoivent plus de rappel** (e-mail, SMS) tant que l'absence existe. Ceux déjà marqués « Absence
+justifiée », « Absence injustifiée », annulés ou supprimés ne changent pas. Si l'absence est supprimée ou raccourcie, le
+rendez-vous retrouve son statut d'avant ; s'il est couvert par deux absences, il ne revient que quand les deux sont
+retirées. Les patients restant à prévenir à la main sont dans la liste « À notifier ». **Survolez** une absence : une carte
+montre ses détails et ses notes.
+
 **Menu d'un rendez-vous** (clic sur le rendez-vous) : « Détails de la consultation », « Déplacer le RDV », « Copier le rendez-vous »,
 « Absence justifiée », « Supprimer ».
 - **Déplacer** : deux méthodes. (1) « Déplacer le RDV », puis cliquez le nouveau créneau (Échap pour annuler).
-  (2) Glissez-déposez le rendez-vous : l'heure et la durée sont conservées.
+  (2) Glissez-déposez le rendez-vous : l'heure et la durée sont conservées (au doigt, une confirmation est demandée).
 - **Copier** : « Copier le rendez-vous », puis cliquez le créneau où poser la copie.
 - **Supprimer** : confirmez ; l'agenda reste sur le jour où vous travailliez.
 
@@ -44,6 +63,13 @@ pour annuler), « Ajouter un parcours patient », « Supprimer le RDV ».
 reste relié à la ligne. Pour un forfait, la colonne « RDV forfait » propose « Prendre un rendez-vous » (il faut que le
 traitement soit payé).
 
+**Compter une séance de forfait sur un rendez-vous qui existe déjà** : dans la colonne « RDV forfait », touchez la séance
+(« Séance 2 sur 5 »). Le panneau propose « Choisissez un rendez-vous pour cette séance », avec deux listes, « RDV à venir »
+puis « Rendez-vous passés » (les rendez-vous annulés n'y sont pas), et « Prendre un rendez-vous » s'il n'y en a aucun. Un
+clic sur le rendez-vous affiche « Séance 2 décomptée sur le rendez-vous du … à … ». Pour la défaire : « Retirer de ce
+rendez-vous » (ou « Ouvrir le rendez-vous »). Une séance liée à une visite, à un consentement ou à une réservation en ligne
+reste sur son rendez-vous : le panneau le dit. Les pastilles de séances suivent le numéro de séance.
+
 ## Suivre l'état d'un rendez-vous
 Sur la page du rendez-vous, colonne de droite, il y a **quatre familles** :
 1. **Statut du patient** : En salle d'attente, Absence injustifiée, Absence justifiée, En consultation, Vu par le praticien.
@@ -51,17 +77,25 @@ Sur la page du rendez-vous, colonne de droite, il y a **quatre familles** :
    (forfait), Nouveau patient, RDV @ (pris en ligne).
 3. **Statut rendez-vous** : des statuts que **vous** nommez et colorez. « Gérer les statuts » ouvre « Statuts de
    rendez-vous » → « Ajouter un statut ». Un statut supprimé reste sur les anciens rendez-vous. « Confirmé » est un
-   statut système (le patient a confirmé).
+   **statut intégré** (cadenas et mention « Statut intégré » dans « Gérer les statuts ») : chaque clinique l'a, dans sa
+   langue, et on ne peut ni le renommer ni le supprimer. Il sert quand le patient a confirmé son rendez-vous.
 4. **Statut des forfaits** : Nouveau, Planifié, Réglé, Forfait, Contrôle, Aucun. Il ne sert que si le rendez-vous
    est lié à un forfait (les séances d'un forfait). Ne le confondez pas avec « Statut rendez-vous », qui est libre.
 
 ## Demandes de rendez-vous en ligne et confirmation par e-mail
 - Bouton **« Demandes de rendez-vous »** dans l'agenda : les réservations en ligne en attente. **Accepter** ou **Refuser**
   (le patient est prévenu du refus). Si votre clinique accepte automatiquement les demandes, vous n'avez rien à faire.
-- **Confirmation par le patient** : elle est **désactivée par défaut**. Pour l'activer : Paramètres → Agenda → bouton
-  « Paramètres » → « Demander aux patients de confirmer leur rendez-vous » (24 h avant par défaut, ou 2 jours, ou un
-  nombre d'heures). Le patient confirme d'un clic et le rendez-vous passe en « Confirmé ». Pour suivre : le statut du
-  rendez-vous, et sur le tableau de bord « Assistant », le bloc « Confirmations de RDV pour demain ».
+- **Confirmation par le patient** : elle est **désactivée par défaut**, pour toutes les cliniques. Pour l'activer : Paramètres →
+  Agenda → bouton « Paramètres » → interrupteur « Demander aux patients de confirmer leur rendez-vous ». Une ligne
+  « Envoyer la demande » apparaît alors : « 24 heures avant » (par défaut), « 2 jours avant » ou « Personnalisé… » (de 1 à
+  168 heures avant). Le patient reçoit un **e-mail** de demande de confirmation avec un bouton « Je confirme » ; il
+  confirme d'un clic (« Confirmé. Rendez-vous le … à … ») et le rendez-vous passe en « Confirmé ». L'envoi d'e-mails de la
+  clinique doit être actif (`references/messages-sms-whatsapp.md`). Pour suivre : le statut du rendez-vous, et sur le
+  tableau de bord « Assistant », le bloc « Confirmations de RDV pour demain ».
+- **Le patient déplace son rendez-vous** : depuis son portail ou le lien de modification reçu par e-mail, il choisit un
+  nouveau créneau et, s'il y a plusieurs praticiens, « Choisissez un praticien » (la liste démarre sur son praticien habituel,
+  « Tous » est possible). Le rendez-vous prend alors le **praticien, la salle et l'appareil du créneau choisi** : pensez-y
+  si un patient s'étonne de changer de praticien.
 - La page de réservation en ligne de la clinique est hébergée dans le portail patient : les e-mails de rendez-vous
   (confirmation, annulation, « Je confirme ») mènent au même endroit.
 

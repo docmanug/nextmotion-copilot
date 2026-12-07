@@ -15,6 +15,12 @@ démarrage : « catégories », « motifs », « sous-motifs ». Modèle de dép
 | Sous-catégorie (ex. Injection) | `oapi_clinic_visit_type_create` | `subject` (nom), `color` (6 caractères, sans #), `category`, `duration_minutes`, `price` |
 | Visite (ex. Séance d'injection) | `sub_visit_types` dans le même appel, ou `oapi_visit_type_update` | `subject` et `duration_minutes` obligatoires, `color`, `price` |
 
+**Renommer ou supprimer une catégorie** (à l'écran, pas d'outil) : sur la page « Studio de visite » (Paramètres › Mes
+consultations › Liste), chaque catégorie a un menu « Options de la catégorie » avec « Renommer » et « Supprimer la catégorie ».
+Une catégorie qui contient des sous-catégories demande un choix : « Les déplacer vers une autre catégorie » (puis « Déplacer et
+supprimer ») ou « Les supprimer avec la catégorie » (« Tout supprimer » : leurs visites sont supprimées aussi, les rendez-vous déjà
+pris sont conservés). Propose le déplacement par défaut et demande l'accord avant une suppression.
+
 Crée les catégories, puis chaque sous-catégorie **avec ses visites en même temps**. Les durées sont celles de la visite : il
 n'y a pas de réglage de durée par défaut dans l'agenda, et pas de marge automatique entre deux patients (« ajoutez la marge
 dans la durée du motif »).
@@ -61,9 +67,24 @@ traitement », « Ajouter un nouveau sous-traitement »).
   automatique, dans combien de jours ? » → `send_reminder_on_invoice_paid` (« Rappel »), `next_treatment_reminder_days`
   (« Jours »), `duplicate_on_invoice_paid` (« Prévision » : recrée le traitement à prévoir quand la facture est payée).
 - **Motif réservable depuis le portail** une fois le soin payé : `appointment_visit_type`, `appointment_sub_visit_type`.
-- **Actes détaillés** (chirurgie, honoraires) : `subpricing` (« Sous-prix » : la somme égale le prix total) **ou**
-  répartition d'honoraires (`accounting_distribution`, voir `references/finance-communication.md`), jamais les deux.
+- **Actes détaillés** (chirurgie, honoraires) : `subpricing` (« Sous-prix » : la somme égale le prix total, 20 sous-prix au
+  plus par ligne) **ou** répartition d'honoraires (`accounting_distribution`, voir `references/finance-communication.md`),
+  jamais les deux.
+- **Qui reçoit le paiement d'une ligne : colonne « Distribué à »** (à l'écran, dans le traitement, à côté de « Répart. honoraires » ;
+  choix « Aucun », « Clinique », « Praticien »). Elle sert aux comptes où la clinique et le praticien n'encaissent pas pareil.
+  Les sous-prix, puis une répartition d'honoraires, passent avant : si la ligne en a, la colonne le dit (« Sous-prix » ou « Modèle »)
+  et un choix ici remplace la répartition. Sur un devis, la répartition d'une ligne ne se règle qu'à la création de la ligne : un devis enregistré garde celle de
+  ses lignes, et une facture tirée d'un devis la reprend. Pas d'outil pour cette colonne : guide le client à l'écran.
+- **Fiche d'information par sous-traitement** : le PDF se joint à la ligne de tarif (voir § 4) ; chaque sous-traitement peut avoir le sien.
 Récapitule avant de créer : « Voici les traitements que je crée, avec vos tarifs : … ».
+
+### Frais annexes (suppléments : consultation d'anesthésie, vêtements de contention…)
+Écran seulement : Paramètres › Mes traitements › onglet **Frais annexes** (« Ajouter un frais annexe »). Un frais annexe est
+ce que le patient règle **en plus** d'un traitement ; on le coche ensuite sur un devis ou une facture (case « Afficher les frais
+annexes »), et il **compte dans le total**. Champs : Nom, Prix TTC, TVA (%), « Distribué à » (Clinique, Praticien ou « Réparti selon
+un modèle de répartition », qui impose alors la TVA du modèle), Code comptable, interrupteur « Coché par défaut ». Retirer un frais
+annexe ne touche pas les devis et factures déjà établis. Pas d'outil : demande au client la liste, le prix TTC et le taux de TVA
+(renvoie au comptable pour le taux), puis guide-le. Le détail d'usage sur un devis est dans le skill aide-quotidien.
 Vérification : `oapi_clinic_treatment_type_list`, puis `oapi_treatment_type_retrieve`.
 
 ## 3. Relier traitements et motifs (trois liens distincts)
@@ -103,8 +124,10 @@ praticien ou par Consult IA. Il n'y a **aucun raccourci tapé** du type « /toxi
 ## 7. Protocoles (packs)
 Un **protocole** est un lot de lignes de tarif vendu à un prix global (ex. « Pack rajeunissement 3 séances »). Il se compose de
 **lignes de tarif, pas de traitements**. Écran : Mes traitements › onglet Protocoles (« Nouveau pack », 25 traitements au plus).
+La page **regroupe les protocoles par catégorie** (champ « Catégorie », texte libre de 64 caractères, les catégories déjà utilisées
+sont proposées ; vide = sans catégorie, rangé en dernier). Demande « Voulez-vous les ranger par famille (visage, corps…) ? ».
 1. Crée d'abord les traitements, relève les identifiants de leurs lignes (`oapi_clinic_treatment_pricing_list`).
-2. `oapi_clinic_treatment_package_create` : `name`, `price` (TTC, « 900.00 »), `vat_rate`.
+2. `oapi_clinic_treatment_package_create` : `name`, `price` (TTC, « 900.00 »), `vat_rate`, et `category` si le client range par famille.
 3. `oapi_treatment_package_items_replace` : liste `[{pricing: <id de la ligne>, sessions: 3}, …]`.
 4. Vérifie avec `oapi_treatment_package_retrieve` et `oapi_treatment_package_item_list`.
 Le nombre de séances d'un tarif simple est la colonne « Pack. » ; le protocole est un lot multi-tarifs.

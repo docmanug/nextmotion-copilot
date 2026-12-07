@@ -17,7 +17,10 @@ Règle simple : **le praticien en consultation commence souvent par l'iPhone ; l
 - Télécharger « NM Capture » sur l'App Store (https://apps.apple.com/fr/app/nm-capture/id1540112534). Il faut **iOS ou iPadOS 26 au minimum**.
   Si l'iPad est trop ancien, le client travaille avec Nextmotion dans le navigateur.
 - Se connecter avec le **même e-mail et le même mot de passe que sur le web**. Ne demande ni ne répète jamais un mot de passe.
-- Mettre l'app à jour (6.9.17 ou plus récente) pour avoir les Tutos IA, la dictée et Consult IA ; 6.9.18 pour le parcours « ordinateur + iPhone ».
+- Mettre l'app à jour (6.9.17 ou plus récente) pour avoir les Tutos IA, la dictée et Consult IA ; 6.9.18 pour le parcours « ordinateur + iPhone ». Pour un écran ou un bouton que le client ne trouve pas,
+  dis-lui d'installer **la dernière version de l'App Store** (App Store → son profil → mises à jour) : ne cite pas de numéro de version plus récent, tu ne peux pas savoir lequel est déjà en ligne.
+- Les photos et vidéos qui ne partent pas vers le cloud : vérifier la connexion, l'espace de stockage (`references/support-et-assistance.md`) et la dernière version de l'app ; si le problème dure, ouvrir un ticket en
+  décrivant l'appareil et ce qui reste « en attente ». Ne dis jamais que ce problème est corrigé.
 - Android : l'application officielle est sur iPhone et iPad. Une première version existe sur Google Play, mais elle n'est pas encore recommandée.
 - L'abonnement : l'app peut renvoyer vers app.nextmotion.net (« Vous avez souscrit cet abonnement dans l'application web »). Aucun prix ni formule : renvoie au support ou au conseiller.
 - Une fonction hors offre affiche « Fonction non disponible dans votre offre » et « Gérer mon abonnement ».

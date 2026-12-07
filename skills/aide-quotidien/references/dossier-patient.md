@@ -9,6 +9,11 @@ Barre de gauche → **Patients** → cliquez un patient.
 - **En haut** : la carte patient (Devis, Réglé, Restant), la frise **« Historique des visites »**
   (« Ajouter une consultation ») et le panneau de notes (« Dernière visite », « Visite sélectionnée », « Note permanente » ;
   vous pouvez l'élargir).
+- **Sur l'en-tête bleu de la carte patient** : l'icône du **portail patient** (un écran avec un téléphone, **barrée tant que le
+  patient n'a pas activé son portail** ; au survol : « Portail patient actif depuis le … » ou « Portail patient non activé »)
+  et, sur l'en-tête de la frise, **quatre marqueurs** en icônes : **Litige**, **Vigilance**, **Impayé**, **Patient difficile**
+  (voir « Notes et alertes »). L'adresse et l'e-mail ne sont plus sur la carte : ils sont dans « Voir les informations
+  administratives ».
 - **Dessous**, deux sections que l'on peut permuter : **« Groupes de traitements »** et **« Journal »**.
 - Un **groupe de traitements** regroupe des soins (onglets, « Nouveau groupe », « Ajouter un traitement »). Chaque soin est
   une **ligne**. Colonnes d'une ligne : Nom du traitement, Descriptif, Tarification, Quantité, Date de traitement, **Praticien**,
@@ -36,10 +41,28 @@ Barre de gauche → **Patients** → cliquez un patient.
 | ajouter une photo ou comparer | « Créer une photo avant / après », « Créer une comparaison de photos » |
 | faire un schéma | « Dessiner une note » |
 | un nouveau soin | « Ajouter un nouveau groupe de traitements » |
-| retrouver vite ce patient | « Ajouter aux favoris » / « Retirer des favoris » |
+| retrouver vite ce patient | « Ajouter aux favoris » / « Retirer des favoris » (menu ⋮ de la carte patient, avec « Copier l'ID du patient », « Envoyer un message » et « Modifier les informations du patient ») |
 | corriger ses coordonnées | « Modifier les informations du patient » |
-| lui rouvrir son portail | « Renvoyer le lien d'invitation » ou « Renvoyer le lien de connexion au portail patient » (`references/portail-patient.md`) |
+| lui rouvrir son portail | pas dans ce menu : cliquez l'**icône du portail** sur l'en-tête de la carte patient (`references/portail-patient.md`) |
+| retrouver ses anciens e-mails | « Retrouver les anciens emails » (si une boîte mail est connectée ; voir « Journal ») |
+| placer ses points d'injection | pas dans ce menu : bouton « Points d'injection » à côté des onglets de groupes (voir plus bas) |
 Archiver ou supprimer un patient : dans la **liste** (menu de la ligne). Sur l'iPhone, le bouton éclair (`references/app-iphone-ipad.md`).
+
+## Parcours patient : suivre les étapes de la journée
+Barre de gauche → **Parcours patient** (visible avec l'autorisation de voir tous les patients). La page liste, **jour par jour**
+(« Aujourd'hui », flèches jour précédent et suivant), les patients dont le rendez-vous a été ajouté au parcours, avec une
+recherche de patient et des filtres « Tous les praticiens » et « Tous les motifs ». Chaque patient a une série d'**étapes**, que la
+clinique choisit : « Informations du patient », « Antécédents médicaux », « Devis », « Consentement(s) éclairé(s) »,
+« Photos » (ou le couple « Photos avant » et « Photos après », jamais les deux), « Observation médicale », « Produits utilisés »,
+« Facture ». Le compteur affiche « n sur N vérifiées ».
+- **Chaque étape ouvre la vraie action** : la fiche patient, le questionnaire médical, le choix ou la création d'un devis,
+  d'un consentement, d'une facture, l'ajout des photos, etc. Un document signé ou validé **complète l'étape tout seul**.
+- Une étape peut être **passée** (« Passer l'étape », elle devient « Non vérifiée » et n'est plus attendue) puis remise « à
+  vérifier » (« Marquer à vérifier ») ou « Marquer comme vérifiée ». Une étape vérifiée **ne prouve ni une signature ni un paiement**.
+- **Régler les étapes** : bouton « Configurer les étapes » en haut de la page (ajouter, retirer, glisser dans l'ordre suivi par
+  l'équipe). Le nouvel ordre ne s'applique qu'aux parcours créés **à partir de ce moment**.
+- Un rendez-vous s'ajoute au parcours depuis sa page (« Ajouter un parcours patient »), ou tout seul si le réglage de l'agenda
+  le prévoit (`references/agenda.md`). Un rendez-vous déplacé ou annulé dans Doctolib met aussi la liste à jour.
 
 ## Rédiger la consultation
 1. Frise → **« Ajouter une consultation »** (ou ⋮ → « Ajouter une visite »). Fenêtre « Nouvelle visite » :
@@ -57,6 +80,14 @@ Archiver ou supprimer un patient : dans la **liste** (menu de la ligne). Sur l'i
 - **Note permanente** (carte patient, panneau de notes) : allergies, contre-indications. Toute l'équipe la voit.
 - **Notes partagées** : colonne de chaque ligne de traitement (« Ajouter des notes partagées… »).
 - **VIP** : étiquette dans la liste. **Mots-clés** : Paramètres → Mots-clés, puis filtre « Mot-clé » de la liste.
+- **Marqueurs** : quatre icônes à activer ou désactiver d'un clic, sur l'en-tête de l'historique des visites du dossier
+  **et** dans la liste des patients (au survol de la ligne) : **Litige**, **Vigilance**, **Impayé**, **Patient difficile**.
+  Ce sont des repères internes, utilisables aussi comme filtre de la liste. Ils ne disent pas à l'équipe quoi en faire : à elle
+  de s'entendre sur leur usage.
+- **Masquer les visites et les notes à un collègue** : deux droits, « Peut voir les consultations » et « Peut voir les notes »
+  (Paramètres › Collaborateurs › Modifier › Autorisations, module « Dossier patient »), accordés à tout le monde au départ.
+  Retirés à un collègue, ses visites et notes du patient disparaissent de sa vue (journal, tableau des traitements, Copilot IA) ;
+  la frise reste visible, sous le nom « Historique ».
 
 ## Ordonnances
 - **Ordonnances types d'un soin** : liées au soin dans Paramètres → Mes traitements (colonne « Ordonnances »). Dans le dossier,
@@ -73,7 +104,9 @@ Archiver ou supprimer un patient : dans la **liste** (menu de la ligne). Sur l'i
 Colonne **Consentement** → **« Créer un consentement »** (réponses éventuelles : « Insérez vos réponses »). Puis le menu :
 1. **À l'écran, devant vous** : « Signer le consentement éclairé » (ordinateur, ou iPad : `references/app-iphone-ipad.md`).
 2. **Par e-mail, à distance** : « Envoyer en signature » (lien par e-mail, 1 crédit de signature ; 500 inclus par mois),
-   puis « Demande de signature » pour le suivi. Le patient peut aussi tout signer dans son portail (`references/portail-patient.md`).
+   puis « Demande de signature » pour le suivi (état, expiration, « Annuler la demande »). Le patient n'a **pas besoin de
+   compte** : le lien ouvre une page où il lit le document, répond aux questions éventuelles et signe. Il peut aussi tout
+   signer dans son portail. Le détail est dans `references/portail-patient.md`.
 3. **Signé sur papier** : « Importer consentement signé » (scan).
 Le menu propose aussi Prévisualiser, Voir Pdf, Télécharger le Docx, Envoyer par mail, Envoyer à un correspondant.
 Sans signature par défaut du médecin, un message demande de la définir (Paramètres → Mon compte → Mon profil).
@@ -107,6 +140,15 @@ Section **« Journal »** : tout est classé par date (visites, e-mails, SMS, do
 « Rechercher », « Date de consultation », « Filtrer par type », « Tout effacer ». Cliquez une ligne : aperçu avec « Agrandir »,
 « Télécharger », « Imprimer », « Envoyer par mail ». **Preuve d'envoi d'un e-mail** : cliquez l'e-mail envoyé → bloc **« Statut de
 livraison »** (pastille verte = remis, rouge = erreur). « Supprimer la visite » l'efface vraiment (confirmation demandée).
+- **E-mails** : le filtre « Conversations par email » affiche les échanges avec le patient depuis une boîte mail connectée (en
+  lecture seule : « répondez depuis votre messagerie »), avec leurs pièces jointes, que « Enregistrer dans les documents »
+  range dans les documents du patient. « Emails envoyés » reste le filtre des e-mails partis de Nextmotion. Tous ceux qui
+  peuvent ouvrir le dossier voient ces e-mails. « Retrouver les anciens emails » (menu ⋮) les ajoute au Journal.
+- **Photos** : un aperçu rapide s'affiche dans la ligne, l'original s'ouvre en plein écran et « Télécharger » donne le vrai
+  fichier original.
+- **Supprimer un document** : un document administratif (brouillon, validé ou signé) se supprime depuis sa ligne du Journal ou
+  depuis la ligne de traitement : « Supprimer », puis confirmation (« Il sera retiré du dossier patient et du portail
+  patient »). Le support peut le récupérer. Pour une visite, c'est « Supprimer la visite ».
 
 ## Photos, mots-clés et Portfolio
 - **Sur ordinateur** : ⋮ → « Créer une photo avant » / « Créer une photo après » (déposez un fichier JPEG ou PNG) ou
@@ -118,7 +160,20 @@ livraison »** (pastille verte = remis, rouge = erreur). « Supprimer la visite 
 - **Fiche d'information post-soin** : réglée sur le traitement (Paramètres → Mes traitements → « Importer le document d'information »).
   Envoi **manuel** : colonne **pdf** de la ligne → « Envoyer par mail ». Envoi **automatique** : un modèle de communication à part.
 - **Produits utilisés et traçabilité** : colonne « Produits » de la ligne → « Ajouter des produits » (le lot et la date de péremption
-  sont reliés au dossier). Sur l'iPhone : ligne → icône appareil photo pour photographier l'étiquette.
+  sont reliés au dossier). **Un même produit peut être ajouté plusieurs fois sur un soin** (« Ajouter un autre produit ») :
+  chaque ajout a sa **date**, son **numéro de lot**, sa **péremption**, ses unités et sa **photo d'étiquette** (« Ajouter une
+  photo »). La liste de recherche signale « Déjà sur ce soin » avec les dates, et un produit **en rupture de stock** peut quand
+  même être ajouté (marqué « en rupture », le stock passe en négatif). Sur l'iPhone : ligne → icône appareil photo pour
+  photographier l'étiquette.
+- **Points d'injection** [ordinateur] : le bouton **« Points d'injection »**, à côté des onglets de groupes de traitements, ouvre
+  une fenêtre pour le groupe actif (il faut au moins une ligne avec un produit, sinon « Aucune ligne de traitement avec
+  produit » et le bouton « Aller à la colonne Produits »). Choisissez un produit à droite, **cliquez sur le visage**
+  (profil droit, visage, profil gauche) pour poser un point et réglez sa **dose** ; vous pouvez aussi « Dessinez sur le
+  visage », sélectionner ou effacer un tracé. L'**unité** (U ou ml) se choisit sur la ligne de chaque produit (la changer remet les
+  doses à zéro, après confirmation) ; le **lot** s'affiche sous la marque ; chaque produit se masque, prend une couleur
+  et son dessin s'efface. À droite, la liste des « Séances » : une séance se « Compare » à la séance affichée. « Exporter »
+  donne un PDF ou un Excel de la séance affichée (ou d'un groupe). Tout s'enregistre seul (« Enregistré à … »). La première fois,
+  Jarvis propose un tutoriel. Les produits, lots et points saisis sur l'iPhone s'y retrouvent.
 
 ## Questionnaire d'antécédents
 Paramètres → **Antécédents** : « Ajouter une question » (réponse ouverte, Oui/Non, choix simple, choix multiples, échelle, date).
@@ -127,7 +182,7 @@ voir `references/portail-patient.md`.
 
 ## Bon à savoir (« pourquoi ça a changé ? »)
 Dates en jj/mm/aaaa. Téléphone pré-rempli avec l'indicatif du pays. Un nouveau groupe de traitements est sélectionné dès sa création.
-Du devis accepté à la facture, remises, extras et quantités sont repris. La date d'une ligne reste modifiable après validation.
+Du devis accepté à la facture, remises, frais annexes et quantités sont repris. La date d'une ligne reste modifiable après validation.
 Dossiers et agenda se mettent à jour en direct. Jarvis retrouve un dossier avec le seul nom.
 
 ## Tutos et guides à nommer (titres à confirmer avec `find_guide`)
