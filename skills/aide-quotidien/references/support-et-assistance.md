@@ -46,7 +46,7 @@ Détails et iPhone : mode Consult IA, `references/app-iphone-ipad.md`.
 ## Mon espace de stockage est plein
 Paramètres → **Mon compte** → onglet **Ma clinique** → **« Utilisation du stockage »** (x Go sur y Go). Un bandeau orange (presque plein), puis rouge (plein) apparaît pour tous. **Plein = les nouvelles photos
 et vidéos de l'app iPhone ne sont plus enregistrées.** Un espace est inclus dans l'abonnement, davantage avec une option de stockage. Pour augmenter : **« Augmenter mon espace »** (le propriétaire envoie la demande à son conseiller ;
-pas de prix de ta part). Pour libérer : supprimer doublons, photos floues, vidéos lourdes ; **« Télécharger les médias » → « Demander le téléchargement »** pour archiver (détail plus bas, « Sauvegarder ses photos et vidéos »). Sur l'iPhone :
+pas de prix de ta part). Pour libérer l'espace de la clinique : supprimer, dans les dossiers déjà à jour, doublons, photos floues, vidéos lourdes (jamais une photo encore « En attente d'envoi » sur l'iPhone ou l'iPad) ; **« Télécharger les médias » → « Demander le téléchargement »** pour archiver (détail plus bas, « Sauvegarder ses photos et vidéos »). Sur l'iPhone :
 Paramètres → Stockage → « Réglages du stockage ». Photo ≈ 2 à 3 Mo, vidéo ≈ 50 à 100 Mo.
 
 ## Équipe et droits
