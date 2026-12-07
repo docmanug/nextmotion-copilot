@@ -25,8 +25,8 @@ Le quatrième paragraphe impose que ces dispositions soient reproduites sur **ch
 ## 3. Bloc à insérer
 
 À placer après les totaux et avant la zone de signatures du modèle, tel quel (paragraphes seulement, jamais de
-`<table>`). Les cinq premiers paragraphes (jusqu'au quatrième paragraphe de l'article) forment les mentions ; les
-suivants forment la zone de signatures. Si le modèle a déjà une de ces lignes, complète-le au lieu de la doubler
+`<table>`). Les sept premiers paragraphes (du titre jusqu'à « Les dispositions du présent article sont reproduites sur chaque
+devis. ») forment les mentions ; « Devis émis le… » et tout ce qui suit forment la zone de signatures. Si le modèle a déjà une de ces lignes, complète-le au lieu de la doubler
 (voir `checklist.md`, § Réutiliser l'existant).
 
 ```html
