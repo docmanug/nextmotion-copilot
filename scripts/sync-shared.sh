@@ -2,6 +2,7 @@
 # sync-shared.sh — source unique, copies commitées.
 #   shared/*.md  -> skills/<skill>/shared/   (pour chaque skill)
 #   templates/   -> skills/configurer-compte/templates/
+#   templates/fr/documents/devis-textes-predefinis.md -> skills/conformite-devis/references/
 # Usage : scripts/sync-shared.sh          copie
 #         scripts/sync-shared.sh --check  vérifie que les copies sont à jour (sortie 1 sinon)
 set -euo pipefail
@@ -47,6 +48,17 @@ if [ -d "$ROOT/templates" ]; then
   else
     mkdir -p "$tdest"
     rsync -a --delete --exclude .DS_Store "$ROOT/templates/" "$tdest/"
+  fi
+fi
+
+# Texte de dérogation des devis : source dans templates/, copie dans le skill conformite-devis
+WSRC="$ROOT/templates/fr/documents/devis-textes-predefinis.md"
+WDEST="$ROOT/skills/conformite-devis/references/devis-textes-predefinis.md"
+if [ -f "$WSRC" ] && [ -d "$ROOT/skills/conformite-devis/references" ]; then
+  if [ "$CHECK" = 1 ]; then
+    cmp -s "$WSRC" "$WDEST" || fail "${WDEST#$ROOT/}"
+  else
+    cp "$WSRC" "$WDEST"
   fi
 fi
 

@@ -9,7 +9,8 @@ templates/fr/
 │   ├── ha.md · toxine.md · laser.md · peeling.md · epilation-laser-gentlemax.md
 ├── documents/       8 modèles de documents (fichiers .html, prêts à envoyer)
 │   ├── ordonnance.html (0) · devis.html (1) · facture.html (2) · facture-acompte.html (3) · avoir.html (4)
-│   └── droit-image.html (6) · document-administratif.html (7) · compte-rendu.html (8)
+│   ├── droit-image.html (6) · document-administratif.html (7) · compte-rendu.html (8)
+│   └── devis-textes-predefinis.md   texte prédéfini du devis (dérogation au délai, France)
 ├── motifs.md        catégories, techniques et noms de visites (vocabulaire de l'assistant de démarrage)
 ├── bolt-notes.md    format réel d'une bolt note, deux modèles et des idées
 └── README.md
@@ -36,7 +37,7 @@ création, avec tes mots.
 | Fichier | Type | Champs obligatoires | À savoir |
 |---|---|---|---|
 | `ordonnance.html` | 0 | `content` | Mise en page (en-tête, contenu, signature) ; les textes d'ordonnance types se saisissent à l'écran. Pied de page « En cas d'urgence… 15 (Samu) ». |
-| `devis.html` | 1 | `quote_number` **et** `patient_accepted_sign` | **Signature du patient obligatoire.** Mentions légales par `company_*` (Entité de facturation). Porte le bloc du décret n° 2026-1043 (délai de cinq jours) ; le texte prédéfini « Dérogation au délai de réflexion » se crée avec lui. |
+| `devis.html` | 1 | `quote_number` **et** `patient_accepted_sign` | **Signature du patient exigée par Nextmotion** à l'enregistrement du modèle. Mentions légales par `company_*` (Entité de facturation). Porte le bloc du décret n° 2026-1043 (délai de cinq jours), pour la France seulement : ailleurs, le retirer avant de créer le modèle. Le texte prédéfini « Dérogation au délai de réflexion » (`devis-textes-predefinis.md`) est à créer avec le modèle, par Claude, dans le champ des textes prédéfinis (`template_texts`). Réglages avant création (pays, qui crée les devis, signature du médecin) : `references/documents.md` de configurer-compte. |
 | `facture.html` | 2 | `invoice_number` | Dernière ligne = signature facultative du patient : retire-la si le client n'en veut pas. Option Facturation. |
 | `facture-acompte.html` | 3 | `deposit_invoice_number` | Se rattache à une facture (`master`). Option Facturation. |
 | `avoir.html` | 4 | `credit_note_number` | Se rattache à une facture (`master`). Option Facturation. |

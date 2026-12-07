@@ -79,7 +79,8 @@ droit à l'image, compte rendu ; acompte et avoir rattachés à la facture ; adm
 1. **Variables** : appelle `oapi_document_template_autocomplete_list` avec le type ; garde **toutes** les variables « required »
    et n'invente aucun code. Les fichiers de `templates/fr/documents/` sont déjà construits ainsi (repli si l'outil échoue).
 2. `oapi_clinic_document_template_create` : `name`, `type` (entier), `template` = `{"html": "<div class=\"page\">…"}`.
-   Envoie le contenu du fichier à partir de `<div class="page">`. **Acompte et avoir** : `master` = identifiant du modèle de
+   Envoie le contenu du fichier à partir de `<div class="page">`. **Devis** : d'abord les quatre réglages du « modèle de
+   devis du plugin » (Particularités). **Acompte et avoir** : `master` = identifiant du modèle de
    facture auquel ils se rattachent (cherche-le avec la liste, type 2).
 3. Modifier : `oapi_document_template_retrieve`, puis `oapi_document_template_update` avec `name` et `template` **complets**.
    Dupliquer : `oapi_document_template_duplicate`.
@@ -90,11 +91,32 @@ droit à l'image, compte rendu ; acompte et avoir rattachés à la facture ; adm
   son devis à l'iPad, dans son portail, ou à distance par « Envoyer en signature » (lien par e-mail ; des crédits de signature
   sont inclus chaque mois ; un rappel consomme un crédit). **Blocs de texte prédéfinis** : `template_texts` (`name` + `content`)
   et le champ `template_text` dans le modèle ; propose 2 ou 3 blocs (conditions de règlement, annulation) sans valeur
-  juridique affirmée. **Délai de réflexion et validité** : en France, le modèle de devis
-  porte le bloc du décret n° 2026-1043 (mentions obligatoires, délai de cinq jours de l'article D. 1152-9) ; le `devis.html` du
-  plugin l'a déjà, mot pour mot. Un modèle existant se met à niveau avec le skill `conformite-devis`. Hors de France, l'ancienne
-  règle : validité dans un bloc prédéfini « à valider avec votre assurance ou votre Ordre », jamais en dur. Le texte prédéfini
-  « Dérogation au délai de réflexion » (contenu dans `skills/conformite-devis/references/texte-legal.md`) se crée avec le modèle.
+  juridique affirmée. **Validité** : jamais en dur ; dans un bloc prédéfini « à valider avec votre assurance ou votre Ordre ».
+- **Le modèle de devis du plugin** (`templates/fr/documents/devis.html`) porte le bloc du décret n° 2026-1043 (mentions
+  obligatoires, article D. 1152-9 mot pour mot, délai de cinq jours) et les clés `issuer_*`. Avant de le créer, dans l'ordre :
+  1. **Pays** (champ `country` de la clinique) : le bloc vaut pour la France seulement (`FR`, et l'outre-mer `GP`, `MQ`,
+     `GF`, `RE`, `YT`, `PM`, `BL`, `MF` ; champ absent ou écrit en toutes lettres : demande une fois si la clinique est en
+     France). Pour tout autre pays, retire du fichier le bloc (le titre « Mentions
+     obligatoires », les deux mentions et les quatre paragraphes de l'article D. 1152-9) et la parenthèse « (au moins cinq
+     jours après la remise, sauf dérogation prévue à l'article D. 1152-9) », et ne crée pas le texte de dérogation.
+  2. **Qui crée les devis** : demande « Qui crée les devis dans Nextmotion : le médecin qui fait l'acte, ou quelqu'un
+     d'autre (secrétaire, coordinatrice) ? ». Les clés `issuer_*` impriment la personne qui crée le devis ; les clés
+     `doctor_*`, le médecin indiqué sur la fiche du patient. Médecins : garde `issuer_*`. Quelqu'un d'autre : remplace
+     chaque `issuer_*` par la même clé en `doctor_*` (`issuer_name` → `doctor_name`, etc., libellés « Nom du médecin »…)
+     et dis que le médecin indiqué sur la fiche du patient doit être celui qui fait l'acte. Mixte ou incertain : demande
+     si ce médecin de la fiche est toujours celui qui fait l'acte ; oui : `doctor_*` ; sinon : `issuer_*`, sans signature
+     du médecin (point 3).
+  3. **Signature du médecin** : garde la ligne « Signature du médecin » seulement si **chaque** personne dont la signature
+     s'imprimera (chaque médecin qui crée des devis, ou chaque médecin indiqué sur la fiche d'un patient) a une signature
+     enregistrée, marquée « Par défaut » (Paramètres › Mon compte › Mon profil › « Informations personnelles » ›
+     « Ajouter une signature », `shared/chemins-doctor-portal.md` § 5.1) : à qui n'en a pas, Nextmotion refuse de créer un devis avec ce modèle.
+     Sinon, retire la ligne et dis que le médecin signe le devis imprimé à la main avant de le remettre, jusqu'à ce que
+     la signature soit enregistrée et la ligne ajoutée.
+  4. **Texte de dérogation** (France seulement) : crée le modèle avec, dans `template_texts`, le texte de
+     `templates/fr/documents/devis-textes-predefinis.md` (nom et contenu tels quels), en plus des blocs prédéfinis
+     choisis avec le client. Il s'imprime à la place du champ `template_text`, placé juste au-dessus des signatures du
+     patient.
+  Un modèle de devis existant se met à niveau avec le skill `conformite-devis`.
 - **Facture** : zone de signature du patient facultative (`patient_sign`, `patient_sign_date`).
 - **Plusieurs praticiens** : demande si chacun a son en-tête. `doctor` = identifiant du praticien (le modèle est choisi pour lui
   et la facture sort sous sa société : à valider avec le comptable). Nommage possible

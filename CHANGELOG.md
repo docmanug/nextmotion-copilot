@@ -8,9 +8,9 @@ Ce projet suit le [versionnage sémantique](https://semver.org).
 Sixième skill : la conformité des devis au décret n° 2026-1043.
 
 - Nouveau skill `conformite-devis` : met le modèle de devis d'une clinique française en conformité avec le décret n° 2026-1043 (mentions obligatoires, délai de cinq jours, signatures) et propose le texte de dérogation.
-- Modèle de devis du plugin (`templates/fr/documents/devis.html`) mis à jour : bloc du décret, praticien émetteur (`issuer_*`), signatures à la remise et à l'accord.
+- Modèle de devis du plugin (`templates/fr/documents/devis.html`) mis à jour : bloc du décret, praticien émetteur (`issuer_*`), signatures à la remise et à l'accord ; texte de dérogation dans `templates/fr/documents/devis-textes-predefinis.md`, source unique pour les deux skills.
 - Notes du connecteur : outils `document_template_html_read` / `document_template_html_write` (images conservées), repli, repérage d'une copie de groupe.
-- Règle de `configurer-compte` (documents) : en France, le devis porte le bloc du décret.
+- Règle de `configurer-compte` (documents) : en France, le devis porte le bloc du décret ; avant de le créer, le pays, qui crée les devis et la signature du médecin.
 
 ## 2.0.0 — 2026-10-11
 
