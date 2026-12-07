@@ -15,7 +15,7 @@ Six compétences, que Claude choisit tout seul selon votre demande. Vous pouvez 
 | **Former l'équipe** | Un parcours d'accueil adapté au rôle : propriétaire, médecin, secrétaire. | `/nextmotion-copilot:former-equipe` |
 | **Consult IA** | Régler Consult IA, Nextmotion Local, la dictée, et retrouver le « Bilan de vos consultations ». | `/nextmotion-copilot:consult-ia` |
 | **Plusieurs cliniques** | Gérer un groupe : Claude demande toujours quelle clinique avant d'agir. | `/nextmotion-copilot:multi-sites` |
-| **Conformité des devis** | Mettre vos modèles de devis en conformité avec le décret n° 2026-1043 : mentions obligatoires, délai de cinq jours, signatures. | `/nextmotion-copilot:conformite-devis` |
+| **Conformité des devis** | Mettre vos modèles de devis en conformité avec le décret n° 2026-1043 : mentions obligatoires, délai de cinq jours, signatures ; et préparer l'affiche de votre salle d'attente, en PDF prêt à imprimer. | `/nextmotion-copilot:conformite-devis` |
 
 Claude répond **dans votre langue** (français par défaut). Les modèles fournis (consentements, motifs, notes) sont en français.
 

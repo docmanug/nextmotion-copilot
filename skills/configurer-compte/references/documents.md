@@ -109,7 +109,8 @@ droit à l'image, compte rendu ; acompte et avoir rattachés à la facture ; adm
   3. **Signature du médecin** : garde la ligne « Signature du médecin » seulement si **chaque** personne dont la signature
      s'imprimera (chaque médecin qui crée des devis, ou chaque médecin indiqué sur la fiche d'un patient) a une signature
      enregistrée, marquée « Par défaut » (Paramètres › Mon compte › Mon profil › « Informations personnelles » ›
-     « Ajouter une signature », `shared/chemins-doctor-portal.md` § 5.1) : à qui n'en a pas, Nextmotion refuse de créer un devis avec ce modèle.
+     « Ajouter une signature », `shared/chemins-doctor-portal.md` § 5.1) : s'il en manque une, Nextmotion refuse de créer
+     avec ce modèle un devis où elle doit s'imprimer.
      Sinon, retire la ligne et dis que le médecin signe le devis imprimé à la main avant de le remettre, jusqu'à ce que
      la signature soit enregistrée et la ligne ajoutée.
   4. **Texte de dérogation** (France seulement) : crée le modèle avec, dans `template_texts`, le texte de

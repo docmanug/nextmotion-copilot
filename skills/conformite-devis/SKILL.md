@@ -3,9 +3,11 @@ name: conformite-devis
 description: >-
   Met les modèles de devis d'une clinique de médecine esthétique en France en conformité avec le décret
   n° 2026-1043 : diagnostic, rendu avant et après, enregistrement seulement après l'accord du praticien, puis
-  nouvelle routine de signature. À utiliser dès que le client dit : « mets mes devis en conformité »,
-  « conformité devis », « mes devis et le décret », « le décret sur la médecine esthétique », « décret 30 % »,
-  « modifier mon modèle de devis pour le décret », « délai de réflexion de cinq jours sur mes devis ».
+  nouvelle routine de signature ; prépare aussi l'affiche de la salle d'attente exigée par le décret (PDF à imprimer).
+  À utiliser dès que le client dit : « mets mes devis en conformité », « conformité devis », « mes devis et le
+  décret », « le décret sur la médecine esthétique », « décret 30 % », « modifier mon modèle de devis pour le décret »,
+  « délai de réflexion de cinq jours sur mes devis », « l'affiche de la salle d'attente », « ce que je dois afficher
+  dans ma salle d'attente », « affichage obligatoire du décret ».
   Pas pour créer un devis à un patient (« comment je fais un devis ? ») : c'est le rôle du skill aide-quotidien.
 ---
 
@@ -22,11 +24,12 @@ n° 2026-1043 du 12 novembre 2026. Règles communes (vouvoiement, zéro jargon, 
 clinique, erreurs) : `shared/regles-communes.md`. Outils : `shared/outils-connecteur.md` (cherche chaque outil par la
 fin de son nom, une seule fois). Références, à charger quand tu y arrives, sans les recopier : `references/texte-legal.md`,
 `references/checklist.md`, `references/devis-textes-predefinis.md` (texte de dérogation),
-`references/rendu-avant-apres.md`.
+`references/rendu-avant-apres.md`, `references/affichage-salle-attente.md` (l'affiche, étape 6).
 
 Tu ne touches qu'aux **modèles de devis** (type 1), jamais à un devis déjà émis, une facture, un consentement ni un
-autre document. Tu ne donnes aucun avis juridique au-delà de ce que dit le décret. Le plafond de 30 % de l'activité
-n'est pas traité ici : dis-le en une phrase et renvoie vers l'Ordre des médecins.
+autre document ; l'affiche de la salle d'attente (étape 6) est un fichier à imprimer, rien ne s'écrit dans Nextmotion
+pour elle. Tu ne donnes aucun avis juridique au-delà de ce que dit le décret. Le plafond de 30 % de l'activité n'est pas
+traité ici : n'en parle que si le praticien l'évoque, en une phrase, et renvoie alors vers l'Ordre des médecins.
 
 **Règle absolue.** Un « oui » n'autorise l'enregistrement que si le rendu « Après » **de ce modèle** a déjà été montré
 dans la conversation et que la question « J'enregistre ce modèle ? » a été posée. Une demande d'enregistrer arrivée plus
@@ -48,8 +51,11 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
      ses images. »
      Propose de traiter en attendant ceux sans image ; ne renvoie jamais une image toi-même.
 3. **Sans accès au connecteur** (aucun outil de Nextmotion) : réponds à partir du décret et des références, sans lire
-   aucun modèle, et propose de faire le contrôle complet une fois le connecteur branché.
-4. Ouvre par quelques lignes simples sur ce que le décret demande pour un devis : un devis détaillé, daté et signé par
+   aucun modèle, et propose de faire le contrôle complet une fois le connecteur branché. L'affiche (étape 6) se fait
+   quand même : les noms des médecins se demandent.
+4. **La demande ne porte que sur l'affiche de la salle d'attente** : après le point 1 (la France), va directement à
+   l'étape 6, sans diagnostic des devis ; propose-le à la fin en une ligne.
+5. Ouvre par quelques lignes simples sur ce que le décret demande pour un devis : un devis détaillé, daté et signé par
    le médecin, remis au moins cinq jours avant l'acte (sauf, à la demande du patient, pour une série d'actes déjà
    acceptée) ; l'article D. 1152-9 reproduit sur chaque devis ; la phrase disant que l'acte esthétique est non
    thérapeutique, donc non obligatoire ; la façon de déclarer les événements indésirables graves. Puis une ligne : dans
@@ -87,7 +93,7 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
      devis où elle doit s'imprimer : dis-le.
    - Pas de ligne « Signature du médecin » (mixte sans confirmation, ou pas un oui pour tous) : celle déjà là est
      retirée ; dis pourquoi, que le médecin devra signer le devis imprimé à la main avant de le remettre, et qu'une fois
-     les signatures enregistrées, il suffira de vous demander d'ajouter la ligne.
+     les signatures enregistrées, « il vous suffira de me demander d'ajouter la ligne ».
 2. Construis la version « Après » : le bloc de `references/texte-legal.md` à sa place (après les totaux, avant les
    signatures), les clés et les mentions corrigées selon `references/checklist.md`, rien d'autre. Garde la mise en page,
    le logo et les textes du modèle ; ne reconstruis jamais le tableau des actes. En mode complet, chaque image du HTML est un marqueur
@@ -139,10 +145,21 @@ créant le devis.
 4. Les cinq jours partent de la remise du devis daté et signé par le médecin, pas de sa validation : le valider le jour
    même, c'est ce qui lui donne sa date dans Nextmotion.
 
-Puis une ligne pour chaque chose qui reste **hors du devis** : la fiche d'information, datée et signée par le patient,
-à garder au dossier ; l'affichage en salle d'attente. Rien d'autre, aucun avis juridique.
+Puis une ligne sur ce qui reste **hors du devis** : la fiche d'information, datée et signée par le patient, à garder au
+dossier. Rien d'autre, aucun avis juridique. Enfin, propose l'affiche : « Le décret impose aussi un affichage dans votre
+salle d'attente. Je vous le prépare, en PDF prêt à imprimer ? » Sur oui : étape 6. Propose-la même si aucun modèle n'a
+été enregistré.
+
+## Étape 6 : l'affiche de la salle d'attente
+Suis `references/affichage-salle-attente.md` : ce que dit l'article D. 1152-6, les questions (une à la fois : les
+médecins qui réalisent des actes esthétiques dans ces locaux, puis le diplôme ou le droit d'exercice de chacun, recopié
+tel qu'il figure sur le document, puis le nom en tête), une relecture, puis le PDF par le programme du skill, ou l'affiche
+dessinée dans la conversation si tu ne peux pas exécuter de code. La phrase imposée s'imprime mot pour mot ; tu
+n'inventes aucun diplôme.
 
 ## Les pièges
 - **Jamais** `oapi_document_template_destroy`, jamais un devis émis, jamais un vrai patient dans le rendu.
+- **Jamais** un diplôme ou un droit d'exercice deviné, complété ou tiré de la spécialité du compte : l'affiche porte ce
+  que le médecin a recopié, ou une ligne vide à compléter à la main.
 - **Jamais** de nom d'outil, de clé ou de code dans une réponse. Une erreur : une phrase simple (`shared/regles-communes.md` § 10).
 - Si l'écriture refuse parce qu'une image manque, n'insiste pas : le modèle reste tel quel, dis-le et propose le support.
