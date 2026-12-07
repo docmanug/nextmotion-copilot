@@ -89,7 +89,11 @@ les signatures) se clarifie en une courte phrase avant de continuer ; elle ne co
 2. Confirme en une phrase et dis **où le voir** : Paramètres › Documents › Mes modèles › Devis (`shared/chemins-doctor-portal.md`
    § 4.7). Conseille un coup d'œil au premier vrai devis imprimé (le rendu est une reconstruction).
 3. **« Annule »** : renvoie l'« Avant » gardé de ce modèle, HTML **et** liste des textes prédéfinis, comme une nouvelle
-   version, et dis-le.
+   version, et dis-le. Si cette liste était **vide**, renvoie
+   seulement le HTML (l'envoi d'une liste vide garde les textes actuels, c'est la limite de l'outil, en mode complet comme
+   en repli) et dis en une phrase que le texte « Dérogation au délai de réflexion » reste dans les textes prédéfinis du
+   modèle, qu'il ne s'imprime que si quelqu'un le choisit en créant un devis, et qu'on le supprime à la main dans
+   Paramètres › Documents, en ouvrant le modèle de devis.
 4. **« Pareil pour les autres »** : pour chaque modèle, son « Avant » gardé à part, un rendu « Après » à lui, puis un oui,
    puis l'écriture ; la question des signatures n'est pas reposée.
 5. Un modèle enregistré ne change pas les devis déjà émis.
