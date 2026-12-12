@@ -17,6 +17,9 @@ jobs:
       - name: Tests du script des nouveautés
         run: python3 -B scripts/test_nouveautes.py
 
+      - name: Phrases d'installation et règle des données, mot pour mot comme dans Nextmotion
+        run: python3 -B scripts/test_textes_communs.py
+
       - name: Manifestes JSON valides, version unique
         run: |
           python3 - <<'PY'

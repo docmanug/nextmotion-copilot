@@ -4,20 +4,21 @@ Une seule procédure, la même que dans Nextmotion (Paramètres › Centre d'int
 
 ## Avant de commencer
 
-- Un compte Claude payant (Pro, Max, Team ou Enterprise).
-- Un compte Nextmotion.
-- Claude Desktop à jour (Mac ou Windows), ou claude.ai dans votre navigateur.
+Il vous faut un compte Claude payant (Pro, Max, Team ou Enterprise).
+
+Il vous faut aussi un compte Nextmotion, et Claude Desktop à jour (Mac ou Windows) ou claude.ai dans votre navigateur.
 
 ## Claude Desktop et claude.ai
 
 1. Copiez le lien du plugin : `https://github.com/docmanug/nextmotion-copilot`
-2. Ouvrez Claude.
-3. Ouvrez **Personnaliser**, puis **Plugins**.
-4. Cliquez sur **Parcourir**, puis sur le **+**.
-5. Choisissez **Ajouter une place de marché**, puis **Ajouter un dépôt**. Collez le lien copié.
-6. Installez **Nextmotion Copilot**.
-7. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`.
-8. Quand Claude vous le demande, connectez Nextmotion (voir [`../CONNECTORS.md`](../CONNECTORS.md)).
+2. Dans Claude (l'application ou claude.ai), ouvrez Personnaliser › Plugins, cliquez sur Parcourir puis sur le +, choisissez Ajouter une place de marché puis Ajouter un dépôt, et collez le lien.
+3. Installez Nextmotion Copilot. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez Toujours autoriser.
+4. Ouvrez une nouvelle conversation et tapez : `configure mon compte Nextmotion`
+5. Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
+
+La connexion à Nextmotion en détail : [`../CONNECTORS.md`](../CONNECTORS.md).
+
+Le plugin demande à Claude de ne lire un dossier patient que si vous l'interrogez sur ce patient, et de n'écrire qu'à votre demande, après un récapitulatif, jamais dans le contenu médical du dossier d'un vrai patient (notes, comptes rendus, antécédents, ordonnances). Nextmotion ne bloque pas ces actions : Claude agit avec les droits de votre compte.
 
 ## Plan B : le zip
 
@@ -25,7 +26,7 @@ Si vous ne voyez ni « Ajouter une place de marché » ni « Ajouter un dépôt 
 
 1. Téléchargez `nextmotion-copilot-<version>.zip` sur la [dernière Release](https://github.com/docmanug/nextmotion-copilot/releases/latest).
 2. Dans **Personnaliser › Plugins**, choisissez de téléverser un plugin et sélectionnez le zip.
-3. Reprenez à l'étape 7 ci-dessus.
+3. Reprenez à l'étape 3 ci-dessus.
 
 Ou passez par Claude Code (ci-dessous).
 
