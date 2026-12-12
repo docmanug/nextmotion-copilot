@@ -7,8 +7,9 @@ Ce projet suit le [versionnage sémantique](https://semver.org).
 
 Documentation seulement, le plugin ne change pas.
 
-- Installation : les mêmes cinq étapes, mot pour mot, que dans Nextmotion (fin de l'assistant de démarrage, Paramètres › Centre d'intégration › Plugin Claude) et que dans les e-mails d'accueil, dans `README.md` et `docs/INSTALL.md` ; la connexion à Nextmotion fait partie de l'étape d'installation (`CONNECTORS.md`).
-- Données : la règle dite partout de la même façon. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
+- Installation : l'introduction, le prérequis et les cinq étapes, mot pour mot, comme dans Nextmotion (fin de l'assistant de démarrage, Paramètres › Centre d'intégration › Plugin Claude) et dans les e-mails d'accueil, dans `README.md` et `docs/INSTALL.md` ; la connexion à Nextmotion fait partie de l'étape d'installation (`CONNECTORS.md`).
+- Données : la même phrase dans Nextmotion, les e-mails d'accueil, `README.md`, `docs/INSTALL.md` et `CONNECTORS.md` : « Le plugin demande à Claude de ne lire un dossier patient que si vous l'interrogez sur ce patient, et de n'écrire qu'à votre demande, après un récapitulatif, jamais dans le contenu médical du dossier d'un vrai patient (notes, comptes rendus, antécédents, ordonnances). Nextmotion ne bloque pas ces actions : Claude agit avec les droits de votre compte. » Le détail de ce que Claude peut envoyer à un patient (un devis ou un consentement en signature à distance) reste dans les règles complètes, `shared/donnees-et-confidentialite.md`.
+- `scripts/test_textes_communs.py`, lancé à chaque modification, vérifie que ces phrases n'ont pas changé d'un mot.
 - « Pour couper l'accès à tout moment » : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 
 ## 2.2.0 — 2026-12-07

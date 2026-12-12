@@ -1,6 +1,6 @@
 # Nextmotion Copilot
 
-Le copilote **Nextmotion** dans Claude. Vous parlez, Claude s'occupe de configurer votre compte, de vous aider au quotidien et de former votre équipe.
+Avec le plugin Nextmotion Copilot, Claude paramètre votre compte avec vous, forme votre équipe et répond à vos questions sur Nextmotion, en langage naturel.
 
 Pour les cliniques d'esthétique : médecin, secrétaire, gérant, nouveau collaborateur.
 
@@ -23,13 +23,17 @@ Pour démarrer, tapez dans une nouvelle conversation : **« configure mon compte
 
 ## Installation
 
-Il vous faut un compte Claude payant (Pro, Max, Team ou Enterprise), et un compte Nextmotion.
+Il vous faut un compte Claude payant (Pro, Max, Team ou Enterprise).
+
+Il vous faut aussi un compte Nextmotion.
 
 1. Copiez le lien du plugin : `https://github.com/docmanug/nextmotion-copilot`
-2. Dans Claude (l'application ou claude.ai), ouvrez **Personnaliser › Plugins**, cliquez sur **Parcourir** puis sur le **+**, choisissez **Ajouter une place de marché** puis **Ajouter un dépôt**, et collez le lien.
-3. Installez **Nextmotion Copilot**. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez **Toujours autoriser** (détails : [`CONNECTORS.md`](CONNECTORS.md)).
-4. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`
-5. Pour couper l'accès à tout moment : **Personnaliser › Connecteurs › Nextmotion › Déconnecter**.
+2. Dans Claude (l'application ou claude.ai), ouvrez Personnaliser › Plugins, cliquez sur Parcourir puis sur le +, choisissez Ajouter une place de marché puis Ajouter un dépôt, et collez le lien.
+3. Installez Nextmotion Copilot. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez Toujours autoriser.
+4. Ouvrez une nouvelle conversation et tapez : `configure mon compte Nextmotion`
+5. Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
+
+La connexion à Nextmotion en détail : [`CONNECTORS.md`](CONNECTORS.md).
 
 Vous retrouvez ces étapes dans Nextmotion : Paramètres › Centre d'intégration › Plugin Claude.
 
@@ -72,8 +76,7 @@ Claude annonce la version du plugin dans sa première réponse, pour que vous pu
 ## Données et confidentialité
 
 - Vos données sont hébergées par Nextmotion sur des serveurs certifiés HDS (hébergeur de données de santé).
-- Claude règle le compte, vous forme et vous aide au quotidien. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif (fiche administrative, rendez-vous, appel, devis ou facture provisoire), et n'écrit jamais de contenu médical (notes, comptes rendus, antécédents, ordonnances).
-- Il ne supprime ni ne fusionne aucun dossier et n'envoie aucun message à vos patients, sauf une exception : sur votre demande, il peut envoyer **un** devis validé ou **un** consentement en attente en signature à distance, après vous avoir montré le document, le patient et l'adresse qui recevra le lien, et seulement après votre « oui ». Il ne signe jamais à la place de quelqu'un ; valider une facture et encaisser restent à vous.
+- Le plugin demande à Claude de ne lire un dossier patient que si vous l'interrogez sur ce patient, et de n'écrire qu'à votre demande, après un récapitulatif, jamais dans le contenu médical du dossier d'un vrai patient (notes, comptes rendus, antécédents, ordonnances). Nextmotion ne bloque pas ces actions : Claude agit avec les droits de votre compte.
 - Nextmotion enregistre quelles actions Claude effectue (par exemple « création d'un motif »), jamais le contenu de vos dossiers.
 - Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 

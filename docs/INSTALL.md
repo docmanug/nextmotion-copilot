@@ -4,19 +4,21 @@ Une seule procédure, la même que dans Nextmotion (Paramètres › Centre d'int
 
 ## Avant de commencer
 
-- Un compte Claude payant (Pro, Max, Team ou Enterprise).
-- Un compte Nextmotion.
-- Claude Desktop à jour (Mac ou Windows), ou claude.ai dans votre navigateur.
+Il vous faut un compte Claude payant (Pro, Max, Team ou Enterprise).
+
+Il vous faut aussi un compte Nextmotion, et Claude Desktop à jour (Mac ou Windows) ou claude.ai dans votre navigateur.
 
 ## Claude Desktop et claude.ai
 
 1. Copiez le lien du plugin : `https://github.com/docmanug/nextmotion-copilot`
-2. Dans Claude (l'application ou claude.ai), ouvrez **Personnaliser › Plugins**, cliquez sur **Parcourir** puis sur le **+**, choisissez **Ajouter une place de marché** puis **Ajouter un dépôt**, et collez le lien.
-3. Installez **Nextmotion Copilot**. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez **Toujours autoriser** (voir [`../CONNECTORS.md`](../CONNECTORS.md)).
-4. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`
-5. Pour couper l'accès à tout moment : **Personnaliser › Connecteurs › Nextmotion › Déconnecter**.
+2. Dans Claude (l'application ou claude.ai), ouvrez Personnaliser › Plugins, cliquez sur Parcourir puis sur le +, choisissez Ajouter une place de marché puis Ajouter un dépôt, et collez le lien.
+3. Installez Nextmotion Copilot. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez Toujours autoriser.
+4. Ouvrez une nouvelle conversation et tapez : `configure mon compte Nextmotion`
+5. Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 
-Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
+La connexion à Nextmotion en détail : [`../CONNECTORS.md`](../CONNECTORS.md).
+
+Le plugin demande à Claude de ne lire un dossier patient que si vous l'interrogez sur ce patient, et de n'écrire qu'à votre demande, après un récapitulatif, jamais dans le contenu médical du dossier d'un vrai patient (notes, comptes rendus, antécédents, ordonnances). Nextmotion ne bloque pas ces actions : Claude agit avec les droits de votre compte.
 
 ## Plan B : le zip
 

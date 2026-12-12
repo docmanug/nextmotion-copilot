@@ -13,7 +13,9 @@ S'il ne vous le demande pas :
 3. Connectez-vous avec votre compte Nextmotion habituel (le même que sur le logiciel).
 4. Choisissez **Toujours autoriser**.
 
-Claude agit avec vos droits : ce que votre rôle Nextmotion ne permet pas, Claude ne le fait pas non plus. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
+Le plugin demande à Claude de ne lire un dossier patient que si vous l'interrogez sur ce patient, et de n'écrire qu'à votre demande, après un récapitulatif, jamais dans le contenu médical du dossier d'un vrai patient (notes, comptes rendus, antécédents, ordonnances). Nextmotion ne bloque pas ces actions : Claude agit avec les droits de votre compte.
+
+Ce que votre rôle Nextmotion ne permet pas, Claude ne le fait pas non plus.
 
 ## Accès
 
