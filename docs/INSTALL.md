@@ -11,13 +11,12 @@ Une seule procédure, la même que dans Nextmotion (Paramètres › Centre d'int
 ## Claude Desktop et claude.ai
 
 1. Copiez le lien du plugin : `https://github.com/docmanug/nextmotion-copilot`
-2. Ouvrez Claude.
-3. Ouvrez **Personnaliser**, puis **Plugins**.
-4. Cliquez sur **Parcourir**, puis sur le **+**.
-5. Choisissez **Ajouter une place de marché**, puis **Ajouter un dépôt**. Collez le lien copié.
-6. Installez **Nextmotion Copilot**.
-7. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`.
-8. Quand Claude vous le demande, connectez Nextmotion (voir [`../CONNECTORS.md`](../CONNECTORS.md)).
+2. Dans Claude (l'application ou claude.ai), ouvrez **Personnaliser › Plugins**, cliquez sur **Parcourir** puis sur le **+**, choisissez **Ajouter une place de marché** puis **Ajouter un dépôt**, et collez le lien.
+3. Installez **Nextmotion Copilot**. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez **Toujours autoriser** (voir [`../CONNECTORS.md`](../CONNECTORS.md)).
+4. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`
+5. Pour couper l'accès à tout moment : **Personnaliser › Connecteurs › Nextmotion › Déconnecter**.
+
+Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
 
 ## Plan B : le zip
 
@@ -25,7 +24,7 @@ Si vous ne voyez ni « Ajouter une place de marché » ni « Ajouter un dépôt 
 
 1. Téléchargez `nextmotion-copilot-<version>.zip` sur la [dernière Release](https://github.com/docmanug/nextmotion-copilot/releases/latest).
 2. Dans **Personnaliser › Plugins**, choisissez de téléverser un plugin et sélectionnez le zip.
-3. Reprenez à l'étape 7 ci-dessus.
+3. Reprenez à l'étape 3 ci-dessus.
 
 Ou passez par Claude Code (ci-dessous).
 

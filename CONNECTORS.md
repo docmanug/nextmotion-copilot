@@ -4,12 +4,16 @@ Le connecteur **Nextmotion** est fourni par le plugin : vous n'avez rien à ajou
 
 ## Après l'installation
 
+Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez **Toujours autoriser**.
+
+S'il ne vous le demande pas :
+
 1. Ouvrez le plugin **Nextmotion Copilot**, onglet **Connecteurs**.
 2. Cliquez sur **Nextmotion**, puis sur **Connecter**.
 3. Connectez-vous avec votre compte Nextmotion habituel (le même que sur le logiciel).
 4. Choisissez **Toujours autoriser**.
 
-Claude agit avec vos droits : ce que votre rôle Nextmotion ne permet pas, Claude ne le fait pas non plus.
+Claude agit avec vos droits : ce que votre rôle Nextmotion ne permet pas, Claude ne le fait pas non plus. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
 
 ## Accès
 
@@ -24,6 +28,6 @@ Si le connecteur n'apparaît pas, ajoutez-le vous-même avec cette adresse : `ht
 
 ## Déconnecter
 
-Personnaliser › Connecteurs › Nextmotion › Déconnecter.
+Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 
 Le plugin ne contient aucune clé ni aucun mot de passe.

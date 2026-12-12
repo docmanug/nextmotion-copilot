@@ -3,6 +3,14 @@
 Toutes les évolutions notables de **Nextmotion Copilot** sont consignées ici.
 Ce projet suit le [versionnage sémantique](https://semver.org).
 
+## Non publié
+
+Documentation seulement, le plugin ne change pas.
+
+- Installation : les mêmes cinq étapes, mot pour mot, que dans Nextmotion (fin de l'assistant de démarrage, Paramètres › Centre d'intégration › Plugin Claude) et que dans les e-mails d'accueil, dans `README.md` et `docs/INSTALL.md` ; la connexion à Nextmotion fait partie de l'étape d'installation (`CONNECTORS.md`).
+- Données : la règle dite partout de la même façon. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif, et n'écrit jamais de contenu médical.
+- « Pour couper l'accès à tout moment » : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
+
 ## 2.2.0 — 2026-12-07
 
 Le plugin rattrape le logiciel : tout ce qui est en production au 7 décembre 2026, et une version par mois à partir de maintenant.

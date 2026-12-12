@@ -23,17 +23,15 @@ Pour démarrer, tapez dans une nouvelle conversation : **« configure mon compte
 
 ## Installation
 
-Vous avez besoin d'un compte Claude payant (Pro, Max, Team ou Enterprise) et d'un compte Nextmotion.
+Il vous faut un compte Claude payant (Pro, Max, Team ou Enterprise), et un compte Nextmotion.
 
-Dans **Claude Desktop** (ou sur **claude.ai**) :
+1. Copiez le lien du plugin : `https://github.com/docmanug/nextmotion-copilot`
+2. Dans Claude (l'application ou claude.ai), ouvrez **Personnaliser › Plugins**, cliquez sur **Parcourir** puis sur le **+**, choisissez **Ajouter une place de marché** puis **Ajouter un dépôt**, et collez le lien.
+3. Installez **Nextmotion Copilot**. Quand Claude vous le demande, connectez-vous avec votre compte Nextmotion et choisissez **Toujours autoriser** (détails : [`CONNECTORS.md`](CONNECTORS.md)).
+4. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`
+5. Pour couper l'accès à tout moment : **Personnaliser › Connecteurs › Nextmotion › Déconnecter**.
 
-1. Ouvrez **Personnaliser**, puis **Plugins**.
-2. Cliquez sur **Parcourir**, puis sur le **+**.
-3. Choisissez **Ajouter une place de marché**, puis **Ajouter un dépôt**.
-4. Collez `https://github.com/docmanug/nextmotion-copilot`.
-5. Installez **Nextmotion Copilot**.
-6. Ouvrez une **nouvelle conversation** et tapez : `configure mon compte Nextmotion`.
-7. Claude vous demande de connecter Nextmotion : voir [`CONNECTORS.md`](CONNECTORS.md).
+Vous retrouvez ces étapes dans Nextmotion : Paramètres › Centre d'intégration › Plugin Claude.
 
 **Plan B, si vous ne voyez pas « Ajouter une place de marché »** : téléchargez le zip de la [dernière version](https://github.com/docmanug/nextmotion-copilot/releases/latest) (fichier `nextmotion-copilot-<version>.zip`), puis dans **Personnaliser › Plugins**, ajoutez-le en choisissant de téléverser un plugin.
 
@@ -46,7 +44,7 @@ Dans **Claude Desktop** (ou sur **claude.ai**) :
 
 Pas à pas détaillé et dépannage : [`docs/INSTALL.md`](docs/INSTALL.md).
 
-**Tutoriel vidéo** (connecter Claude à Nextmotion) : [français](https://www.tella.tv/video/vid_cmumg5o2r00hu0agm1zmn3ilk) · [English](https://www.tella.tv/video/vid_cmupa4sk7008b05mb4egbg4gc) · [español](https://www.tella.tv/video/vid_cmupbpbya001h06pfhikbh81x). Vous retrouvez aussi ces étapes dans Nextmotion : Paramètres › Centre d'intégration › Plugin Claude.
+**Tutoriel vidéo** (connecter Claude à Nextmotion) : [français](https://www.tella.tv/video/vid_cmumg5o2r00hu0agm1zmn3ilk) · [English](https://www.tella.tv/video/vid_cmupa4sk7008b05mb4egbg4gc) · [español](https://www.tella.tv/video/vid_cmupbpbya001h06pfhikbh81x).
 
 ### Où ça marche
 
@@ -74,10 +72,10 @@ Claude annonce la version du plugin dans sa première réponse, pour que vous pu
 ## Données et confidentialité
 
 - Vos données sont hébergées par Nextmotion sur des serveurs certifiés HDS (hébergeur de données de santé).
-- Claude règle le compte, vous forme et vous aide au quotidien. Il lit un dossier patient seulement quand vous lui posez une question sur ce patient, et n'y écrit qu'à votre demande, après un récapitulatif (fiche administrative, rendez-vous, appel, devis ou facture provisoire).
-- Il ne supprime ni ne fusionne aucun dossier, n'écrit jamais de contenu médical (notes, comptes rendus, antécédents, ordonnances) et n'envoie aucun message à vos patients, sauf une exception : sur votre demande, il peut envoyer **un** devis validé ou **un** consentement en attente en signature à distance, après vous avoir montré le document, le patient et l'adresse qui recevra le lien, et seulement après votre « oui ». Il ne signe jamais à la place de quelqu'un ; valider une facture et encaisser restent à vous.
+- Claude règle le compte, vous forme et vous aide au quotidien. Claude ne lit un dossier patient que si vous lui posez une question sur ce patient. Il n'écrit qu'à votre demande explicite, après un récapitulatif (fiche administrative, rendez-vous, appel, devis ou facture provisoire), et n'écrit jamais de contenu médical (notes, comptes rendus, antécédents, ordonnances).
+- Il ne supprime ni ne fusionne aucun dossier et n'envoie aucun message à vos patients, sauf une exception : sur votre demande, il peut envoyer **un** devis validé ou **un** consentement en attente en signature à distance, après vous avoir montré le document, le patient et l'adresse qui recevra le lien, et seulement après votre « oui ». Il ne signe jamais à la place de quelqu'un ; valider une facture et encaisser restent à vous.
 - Nextmotion enregistre quelles actions Claude effectue (par exemple « création d'un motif »), jamais le contenu de vos dossiers.
-- Pour couper l'accès : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
+- Pour couper l'accès à tout moment : Personnaliser › Connecteurs › Nextmotion › Déconnecter.
 
 Règles complètes : [`shared/donnees-et-confidentialite.md`](shared/donnees-et-confidentialite.md). Politique de confidentialité : https://www.nextmotion.net/fr/politique-confidentialite
 
